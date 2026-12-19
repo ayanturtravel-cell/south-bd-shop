@@ -1,0 +1,23 @@
+{
+  "name": "South BD Shop",
+  "short_name": "South BD Shop",
+  "description": "Shop Smart, Live Better - Trusted Shop, Fast Delivery, Best Price",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#D4AF37",
+  "icons": [
+    {
+      "src": "logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "logo.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}

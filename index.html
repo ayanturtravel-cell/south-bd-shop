@@ -1,15 +1,23 @@
+
 <!DOCTYPE html>
 <html lang="bn">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>South BD Shop - Shop Smart, Live Better</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#D4AF37">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="apple-touch-icon" href="logo.jpg">
+<link rel="icon" href="logo.jpg">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Hind Siliguri',sans-serif}
 body{background:#f2f2f2;color:#222}
 header{background:#000;border-bottom:3px solid #D4AF37;padding:10px;position:sticky;top:0;z-index:20}
 .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.logo{font-size:20px;font-weight:900;color:#FFD700;cursor:pointer}.logo span{color:#fff}
-.search{flex:1;display:flex;min-width:140px}.search input{flex:1;padding:11px;border:1px solid #D4AF37;border-radius:5px 0 0 5px;outline:none}
+.logo{font-size:19px;font-weight:900;color:#FFD700;cursor:pointer;display:flex;align-items:center;gap:7px}.logo span{color:#fff}
+.logo img{height:38px;width:38px;border-radius:50%;object-fit:cover;border:2px solid #D4AF37}
+.search{flex:1;display:flex;min-width:130px}.search input{flex:1;padding:11px;border:1px solid #D4AF37;border-radius:5px 0 0 5px;outline:none}
 .search button{background:linear-gradient(135deg,#FFD700,#D4AF37);border:none;padding:0 14px;border-radius:0 5px 5px 0;font-weight:800}
 .lang-select{background:#222;color:#FFD700;border:1px solid #D4AF37;padding:9px;border-radius:8px;font-weight:700;outline:none;font-size:14px}
 .nav{display:flex;gap:8px;font-size:12px;margin-top:8px;overflow-x:auto;white-space:nowrap}
@@ -33,22 +41,26 @@ header{background:#000;border-bottom:3px solid #D4AF37;padding:10px;position:sti
 .pay{border:1px solid #ddd;border-radius:10px;padding:10px;margin:5px 0;display:flex;gap:10px;align-items:center;cursor:pointer}
 .pay.active{border:2px solid #D4AF37;background:#fff8e1}
 .orderCard{border:1px solid #eee;border-radius:10px;padding:10px;margin:6px 0}
-.bar{height:6px;background:#eee;border-radius:10px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:#D4AF37}
 .cartbar{position:fixed;bottom:0;left:0;right:0;background:#000;color:#fff;padding:12px;display:flex;justify-content:space-between;z-index:50}
 .footer{background:#000;color:#ccc;padding:18px 14px 90px;text-align:center;font-size:13px;line-height:1.9}
 .footer b{color:#FFD700}
+.footer img{width:90px;height:90px;border-radius:50%;object-fit:cover;border:3px solid #D4AF37;margin-bottom:8px}
 .create-box{background:#fff;border:2px solid #D4AF37;border-radius:14px;padding:14px;margin:12px}
 .create-box input,.create-box textarea,.create-box select{width:100%;padding:11px;margin:5px 0;border:1px solid #ddd;border-radius:10px}
 .upload-btn{display:inline-block;background:#fff8e1;border:1px dashed #D4AF37;padding:10px 16px;border-radius:10px;margin:6px 0;cursor:pointer;font-weight:700}
 .preview-img{width:100%;border-radius:10px;margin-top:8px;display:none;max-height:280px;object-fit:cover}
 .sellerRow{display:flex;gap:8px;align-items:center;border-bottom:1px solid #eee;padding:8px 0}.sellerRow img{width:60px;height:60px;object-fit:cover;border-radius:8px}
+#installBtn{display:none;background:linear-gradient(135deg,#FFD700,#D4AF37);color:#000;font-weight:900;border:none;padding:12px 20px;border-radius:25px;position:fixed;bottom:70px;left:50%;transform:translateX(-50%);z-index:60;box-shadow:0 4px 15px #0005}
+.empty{grid-column:1/-1;background:#fff;padding:30px 14px;border-radius:12px;text-align:center;color:#777;line-height:1.8}
 </style>
 </head>
 <body>
 
+<button id="installBtn" onclick="installApp()">📱 অ্যাপ ইনস্টল করুন</button>
+
 <header>
 <div class="top">
-<div class="logo" onclick="showPage('home')">South BD <span>Shop</span></div>
+<div class="logo" onclick="showPage('home')"><img src="logo.jpg"> South BD <span>Shop</span></div>
 <div class="search"><input id="q" data-ph="search" placeholder="সার্চ করুন..."><button onclick="doSearch()">Search</button></div>
 <select class="lang-select" id="langSelect" onchange="setLang(this.value)">
 <option value="bn">🌍 বাংলা</option>
@@ -75,7 +87,6 @@ header{background:#000;border-bottom:3px solid #D4AF37;padding:10px;position:sti
 
 <div id="homePage">
 <div class="hero"><img src="banner.jpg" alt="South BD Shop Banner"></div>
-
 <div class="sec"><h2 data-t="cat">👑 ক্যাটাগরি</h2><div class="cats">
 <div class="cat" onclick="filterCat('সব')"><img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=300"><b data-t="all">সব প্রোডাক্ট</b></div>
 <div class="cat" onclick="filterCat('মোবাইল')"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=300"><b data-t="mobile">মোবাইল</b></div>
@@ -86,11 +97,10 @@ header{background:#000;border-bottom:3px solid #D4AF37;padding:10px;position:sti
 <div class="cat" onclick="filterCat('বাচ্চা')"><img src="https://images.unsplash.com/photo-1519689680058-324335c77eba?w=300"><b data-t="kids">বাচ্চা</b></div>
 <div class="cat" onclick="filterCat('খেলাধুলা')"><img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=300"><b data-t="sports">স্পোর্টস</b></div>
 </div></div>
-
 <div class="sec"><div style="background:#fff;padding:12px;border-radius:12px;display:flex;justify-content:space-between"><b style="color:#f85606" data-t="flash">FLASH SALE</b><span><span data-t="end">শেষ:</span> <b id="timer">02:59:59</b></span></div></div>
 <div class="sec"><h2 data-t="latest">সব প্রোডাক্ট</h2><div class="grid" id="feed"></div></div>
-<div class="sec"><h2 data-t="why">কেন South BD Shop?</h2><div style="background:#fff;padding:14px;border-radius:12px;font-size:13px;line-height:1.9">Trusted Shop - ১০০% অরিজিনাল<br>Fast Delivery - ৬৪ জেলায়<br>Support - 01325118555<br>Best Price</div></div>
-<div class="footer"><b>South BD Shop</b><br>Hotline: 01325118555<br>bKash / Nagad / Rocket: 01325118555<br>© 2026 South BD Shop<br><br><span style="color:#555;font-size:11px;cursor:pointer;text-decoration:underline" onclick="openAdminLogin()">Admin Login</span></div>
+<div class="sec"><h2 data-t="why">কেন South BD Shop?</h2><div style="background:#fff;padding:14px;border-radius:12px;font-size:13px;line-height:1.9"><span data-t="why1">Trusted Shop - ১০০% অরিজিনাল</span><br><span data-t="why2">Fast Delivery - ৬৪ জেলায়</span><br><span data-t="why3">Support - 01325118555</span><br><span data-t="why4">Best Price</span></div></div>
+<div class="footer"><img src="logo.jpg"><br><b>South BD Shop</b><br><span data-t="hotline">Hotline: 01325118555</span><br><span data-t="payline">bKash / Nagad / Rocket: 01325118555</span><br>© 2026 South BD Shop<br><br><span style="color:#555;font-size:11px;cursor:pointer;text-decoration:underline" onclick="openAdminLogin()">Admin Login</span></div>
 </div>
 
 <div id="adminPage" style="display:none;padding:12px;background:#f2f2f2;min-height:100vh">
@@ -116,60 +126,37 @@ header{background:#000;border-bottom:3px solid #D4AF37;padding:10px;position:sti
 <div class="modal" id="modal"><div class="box" id="modalContent"></div></div>
 
 <script>
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; document.getElementById('installBtn').style.display = 'block'; });
+function installApp(){ if(deferredPrompt){ deferredPrompt.prompt(); deferredPrompt.userChoice.then(()=>{ deferredPrompt=null; document.getElementById('installBtn').style.display='none'; }); } }
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js'); }
 const LANGS = {
-bn:{search:"সার্চ করুন...",home:"🏠 হোম",login:"👤 লগইন",track:"📦 অর্ডার ট্র্যাকিং",my:"🧾 আমার অর্ডার",fashion:"👗 ফ্যাশন",cat:"👑 ক্যাটাগরি",all:"সব প্রোডাক্ট",mobile:"মোবাইল",electronic:"ইলেকট্রনিক্স",beauty:"বিউটি",home2:"হোম",kids:"বাচ্চা",sports:"স্পোর্টস",flash:"FLASH SALE",end:"শেষ:",latest:"সব প্রোডাক্ট",why:"কেন South BD Shop?",total:"মোট",viewCart:"কার্ট দেখুন",add:"কার্টে যোগ করুন",buy:"এখনই কিনুন",checkout:"চেকআউট"},
-en:{search:"Search...",home:"🏠 Home",login:"👤 Login",track:"📦 Track Order",my:"🧾 My Orders",fashion:"👗 Fashion",cat:"👑 Categories",all:"All Products",mobile:"Mobile",electronic:"Electronics",beauty:"Beauty",home2:"Home",kids:"Kids",sports:"Sports",flash:"FLASH SALE",end:"Ends:",latest:"All Products",why:"Why South BD Shop?",total:"Total",viewCart:"View Cart",add:"Add to Cart",buy:"Buy Now",checkout:"Checkout"},
-hi:{search:"खोजें...",home:"🏠 होम",login:"👤 लॉगिन",track:"📦 ऑर्डर ट्रैक करें",my:"🧾 मेरे ऑर्डर",fashion:"👗 फैशन",cat:"👑 कैटेगरी",all:"सभी प्रोडक्ट",mobile:"मोबाइल",electronic:"इलेक्ट्रॉनिक्स",beauty:"ब्यूटी",home2:"होम",kids:"बच्चा",sports:"स्पोर्ट्स",flash:"FLASH SALE",end:"समाप्त:",latest:"सभी प्रोडक्ट",why:"South BD Shop क्यों?",total:"कुल",viewCart:"कार्ट देखें",add:"कार्ट में जोड़ें",buy:"अभी खरीदें",checkout:"चेकआउट"},
-ur:{search:"تلاش کریں...",home:"🏠 ہوم",login:"👤 لاگ ان",track:"📦 آرڈر ٹریک کریں",my:"🧾 میرے آرڈر",fashion:"👗 فیشن",cat:"👑 کیٹیگری",all:"تمام پروڈکٹ",mobile:"موبائل",electronic:"الیکٹرانکس",beauty:"بیوٹی",home2:"ہوم",kids:"بچہ",sports:"اسپورٹس",flash:"FLASH SALE",end:"ختم:",latest:"تمام پروڈکٹ",why:"South BD Shop کیوں؟",total:"کل",viewCart:"کارٹ دیکھیں",add:"کارٹ میں شامل کریں",buy:"ابھی خریدیں",checkout:"چیک آؤٹ"},
-ar:{search:"بحث...",home:"🏠 الرئيسية",login:"👤 تسجيل دخول",track:"📦 تتبع الطلب",my:"🧾 طلباتي",fashion:"👗 موضة",cat:"👑 الفئات",all:"كل المنتجات",mobile:"جوال",electronic:"إلكترونيات",beauty:"تجميل",home2:"المنزل",kids:"أطفال",sports:"رياضة",flash:"FLASH SALE",end:"ينتهي:",latest:"كل المنتجات",why:"لماذا South BD Shop؟",total:"المجموع",viewCart:"عرض السلة",add:"أضف للسلة",buy:"اشتر الآن",checkout:"الدفع"},
-zh:{search:"搜索...",home:"🏠 首页",login:"👤 登录",track:"📦 跟踪订单",my:"🧾 我的订单",fashion:"👗 时尚",cat:"👑 分类",all:"全部产品",mobile:"手机",electronic:"电子产品",beauty:"美妆",home2:"家居",kids:"儿童",sports:"运动",flash:"FLASH SALE",end:"结束:",latest:"全部产品",why:"为什么选择 South BD Shop?",total:"总计",viewCart:"查看购物车",add:"加入购物车",buy:"立即购买",checkout:"结账"},
-es:{search:"Buscar...",home:"🏠 Inicio",login:"👤 Iniciar sesión",track:"📦 Rastrear pedido",my:"🧾 Mis pedidos",fashion:"👗 Moda",cat:"👑 Categorías",all:"Todos",mobile:"Móvil",electronic:"Electrónica",beauty:"Belleza",home2:"Hogar",kids:"Niños",sports:"Deportes",flash:"FLASH SALE",end:"Termina:",latest:"Todos los productos",why:"¿Por qué South BD Shop?",total:"Total",viewCart:"Ver carrito",add:"Añadir al carrito",buy:"Comprar ahora",checkout:"Pagar"},
-fr:{search:"Rechercher...",home:"🏠 Accueil",login:"👤 Connexion",track:"📦 Suivre commande",my:"🧾 Mes commandes",fashion:"👗 Mode",cat:"👑 Catégories",all:"Tous",mobile:"Mobile",electronic:"Électronique",beauty:"Beauté",home2:"Maison",kids:"Enfants",sports:"Sports",flash:"FLASH SALE",end:"Fin:",latest:"Tous les produits",why:"Pourquoi South BD Shop?",total:"Total",viewCart:"Voir panier",add:"Ajouter au panier",buy:"Acheter",checkout:"Commander"},
-ms:{search:"Cari...",home:"🏠 Utama",login:"👤 Log Masuk",track:"📦 Jejak Pesanan",my:"🧾 Pesanan Saya",fashion:"👗 Fesyen",cat:"👑 Kategori",all:"Semua",mobile:"Telefon",electronic:"Elektronik",beauty:"Kecantikan",home2:"Rumah",kids:"Kanak-kanak",sports:"Sukan",flash:"FLASH SALE",end:"Tamat:",latest:"Semua Produk",why:"Kenapa South BD Shop?",total:"Jumlah",viewCart:"Lihat Troli",add:"Tambah ke Troli",buy:"Beli Sekarang",checkout:"Daftar Keluar"},
-id:{search:"Cari...",home:"🏠 Beranda",login:"👤 Masuk",track:"📦 Lacak Pesanan",my:"🧾 Pesanan Saya",fashion:"👗 Fashion",cat:"👑 Kategori",all:"Semua",mobile:"HP",electronic:"Elektronik",beauty:"Kecantikan",home2:"Rumah",kids:"Anak",sports:"Olahraga",flash:"FLASH SALE",end:"Berakhir:",latest:"Semua Produk",why:"Kenapa South BD Shop?",total:"Total",viewCart:"Lihat Keranjang",add:"Tambah Keranjang",buy:"Beli Sekarang",checkout:"Checkout"}
+bn:{search:"সার্চ করুন...",home:"🏠 হোম",login:"👤 লগইন",track:"📦 অর্ডার ট্র্যাকিং",my:"🧾 আমার অর্ডার",fashion:"👗 ফ্যাশন",cat:"👑 ক্যাটাগরি",all:"সব প্রোডাক্ট",mobile:"মোবাইল",electronic:"ইলেকট্রনিক্স",beauty:"বিউটি",home2:"হোম",kids:"বাচ্চা",sports:"স্পোর্টস",flash:"FLASH SALE",end:"শেষ:",latest:"সব প্রোডাক্ট",why:"কেন South BD Shop?",why1:"Trusted Shop - ১০০% অরিজিনাল",why2:"Fast Delivery - ৬৪ জেলায়",why3:"Support - 01325118555",why4:"Best Price",hotline:"Hotline: 01325118555",payline:"bKash / Nagad / Rocket: 01325118555",total:"মোট",viewCart:"কার্ট দেখুন",add:"কার্টে যোগ করুন",buy:"এখনই কিনুন",checkout:"চেকআউট",empty:"এখনো কোনো প্রোডাক্ট পোস্ট করা হয়নি।<br>অ্যাডমিন থেকে প্রথম প্রোডাক্ট পোস্ট করুন।"},
+en:{search:"Search...",home:"🏠 Home",login:"👤 Login",track:"📦 Track Order",my:"🧾 My Orders",fashion:"👗 Fashion",cat:"👑 Categories",all:"All Products",mobile:"Mobile",electronic:"Electronics",beauty:"Beauty",home2:"Home",kids:"Kids",sports:"Sports",flash:"FLASH SALE",end:"Ends:",latest:"All Products",why:"Why South BD Shop?",why1:"Trusted Shop - 100% Original",why2:"Fast Delivery - All 64 Districts",why3:"Support - 01325118555",why4:"Best Price",hotline:"Hotline: 01325118555",payline:"bKash / Nagad / Rocket: 01325118555",total:"Total",viewCart:"View Cart",add:"Add to Cart",buy:"Buy Now",checkout:"Checkout",empty:"No products posted yet.<br>Post your first product from Admin."},
+hi:{search:"खोजें...",home:"🏠 होम",login:"👤 लॉगिन",track:"📦 ऑर्डर ट्रैक करें",my:"🧾 मेरे ऑर्डर",fashion:"👗 फैशन",cat:"👑 कैटेगरी",all:"सभी प्रोडक्ट",mobile:"मोबाइल",electronic:"इलेक्ट्रॉनिक्स",beauty:"ब्यूटी",home2:"होम",kids:"बच्चा",sports:"स्पोर्ट्स",flash:"FLASH SALE",end:"समाप्त:",latest:"सभी प्रोडक्ट",why:"South BD Shop क्यों?",why1:"Trusted Shop - 100% ओरिजिनल",why2:"Fast Delivery - 64 जिलों में",why3:"Support - 01325118555",why4:"Best Price",hotline:"Hotline: 01325118555",payline:"bKash / Nagad / Rocket: 01325118555",total:"कुल",viewCart:"कार्ट देखें",add:"कार्ट में जोड़ें",buy:"अभी खरीदें",checkout:"चेकआउट",empty:"अभी कोई प्रोडक्ट नहीं है।"},
+ur:{search:"تلاش کریں...",home:"🏠 ہوم",login:"👤 لاگ ان",track:"📦 آرڈر ٹریک کریں",my:"🧾 میرے آرڈر",fashion:"👗 فیشن",cat:"👑 کیٹیگری",all:"تمام پروڈکٹ",mobile:"موبائل",electronic:"الیکٹرانکس",beauty:"بیوٹی",home2:"ہوم",kids:"بچہ",sports:"اسپورٹس",flash:"FLASH SALE",end:"ختم:",latest:"تمام پروڈکٹ",why:"South BD Shop کیوں؟",why1:"Trusted Shop - 100% اصل",why2:"Fast Delivery - 64 اضلاع",why3:"Support - 01325118555",why4:"Best Price",hotline:"Hotline: 01325118555",payline:"bKash / Nagad / Rocket: 01325118555",total:"کل",viewCart:"کارٹ دیکھیں",add:"کارٹ میں شامل کریں",buy:"ابھی خریدیں",checkout:"چیک آؤٹ",empty:"ابھی کوئی پروڈکٹ نہیں ہے۔"},
+ar:{search:"بحث...",home:"🏠 الرئيسية",login:"👤 تسجيل دخول",track:"📦 تتبع الطلب",my:"🧾 طلباتي",fashion:"👗 موضة",cat:"👑 الفئات",all:"كل المنتجات",mobile:"جوال",electronic:"إلكترونيات",beauty:"تجميل",home2:"المنزل",kids:"أطفال",sports:"رياضة",flash:"FLASH SALE",end:"ينتهي:",latest:"كل المنتجات",why:"لماذا South BD Shop؟",why1:"متجر موثوق - 100% أصلي",why2:"توصيل سريع - 64 منطقة",why3:"الدعم - 01325118555",why4:"أفضل سعر",hotline:"Hotline: 01325118555",payline:"bKash / Nagad / Rocket: 01325118555",total:"المجموع",viewCart:"عرض السلة",add:"أضف للسلة",buy:"اشتر الآن",checkout:"الدفع",empty:"لا توجد منتجات بعد."},
+zh:{search:"搜索...",home:"🏠 首页",login:"👤 登录",track:"📦 跟踪订单",my:"🧾 我的订单",fashion:"👗 时尚",cat:"👑 分类",all:"全部产品",mobile:"手机",electronic:"电子产品",beauty:"美妆",home2:"家居",kids:"儿童",sports:"运动",flash:"FLASH SALE",end:"结束:",latest:"全部产品",why:"为什么选择 South BD Shop?",why1:"值得信赖 - 100% 正品",why2:"快速配送 - 64 个地区",why3:"客服 - 01325118555",why4:"最优价格",hotline:"Hotline: 01325118555",payline:"bKash / Nagad / Rocket: 01325118555",total:"总计",viewCart:"查看购物车",add:"加入购物车",buy:"立即购买",checkout:"结账",empty:"暂无产品。"},
+es:{search:"Buscar...",home:"🏠 Inicio",login:"👤 Iniciar sesión",track:"📦 Rastrear pedido",my:"🧾 Mis pedidos",fashion:"👗 Moda",cat:"👑 Categorías",all:"Todos",mobile:"Móvil",electronic:"Electrónica",beauty:"Belleza",home2:"Hogar",kids:"Niños",sports:"Deportes",flash:"FLASH SALE",end:"Termina:",latest:"Todos los productos",why:"¿Por qué South BD Shop?",why1:"Tienda confiable - 100% Original",why2:"Entrega rápida - 64 distritos",why3:"Soporte - 01325118555",why4:"Mejor precio",hotline:"Hotline: 01325118555",payline:"bKash / Nagad / Rocket: 01325118555",total:"Total",viewCart:"Ver carrito",add:"Añadir al carrito",buy:"Comprar ahora",checkout:"Pagar",empty:"Aún no hay productos."},
+fr:{search:"Rechercher...",home:"🏠 Accueil",login:"👤 Connexion",track:"📦 Suivre commande",my:"🧾 Mes commandes",fashion:"👗 Mode",cat:"👑 Catégories",all:"Tous",mobile:"Mobile",electronic:"Électronique",beauty:"Beauté",home2:"Maison",kids:"Enfants",sports:"Sports",flash:"FLASH SALE",end:"Fin:",latest:"Tous les produits",why:"Pourquoi South BD Shop?",why1:"Boutique de confiance - 100% Original",why2:"Livraison rapide - 64 districts",why3:"Support - 01325118555",why4:"Meilleur prix",hotline:"Hotline: 01325118555",payline:"bKash / Nagad / Rocket: 01325118555",total:"Total",viewCart:"Voir panier",add:"Ajouter au panier",buy:"Acheter",checkout:"Commander",empty:"Aucun produit pour le moment."},
+ms:{search:"Cari...",home:"🏠 Utama",login:"👤 Log Masuk",track:"📦 Jejak Pesanan",my:"🧾 Pesanan Saya",fashion:"👗 Fesyen",cat:"👑 Kategori",all:"Semua",mobile:"Telefon",electronic:"Elektronik",beauty:"Kecantikan",home2:"Rumah",kids:"Kanak-kanak",sports:"Sukan",flash:"FLASH SALE",end:"Tamat:",latest:"Semua Produk",why:"Kenapa South BD Shop?",why1:"Kedai Dipercayai - 100% Original",why2:"Penghantaran Pantas - 64 Daerah",why3:"Sokongan - 01325118555",why4:"Harga Terbaik",hotline:"Hotline: 01325118555",payline:"bKash / Nagad / Rocket: 01325118555",total:"Jumlah",viewCart:"Lihat Troli",add:"Tambah ke Troli",buy:"Beli Sekarang",checkout:"Daftar Keluar",empty:"Tiada produk lagi."},
+id:{search:"Cari...",home:"🏠 Beranda",login:"👤 Masuk",track:"📦 Lacak Pesanan",my:"🧾 Pesanan Saya",fashion:"👗 Fashion",cat:"👑 Kategori",all:"Semua",mobile:"HP",electronic:"Elektronik",beauty:"Kecantikan",home2:"Rumah",kids:"Anak",sports:"Olahraga",flash:"FLASH SALE",end:"Berakhir:",latest:"Semua Produk",why:"Kenapa South BD Shop?",why1:"Toko Terpercaya - 100% Original",why2:"Pengiriman Cepat - 64 Distrik",why3:"Dukungan - 01325118555",why4:"Harga Terbaik",hotline:"Hotline: 01325118555",payline:"bKash / Nagad / Rocket: 01325118555",total:"Total",viewCart:"Lihat Keranjang",add:"Tambah Keranjang",buy:"Beli Sekarang",checkout:"Checkout",empty:"Belum ada produk."}
 };
 let currentLang = localStorage.getItem('sbd_lang') || 'bn';
-function setLang(l){
-  currentLang = l; localStorage.setItem('sbd_lang', l);
-  let t = LANGS[l];
-  document.querySelectorAll('[data-t]').forEach(el => { let k = el.getAttribute('data-t'); if(t[k]) el.innerText = t[k]; });
-  document.querySelectorAll('[data-ph]').forEach(el => { let k = el.getAttribute('data-ph'); if(t[k]) el.placeholder = t[k]; });
-  document.getElementById('langSelect').value = l;
-  document.documentElement.lang = l;
-  document.body.style.direction = (l=='ar'||l=='ur') ? 'rtl' : 'ltr';
-  render(products);
-}
+function setLang(l){ currentLang=l; localStorage.setItem('sbd_lang',l); let t=LANGS[l]; document.querySelectorAll('[data-t]').forEach(el=>{let k=el.getAttribute('data-t'); if(t[k]) el.innerHTML=t[k];}); document.querySelectorAll('[data-ph]').forEach(el=>{let k=el.getAttribute('data-ph'); if(t[k]) el.placeholder=t[k];}); document.getElementById('langSelect').value=l; document.documentElement.lang=l; document.body.style.direction=(l=='ar'||l=='ur')?'rtl':'ltr'; render(products); }
 const ADMIN_PASS="01325118555"; let isAdmin=localStorage.getItem('sbd_admin')=='yes';
 function openAdminLogin(){ if(isAdmin){showPage('admin');return;} openModal(`<span style="float:right;cursor:pointer" onclick="closeModal()">✕</span><h2>Admin Login</h2><input id="adminPass" type="password" placeholder="Password"><button class="btn" onclick="checkAdmin()">Login</button>`);}
 function checkAdmin(){let p=document.getElementById('adminPass').value; if(p==ADMIN_PASS){isAdmin=true;localStorage.setItem('sbd_admin','yes');closeModal();showPage('admin');} else alert('Wrong Password!');}
 function adminLogout(){isAdmin=false;localStorage.removeItem('sbd_admin');showPage('home');}
 const BKASH_NUMBER="01325118555", NAGAD_NUMBER="01325118555", ROCKET_NUMBER="01325118555";
-let products=[
-{name:"Premium Full Sleeve T-Shirt - B Fashion",cat:"ফ্যাশন",price:500,old:950,img:"product1.jpg",desc:"100% Cotton | Size M/L/XL/XXL",likes:128,rating:4.9,sold:"850+ sold"},
-{name:"Wireless Earbuds Pro",cat:"ইলেকট্রনিক্স",price:890,old:1890,img:"https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=500",desc:"Best Sound",likes:85,rating:4.8,sold:"1.2k sold"},
-{name:"Smart Watch X8 Ultra",cat:"ইলেকট্রনিক্স",price:1450,old:2990,img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500",desc:"HD Display",likes:64,rating:4.7,sold:"900+ sold"},
-{name:"Men's Premium Sneakers",cat:"ফ্যাশন",price:1299,old:2499,img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500",desc:"Premium",likes:92,rating:4.8,sold:"600+ sold"},
-];
+// ডিফল্ট প্রোডাক্ট নাই - তুমি যা পোস্ট করবা শুধু তাই থাকবে
+let products = JSON.parse(localStorage.getItem('sbd_products')||'[]');
+function saveProducts(){ localStorage.setItem('sbd_products', JSON.stringify(products)); }
 let tempImg="", cart=[], orders=JSON.parse(localStorage.getItem('sbd_orders')||'[]'), user=localStorage.getItem('sbd_user')||'', selectedPay='Cash on Delivery', selectedArea=60;
 function previewImg(e){let f=e.target.files[0]; if(!f) return; let r=new FileReader(); r.onload=function(){tempImg=r.result; let p=document.getElementById('preview'); p.src=tempImg; p.style.display='block';}; r.readAsDataURL(f);}
-function render(list){
- let t=LANGS[currentLang];
- document.getElementById('feed').innerHTML=list.map(p=>{
-  let idx=products.indexOf(p);
-  return `<div class="card"><img src="${p.img}" onerror="this.src='https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500'"><div class="card-body"><b>${p.name}</b><div style="color:#FFA500;font-size:12px">★★★★★ ${p.rating} | ${p.sold}</div><div><span class="price">৳${p.price}</span> <span class="old">৳${p.old}</span></div><button class="btn" onclick="addToCart(${idx})">${t.add}</button><button class="btn2" onclick="addToCart(${idx});openCart()">${t.buy}</button></div></div>`}).join('');
- renderAdmin();
-}
-function publishPost(){
- if(!isAdmin) return alert('Admin Login First!');
- let n=document.getElementById('pName').value, d=document.getElementById('pDesc').value, c=document.getElementById('pCat').value, pr=+document.getElementById('pPrice').value, old=+document.getElementById('pOld').value||pr*1.5, link=document.getElementById('pImg').value;
- let img=tempImg || link || 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500';
- if(!n||!pr) return alert('Name & Price!');
- products.unshift({name:n,cat:c,price:pr,old:old,img:img,desc:d,likes:0,rating:4.8,sold:"New"});
- tempImg=""; document.getElementById('preview').style.display='none';
- document.getElementById('pName').value=''; document.getElementById('pDesc').value=''; document.getElementById('pPrice').value=''; document.getElementById('pOld').value=''; document.getElementById('pImg').value='';
- render(products); showPage('home'); alert('Posted!');
-}
-function delProduct(i){products.splice(i,1); render(products);}
+function render(list){ let t=LANGS[currentLang]; if(!list.length){ document.getElementById('feed').innerHTML=`<div class="empty">🛍️<br>${t.empty}</div>`; renderAdmin(); return; } document.getElementById('feed').innerHTML=list.map(p=>{ let idx=products.indexOf(p); return `<div class="card"><img src="${p.img}" onerror="this.src='https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500'"><div class="card-body"><b>${p.name}</b><div style="color:#FFA500;font-size:12px">★★★★★ ${p.rating} | ${p.sold}</div><div style="font-size:11px;color:#777">${p.desc||''}</div><div><span class="price">৳${p.price}</span> <span class="old">৳${p.old}</span></div><button class="btn" onclick="addToCart(${idx})">${t.add}</button><button class="btn2" onclick="addToCart(${idx});openCart()">${t.buy}</button></div></div>`}).join(''); renderAdmin(); }
+function publishPost(){ if(!isAdmin) return alert('Admin Login First!'); let n=document.getElementById('pName').value, d=document.getElementById('pDesc').value, c=document.getElementById('pCat').value, pr=+document.getElementById('pPrice').value, old=+document.getElementById('pOld').value||pr*1.5, link=document.getElementById('pImg').value; let img=tempImg || link || 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500'; if(!n||!pr) return alert('Name & Price!'); products.unshift({name:n,cat:c,price:pr,old:old,img:img,desc:d,likes:0,rating:4.8,sold:"New"}); saveProducts(); tempImg=""; document.getElementById('preview').style.display='none'; document.getElementById('pName').value=''; document.getElementById('pDesc').value=''; document.getElementById('pPrice').value=''; document.getElementById('pOld').value=''; document.getElementById('pImg').value=''; render(products); showPage('home'); alert('Posted!'); }
+function delProduct(i){products.splice(i,1); saveProducts(); render(products);}
 function addToCart(i){cart.push(products[i]);updateCart();}
 function updateCart(){let tot=cart.reduce((a,b)=>a+b.price,0);document.getElementById('count').innerText=cart.length;document.getElementById('count2').innerText=cart.length;document.getElementById('total').innerText=tot;}
 function filterCat(c){showPage('home'); if(c=='সব') render(products); else render(products.filter(p=>p.cat==c));}
@@ -179,31 +166,14 @@ function openModal(h){document.getElementById('modalContent').innerHTML=h;docume
 function closeModal(){document.getElementById('modal').style.display='none'}
 function openLogin(){openModal(`<span style="float:right;cursor:pointer" onclick="closeModal()">✕</span><h2>${LANGS[currentLang].login}</h2><input id="uName" placeholder="Name"><input id="uPhone" placeholder="Mobile"><input id="uPass" type="password" placeholder="Password"><button class="btn" onclick="doLogin()">Login</button>`)}
 function doLogin(){let n=document.getElementById('uName').value||'Customer';user=n;localStorage.setItem('sbd_user',n);closeModal();}
-function openCart(){
- let t=LANGS[currentLang];
- let items=cart.length?cart.map(p=>`<p>• ${p.name} - ৳${p.price}</p>`).join(''):'<p>Cart Empty</p>';
- let tot=cart.reduce((a,b)=>a+b.price,0);
- openModal(`<span style="float:right;cursor:pointer" onclick="closeModal()">✕</span><h2>${t.checkout}</h2>${items}<h3 style="margin-top:12px">Delivery Address</h3><input id="cName" placeholder="Name *" value="${user}"><input id="cPhone" placeholder="Mobile *"><textarea id="cAddr" placeholder="Full Address *"></textarea><select id="cArea" onchange="changeArea(this.value)"><option value="60">Dhaka - ৳60</option><option value="120">Outside Dhaka - ৳120</option></select><h3 style="margin-top:12px">Payment</h3><div class="pay active" onclick="selPay(this,'Cash on Delivery')">💵 <b style="flex:1">Cash on Delivery</b></div><div class="pay" onclick="selPay(this,'bKash')">📱 <b style="flex:1">bKash</b><small>${BKASH_NUMBER}</small></div><div class="pay" onclick="selPay(this,'Nagad')">🧡 <b style="flex:1">Nagad</b><small>${NAGAD_NUMBER}</small></div><div class="pay" onclick="selPay(this,'Rocket')">🚀 <b style="flex:1">Rocket</b><small>${ROCKET_NUMBER}</small></div><div id="payInfo" style="background:#fff8e1;padding:11px;border-radius:8px">Pay on delivery.</div><div id="trxBox" style="display:none"><input id="trxId" placeholder="TrxID"><input id="senderNum" placeholder="Sender Number"></div><div style="background:#f5f5f5;padding:12px;border-radius:10px;margin-top:12px">Total: ৳<span id="grandTotal">${tot+60}</span></div><button class="btn" onclick="placeOrder(${tot})">Confirm Order</button>`);
-}
+function openCart(){ let t=LANGS[currentLang]; let items=cart.length?cart.map(p=>`<p>• ${p.name} - ৳${p.price}</p>`).join(''):'<p>Cart Empty</p>'; let tot=cart.reduce((a,b)=>a+b.price,0); openModal(`<span style="float:right;cursor:pointer" onclick="closeModal()">✕</span><h2>${t.checkout}</h2>${items}<h3 style="margin-top:12px">Delivery Address</h3><input id="cName" placeholder="Name *" value="${user}"><input id="cPhone" placeholder="Mobile *"><textarea id="cAddr" placeholder="Full Address *"></textarea><select id="cArea" onchange="changeArea(this.value)"><option value="60">Dhaka - ৳60</option><option value="120">Outside Dhaka - ৳120</option></select><h3 style="margin-top:12px">Payment</h3><div class="pay active" onclick="selPay(this,'Cash on Delivery')">💵 <b style="flex:1">Cash on Delivery</b></div><div class="pay" onclick="selPay(this,'bKash')">📱 <b style="flex:1">bKash</b><small>${BKASH_NUMBER}</small></div><div class="pay" onclick="selPay(this,'Nagad')">🧡 <b style="flex:1">Nagad</b><small>${NAGAD_NUMBER}</small></div><div class="pay" onclick="selPay(this,'Rocket')">🚀 <b style="flex:1">Rocket</b><small>${ROCKET_NUMBER}</small></div><div id="payInfo" style="background:#fff8e1;padding:11px;border-radius:8px">Pay on delivery.</div><div id="trxBox" style="display:none"><input id="trxId" placeholder="TrxID"><input id="senderNum" placeholder="Sender Number"></div><div style="background:#f5f5f5;padding:12px;border-radius:10px;margin-top:12px">Total: ৳<span id="grandTotal">${tot+60}</span></div><button class="btn" onclick="placeOrder(${tot})">Confirm Order</button>`); }
 function changeArea(v){selectedArea=+v; let tot=cart.reduce((a,b)=>a+b.price,0); document.getElementById('grandTotal').innerText=tot+ +v;}
 function selPay(el,name){document.querySelectorAll('.pay').forEach(e=>e.classList.remove('active')); el.classList.add('active'); selectedPay=name;let m={'Cash on Delivery':'Pay on delivery.','bKash':'bKash: '+BKASH_NUMBER,'Nagad':'Nagad: '+NAGAD_NUMBER,'Rocket':'Rocket: '+ROCKET_NUMBER}; document.getElementById('payInfo').innerHTML=m[name]; document.getElementById('trxBox').style.display=(name=='bKash'||name=='Nagad'||name=='Rocket')?'block':'none';}
-function placeOrder(t){
- if(!cart.length) return alert('Cart Empty!');
- let name=document.getElementById('cName').value, phone=document.getElementById('cPhone').value, addr=document.getElementById('cAddr').value;
- if(!name||!phone||!addr) return alert('Fill Name, Mobile & Address!');
- if((selectedPay=='bKash'||selectedPay=='Nagad'||selectedPay=='Rocket') && !document.getElementById('trxId').value) return alert('Enter TrxID!');
- let trx=document.getElementById('trxId')?document.getElementById('trxId').value:'';
- let id='SBD'+Math.floor(100000+Math.random()*900000);
- let o={id:id,items:cart.map(c=>c.name).join(', '),total:t+selectedArea,pay:selectedPay,status:1,name:name,phone:phone,addr:addr,trx:trx};
- orders.push(o); localStorage.setItem('sbd_orders',JSON.stringify(orders));
- cart=[]; updateCart(); closeModal();
- openModal(`<div style="background:#e8f8ec;padding:16px;border-radius:12px;text-align:center"><h2>Order Successful!</h2><p>Order ID: <b>${id}</b><br>Total: ৳${t+selectedArea}</p><button class="btn" onclick="closeModal();openTrack()">Track Order</button></div>`);
- renderAdmin();
-}
+function placeOrder(t){ if(!cart.length) return alert('Cart Empty!'); let name=document.getElementById('cName').value, phone=document.getElementById('cPhone').value, addr=document.getElementById('cAddr').value; if(!name||!phone||!addr) return alert('Fill Name, Mobile & Address!'); if((selectedPay=='bKash'||selectedPay=='Nagad'||selectedPay=='Rocket') && !document.getElementById('trxId').value) return alert('Enter TrxID!'); let trx=document.getElementById('trxId')?document.getElementById('trxId').value:''; let id='SBD'+Math.floor(100000+Math.random()*900000); let o={id:id,items:cart.map(c=>c.name).join(', '),total:t+selectedArea,pay:selectedPay,status:1,name:name,phone:phone,addr:addr,trx:trx}; orders.push(o); localStorage.setItem('sbd_orders',JSON.stringify(orders)); cart=[]; updateCart(); closeModal(); openModal(`<div style="background:#e8f8ec;padding:16px;border-radius:12px;text-align:center"><h2>Order Successful!</h2><p>Order ID: <b>${id}</b><br>Total: ৳${t+selectedArea}</p><button class="btn" onclick="closeModal();openTrack()">Track Order</button></div>`); renderAdmin(); }
 function openMyOrders(){let list=orders.length?orders.map(o=>`<div class="orderCard"><b>${o.id}</b> - ৳${o.total} | ${o.pay}<br><small>${o.items}</small></div>`).join(''):'<p>No orders</p>'; openModal(`<span style="float:right;cursor:pointer" onclick="closeModal()">✕</span><h2>${LANGS[currentLang].my}</h2>${list}`);}
 function openTrack(){let list=orders.length?orders.map(o=>`<div class="orderCard"><b>${o.id}</b> - ৳${o.total}<br><small>Status: ${['','Received','Packing','On Courier','Delivered'][o.status]}</small></div>`).join(''):'<p>No orders</p>'; openModal(`<span style="float:right;cursor:pointer" onclick="closeModal()">✕</span><h2>${LANGS[currentLang].track}</h2><input id="trackId" placeholder="Order ID"><button class="btn" onclick="trackById()">Track</button>${list}`);}
 function trackById(){let id=document.getElementById('trackId').value;let o=orders.find(x=>x.id==id);alert(o?'Status: '+['','Received','Packing','On Courier','Delivered'][o.status]:'Not found');}
-function renderAdmin(){document.getElementById('statProd').innerText=products.length; document.getElementById('statOrder').innerText=orders.length; document.getElementById('statSale').innerText='৳'+orders.reduce((a,b)=>a+b.total,0); document.getElementById('sellerList').innerHTML=products.map((p,i)=>`<div class="sellerRow"><img src="${p.img}"><div style="flex:1"><b>${p.name}</b><br><small>${p.cat} - ৳${p.price}</small></div><button onclick="delProduct(${i})" style="background:#ff4444;color:#fff;border:none;padding:6px 10px;border-radius:6px">Delete</button></div>`).join(''); document.getElementById('sellerOrders').innerHTML=orders.length?orders.map(o=>`<div class="orderCard"><b>${o.id}</b> - ৳${o.total} - ${o.pay}<br><small>${o.items}<br>${o.name} | ${o.phone}<br>${o.addr}</small></div>`).join(''):'<p>No orders</p>';}
+function renderAdmin(){document.getElementById('statProd').innerText=products.length; document.getElementById('statOrder').innerText=orders.length; document.getElementById('statSale').innerText='৳'+orders.reduce((a,b)=>a+b.total,0); document.getElementById('sellerList').innerHTML=products.length?products.map((p,i)=>`<div class="sellerRow"><img src="${p.img}"><div style="flex:1"><b>${p.name}</b><br><small>${p.cat} - ৳${p.price}</small></div><button onclick="delProduct(${i})" style="background:#ff4444;color:#fff;border:none;padding:6px 10px;border-radius:6px">Delete</button></div>`).join(''):'<p>No products yet</p>'; document.getElementById('sellerOrders').innerHTML=orders.length?orders.map(o=>`<div class="orderCard"><b>${o.id}</b> - ৳${o.total} - ${o.pay}<br><small>${o.items}<br>${o.name} | ${o.phone}<br>${o.addr}</small></div>`).join(''):'<p>No orders</p>';}
 document.getElementById('langSelect').value = currentLang;
 setLang(currentLang);
 let sec=2*3600+59*60+59; setInterval(()=>{sec--;let h=String(Math.floor(sec/3600)).padStart(2,'0'),m=String(Math.floor(sec%3600/60)).padStart(2,'0'),s=String(sec%60).padStart(2,'0');let el=document.getElementById('timer'); if(el) el.innerText=h+':'+m+':'+s},1000);

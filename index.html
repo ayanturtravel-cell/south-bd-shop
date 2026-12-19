@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>South BD Shop - Best Online Shop in BD</title>
+<title>South BD Shop</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -11,164 +11,214 @@
 <body class="bg-gray-100 pb-24">
 
 <!-- HEADER -->
-<header class="bg-green-700 text-white p-4 flex justify-between items-center sticky top-0 z-50 shadow">
-  <h1 class="text-xl font-bold">🛒 South BD Shop</h1>
+<header class="bg-green-700 text-white p-3 flex justify-between items-center sticky top-0 z-50 shadow">
+  <h1 class="text-lg font-bold">🛒 South BD Shop</h1>
   <div class="flex items-center gap-2">
-    <button onclick="openCart()" class="bg-yellow-400 text-black px-3 py-2 rounded-full font-bold">🛒 Cart (<span id="cartCount">0</span>)</button>
-    <div id="userArea">
-      <button onclick="googleLogin()" class="bg-white text-green-700 px-4 py-2 rounded-full font-bold text-sm">Continue with Google</button>
-    </div>
+    <button onclick="openCart()" class="bg-yellow-400 text-black px-3 py-2 rounded-full font-bold text-sm">🛒 <span id="cartCount">0</span></button>
+    <button onclick="openAdmin()" class="bg-black px-3 py-2 rounded-full text-sm font-bold">⚙️ Admin</button>
+    <div id="userArea"><button onclick="googleLogin()" class="bg-white text-green-700 px-3 py-2 rounded-full font-bold text-sm">Google Login</button></div>
   </div>
 </header>
 
-<!-- BANNER -->
-<div class="bg-gradient-to-r from-green-600 to-green-800 text-white p-6 text-center">
-  <h2 class="text-2xl font-bold">ঈদ কালেকশন ২০২৬</h2>
-  <p class="text-sm opacity-90 mt-1">সারা বাংলাদেশে ক্যাশ অন ডেলিভারি • ২-৩ দিনে ডেলিভারি • 📞 01325-118555</p>
+<!-- BANNER - তোমার ছবি বসবে -->
+<div class="relative">
+  <img id="bannerImg" src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&q=80" class="w-full h-48 md:h-64 object-cover">
+  <div class="absolute inset-0 bg-black bg-opacity-40 flex flex-col items-center justify-center text-white text-center p-4">
+    <h2 class="text-2xl md:text-3xl font-bold">South BD Shop</h2>
+    <p class="text-sm">ঈদ কালেকশন ২০২৬ • ক্যাশ অন ডেলিভারি • 📞 01325-118555</p>
+    <a href="https://wa.me/8801325118555" target="_blank" class="bg-green-500 px-5 py-2 rounded-full font-bold mt-3 text-sm">💬 WhatsApp এ মেসেজ করুন</a>
+  </div>
 </div>
 
-<!-- PRODUCTS -->
-<main id="productGrid" class="p-4 grid grid-cols-2 md:grid-cols-4 gap-4"></main>
+<!-- FACEBOOK STYLE POST BOX - Admin এর জন্য -->
+<div class="max-w-2xl mx-auto px-3 mt-4">
+  <div onclick="openAdmin()" class="bg-white rounded-2xl shadow p-3 flex items-center gap-3 cursor-pointer">
+    <img src="https://via.placeholder.com/40" class="w-10 h-10 rounded-full">
+    <div class="bg-gray-100 flex-1 rounded-full px-4 py-2 text-gray-500 text-sm">নতুন প্রোডাক্ট পোস্ট করুন...</div>
+    <span class="text-2xl">📸</span>
+  </div>
+</div>
 
-<!-- CART DRAWER -->
+<!-- PRODUCTS FEED - Facebook এর মতো -->
+<main id="productFeed" class="max-w-2xl mx-auto px-3 mt-4 space-y-4"></main>
+
+<!-- CART -->
 <div id="cartDrawer" class="fixed inset-0 bg-black bg-opacity-50 hidden z-[60]">
   <div class="bg-white absolute right-0 top-0 h-full w-[92%] max-w-sm p-4 overflow-y-auto">
-    <div class="flex justify-between items-center">
-      <h2 class="text-lg font-bold">🛒 Your Cart</h2>
-      <button onclick="closeCart()" class="text-2xl">✕</button>
-    </div>
+    <div class="flex justify-between"><h2 class="font-bold text-lg">🛒 Cart</h2><button onclick="closeCart()" class="text-2xl">✕</button></div>
     <div id="cartItems" class="mt-4 space-y-3"></div>
-    <div class="border-t mt-4 pt-3">
-      <div class="flex justify-between font-bold text-lg"><span>Total:</span><span>৳ <span id="cartTotal">0</span></span></div>
-      <p class="text-xs text-gray-500 mt-1">ডেলিভারি চার্জ: ঢাকা ৬০৳, ঢাকার বাইরে ১৩০৳ (ক্যাশ অন ডেলিভারি)</p>
-      <button onclick="openCheckout()" class="bg-green-700 text-white w-full py-3 rounded-xl font-bold mt-3">Checkout / অর্ডার করুন</button>
-    </div>
+    <div class="border-t mt-4 pt-3"><div class="flex justify-between font-bold">Total: ৳ <span id="cartTotal">0</span></div>
+    <button onclick="openCheckout()" class="bg-green-700 text-white w-full py-3 rounded-xl font-bold mt-3">Checkout</button></div>
   </div>
 </div>
 
-<!-- CHECKOUT MODAL -->
+<!-- CHECKOUT -->
 <div id="checkoutModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-[70] flex items-center justify-center p-4">
   <div class="bg-white w-full max-w-md rounded-2xl p-5">
-    <h2 class="text-xl font-bold text-center">✅ Checkout</h2>
-    <p class="text-center text-sm text-gray-500">Total: ৳ <span id="checkoutTotal">0</span></p>
+    <h2 class="font-bold text-xl text-center">✅ Checkout - ৳ <span id="checkoutTotal">0</span></h2>
     <input id="custName" placeholder="আপনার নাম *" class="w-full border p-3 rounded-xl mt-4">
-    <input id="custPhone" placeholder="মোবাইল নম্বর * 01XXXXXXXXX" class="w-full border p-3 rounded-xl mt-3">
-    <textarea id="custAddress" placeholder="সম্পূর্ণ ঠিকানা * (বাসা, রোড, এলাকা, জেলা)" class="w-full border p-3 rounded-xl mt-3"></textarea>
-    <select id="custDistrict" class="w-full border p-3 rounded-xl mt-3">
-      <option value="Dhaka">ঢাকা - ৬০৳</option>
-      <option value="Outside Dhaka">ঢাকার বাইরে - ১৩০৳</option>
-    </select>
-    <button onclick="placeOrder()" class="bg-green-700 text-white w-full py-3 rounded-xl font-bold mt-4">অর্ডার কনফার্ম করুন (WhatsApp)</button>
-    <button onclick="closeCheckout()" class="w-full py-2 text-gray-500 mt-2">বাতিল</button>
+    <input id="custPhone" placeholder="মোবাইল নম্বর *" class="w-full border p-3 rounded-xl mt-3">
+    <textarea id="custAddress" placeholder="সম্পূর্ণ ঠিকানা *" class="w-full border p-3 rounded-xl mt-3"></textarea>
+    <select id="custDistrict" class="w-full border p-3 rounded-xl mt-3"><option value="Dhaka">ঢাকা - ৬০৳</option><option value="Outside Dhaka">ঢাকার বাইরে - ১৩০৳</option></select>
+    <button onclick="placeOrder()" class="bg-green-700 text-white w-full py-3 rounded-xl font-bold mt-4">অর্ডার কনফার্ম (WhatsApp)</button>
+    <button onclick="closeCheckout()" class="w-full py-2 text-gray-500">বাতিল</button>
   </div>
 </div>
 
-<!-- FOOTER -->
-<footer class="bg-gray-800 text-white text-center p-4 mt-6">
-  <p class="font-bold">South BD Shop</p>
-  <p class="text-sm">📞 01325-118555 | 📍 Dhaka, Bangladesh</p>
-  <p class="text-xs text-gray-400 mt-1">ক্যাশ অন ডেলিভারি - সারা বাংলাদেশ</p>
-</footer>
+<!-- ADMIN PANEL -->
+<div id="adminModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-[80] flex items-center justify-center p-4">
+  <div class="bg-white w-full max-w-lg rounded-2xl p-5 max-h-[90vh] overflow-y-auto">
+    <div class="flex justify-between"><h2 class="font-bold text-xl">⚙️ Admin Panel</h2><button onclick="closeAdmin()" class="text-2xl">✕</button></div>
+
+    <div id="adminLoginBox">
+      <p class="text-sm text-gray-500 mt-2">Admin পাসওয়ার্ড দাও (ডিফল্ট: <b>admin123</b>)</p>
+      <input id="adminPass" type="password" placeholder="পাসওয়ার্ড" class="w-full border p-3 rounded-xl mt-2">
+      <button onclick="adminLogin()" class="bg-black text-white w-full py-3 rounded-xl font-bold mt-3">Login as Admin</button>
+    </div>
+
+    <div id="adminPanelBox" class="hidden">
+      <!-- BANNER CHANGE -->
+      <h3 class="font-bold mt-4 bg-yellow-100 p-2 rounded-lg">🖼️ ব্যানার ফটো চেঞ্জ করুন</h3>
+      <input type="file" id="bannerFile" accept="image/*" class="w-full border p-2 rounded-xl mt-2">
+      <button onclick="changeBanner()" class="bg-blue-600 text-white w-full py-2 rounded-xl font-bold mt-2">ব্যানার আপলোড করুন</button>
+
+      <!-- ADD PRODUCT - Facebook Post এর মতো -->
+      <h3 class="font-bold mt-5 bg-green-100 p-2 rounded-lg">📝 নতুন প্রোডাক্ট পোস্ট করুন</h3>
+      <input id="newName" placeholder="প্রোডাক্টের নাম - যেমন: Premium Panjabi" class="w-full border p-3 rounded-xl mt-2">
+      <input id="newPrice" type="number" placeholder="দাম - যেমন: 1250" class="w-full border p-3 rounded-xl mt-2">
+      <textarea id="newDesc" placeholder="বিবরণ লিখুন - যেমন: ১০০% কটন, সব সাইজ আছে..." class="w-full border p-3 rounded-xl mt-2"></textarea>
+      <label class="text-sm text-gray-500">প্রোডাক্টের ছবি:</label>
+      <input type="file" id="newImgFile" accept="image/*" class="w-full border p-2 rounded-xl mt-1">
+      <input id="newImgUrl" placeholder="অথবা ছবির লিংক পেস্ট করুন" class="w-full border p-3 rounded-xl mt-2">
+      <button onclick="addProduct()" class="bg-green-700 text-white w-full py-3 rounded-xl font-bold mt-3">📤 Post করুন</button>
+
+      <!-- MANAGE PRODUCTS -->
+      <h3 class="font-bold mt-5">📦 প্রোডাক্ট ম্যানেজ করুন</h3>
+      <div id="adminProductList" class="space-y-2 mt-2"></div>
+      <button onclick="resetProducts()" class="bg-red-100 text-red-600 w-full py-2 rounded-xl mt-4 text-sm">সব প্রোডাক্ট ডিলিট করে আগের মতো করুন</button>
+    </div>
+  </div>
+</div>
 
 <script>
 // ===== FIREBASE =====
-const firebaseConfig = {
-  apiKey: "AIzaSyAma5y5lNIWiIjezlsc8tk2-5yO1W1qhSI",
-  authDomain: "south-bd-shop.firebaseapp.com",
-  projectId: "south-bd-shop",
-  storageBucket: "south-bd-shop.firebasestorage.app",
-  messagingSenderId: "516810012666",
-  appId: "1:516810012666:web:ae865dece6f3d270bb9643"
-};
+const firebaseConfig = { apiKey: "AIzaSyAma5y5lNIWiIjezlsc8tk2-5yO1W1qhSI", authDomain: "south-bd-shop.firebaseapp.com", projectId: "south-bd-shop", storageBucket: "south-bd-shop.firebasestorage.app", messagingSenderId: "516810012666", appId: "1:516810012666:web:ae865dece6f3d270bb9643" };
 firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
 const provider = new firebase.auth.GoogleAuthProvider();
 
-// ===== PRODUCTS =====
-const products = [
-  {id:1, name:"Premium Panjabi - সাদা", price:1250, img:"https://images.unsplash.com/photo-1597983073493-88cd35cf93b0?w=500&q=80"},
-  {id:2, name:"Cotton Shirt - নীল", price:950, img:"https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=500&q=80"},
-  {id:3, name:"Sneakers - সাদা", price:1850, img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=80"},
-  {id:4, name:"Smart Watch", price:2450, img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&q=80"},
-  {id:5, name:"Denim Jacket", price:1650, img:"https://images.unsplash.com/photo-1551028719-00167b16eac5?w=500&q=80"},
-  {id:6, name:"T-Shirt - কালো", price:550, img:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500&q=80"},
-  {id:7, name:"Leather Wallet", price:750, img:"https://images.unsplash.com/photo-1627123424574-724758594e93?w=500&q=80"},
-  {id:8, name:"Sunglass - স্টাইলিশ", price:850, img:"https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=500&q=80"},
+// ===== DATA =====
+let defaultProducts = [
+  {id:1, name:"Premium Panjabi - সাদা", price:1250, desc:"১০০% কটন, প্রিমিয়াম কোয়ালিটি, সব সাইজ আছে।", img:"https://images.unsplash.com/photo-1597983073493-88cd35cf93b0?w=600&q=80", likes:42, time:"2 ঘণ্টা আগে"},
+  {id:2, name:"Cotton Shirt - নীল", price:950, desc:"আরামদায়ক কটন শার্ট, অফিস + ক্যাজুয়াল দুইটাই চলবে।", img:"https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=600&q=80", likes:28, time:"5 ঘণ্টা আগে"},
+  {id:3, name:"Sneakers - সাদা", price:1850, desc:"লাইটওয়েট, দৌড়ানো + প্রতিদিন পরার জন্য বেস্ট।", img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80", likes:67, time:"১ দিন আগে"},
+  {id:4, name:"Smart Watch", price:2450, desc:"ব্লুটুথ কলিং, হার্ট রেট, ৭ দিন ব্যাটারি ব্যাকআপ।", img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&q=80", likes:91, time:"১ দিন আগে"},
 ];
-
+let products = JSON.parse(localStorage.getItem('sb_products') || 'null') || defaultProducts;
 let cart = JSON.parse(localStorage.getItem('sb_cart') || '[]');
+let savedBanner = localStorage.getItem('sb_banner');
+if(savedBanner) document.getElementById('bannerImg').src = savedBanner;
 
+// ===== RENDER - Facebook Post Style =====
 function renderProducts(){
-  document.getElementById('productGrid').innerHTML = products.map(p => `
-    <div class="bg-white rounded-2xl shadow overflow-hidden">
-      <img src="${p.img}" class="w-full h-44 object-cover" onerror="this.src='https://via.placeholder.com/300'">
-      <div class="p-3">
-        <h2 class="font-bold text-sm">${p.name}</h2>
-        <p class="text-green-700 font-bold mt-1">৳ ${p.price}</p>
-        <button onclick="addToCart(${p.id})" class="bg-green-700 text-white w-full py-2 rounded-lg mt-2 font-bold text-sm">Add to Cart</button>
+  document.getElementById('productFeed').innerHTML = products.map(p=>`
+  <div class="bg-white rounded-2xl shadow overflow-hidden">
+    <div class="p-3 flex items-center gap-3">
+      <img src="https://via.placeholder.com/40" class="w-10 h-10 rounded-full">
+      <div><p class="font-bold text-sm">South BD Shop ✅</p><p class="text-xs text-gray-500">${p.time || 'এখনই'} • 🌍 Public</p></div>
+      <span class="ml-auto text-gray-400">•••</span>
+    </div>
+    <p class="px-4 pb-2 text-sm">${p.desc || ''}</p>
+    <img src="${p.img}" class="w-full h-72 object-cover" onerror="this.src='https://via.placeholder.com/600'">
+    <div class="p-4">
+      <div class="flex justify-between items-center">
+        <div><h2 class="font-bold">${p.name}</h2><p class="text-green-700 font-bold text-lg">৳ ${p.price} <span class="text-xs text-gray-400 line-through">৳ ${Math.round(p.price*1.3)}</span> <span class="text-xs bg-red-100 text-red-600 px-2 py-1 rounded-full">-23% OFF</span></p></div>
       </div>
-    </div>`).join('');
-}
-
-function addToCart(id){
-  let item = cart.find(i=>i.id===id);
-  if(item) item.qty++;
-  else { let p = products.find(p=>p.id===id); cart.push({...p, qty:1}); }
-  saveCart(); alert("✅ Cart এ যোগ হয়েছে!");
-}
-function saveCart(){
-  localStorage.setItem('sb_cart', JSON.stringify(cart));
+      <p class="text-xs text-gray-500 mt-1">❤️ ${p.likes || 0} জন পছন্দ করেছে • 🚚 ক্যাশ অন ডেলিভারি</p>
+      <div class="flex gap-2 mt-3 border-t pt-3">
+        <button onclick="likeProduct(${p.id})" class="flex-1 bg-gray-100 py-2 rounded-full font-bold text-sm">👍 Like</button>
+        <button onclick="shareProduct('${p.name}')" class="flex-1 bg-gray-100 py-2 rounded-full font-bold text-sm">↗️ Share</button>
+        <button onclick="addToCart(${p.id})" class="flex-1 bg-green-700 text-white py-2 rounded-full font-bold text-sm">🛒 Add to Cart</button>
+      </div>
+      <button onclick="buyNow(${p.id})" class="w-full bg-yellow-400 py-3 rounded-xl font-bold mt-2">⚡ এখনই কিনুন</button>
+    </div>
+  </div>`).join('');
   updateCartUI();
 }
+function likeProduct(id){ let p=products.find(x=>x.id===id); p.likes=(p.likes||0)+1; saveProducts(); renderProducts(); }
+function shareProduct(name){ let t=`${name} - South BD Shop থেকে কিনুন! 📞 01325-118555`; window.open(`https://wa.me/?text=${encodeURIComponent(t)}`,'_blank'); }
+function buyNow(id){ addToCart(id, true); openCart(); }
+
+// ===== CART =====
+function addToCart(id, silent){
+  let item=cart.find(i=>i.id===id);
+  if(item) item.qty++; else { let p=products.find(p=>p.id===id); cart.push({...p, qty:1}); }
+  saveCart(); if(!silent) alert("✅ Cart এ যোগ হয়েছে!");
+}
+function saveCart(){ localStorage.setItem('sb_cart', JSON.stringify(cart)); updateCartUI(); }
+function saveProducts(){ localStorage.setItem('sb_products', JSON.stringify(products)); }
 function updateCartUI(){
-  let count = cart.reduce((s,i)=>s+i.qty,0);
+  document.getElementById('cartCount').innerText = cart.reduce((s,i)=>s+i.qty,0);
   let total = cart.reduce((s,i)=>s+i.qty*i.price,0);
-  document.getElementById('cartCount').innerText = count;
   document.getElementById('cartTotal').innerText = total;
   document.getElementById('checkoutTotal').innerText = total;
-  document.getElementById('cartItems').innerHTML = cart.length===0 ? '<p class="text-center text-gray-500 py-8">কার্ট খালি 😢</p>' : cart.map((i,idx)=>`
-    <div class="flex gap-3 items-center border rounded-xl p-2">
-      <img src="${i.img}" class="w-14 h-14 object-cover rounded-lg">
-      <div class="flex-1"><p class="font-bold text-sm">${i.name}</p><p class="text-green-700">৳ ${i.price} x ${i.qty} = ৳ ${i.price*i.qty}</p></div>
-      <button onclick="removeItem(${idx})" class="text-red-500 text-xl">✕</button>
-    </div>`).join('');
+  document.getElementById('cartItems').innerHTML = cart.length===0 ? '<p class="text-center py-8 text-gray-500">কার্ট খালি 😢</p>' : cart.map((i,idx)=>`<div class="flex gap-3 items-center border rounded-xl p-2"><img src="${i.img}" class="w-14 h-14 object-cover rounded-lg"><div class="flex-1"><p class="font-bold text-sm">${i.name}</p><p class="text-green-700">৳ ${i.price} x ${i.qty}</p></div><button onclick="removeItem(${idx})" class="text-red-500">✕</button></div>`).join('');
 }
 function removeItem(idx){ cart.splice(idx,1); saveCart(); }
 function openCart(){ document.getElementById('cartDrawer').classList.remove('hidden'); updateCartUI(); }
 function closeCart(){ document.getElementById('cartDrawer').classList.add('hidden'); }
-function openCheckout(){
-  if(cart.length===0) return alert("কার্ট খালি!");
-  closeCart(); document.getElementById('checkoutModal').classList.remove('hidden');
-}
+function openCheckout(){ if(!cart.length) return alert("কার্ট খালি!"); closeCart(); document.getElementById('checkoutModal').classList.remove('hidden'); }
 function closeCheckout(){ document.getElementById('checkoutModal').classList.add('hidden'); }
-
 function placeOrder(){
-  let name = document.getElementById('custName').value.trim();
-  let phone = document.getElementById('custPhone').value.trim();
-  let addr = document.getElementById('custAddress').value.trim();
-  let district = document.getElementById('custDistrict').value;
-  if(!name || !phone || !addr) return alert("নাম, ফোন, ঠিকানা সব পূরণ করুন!");
-  let delivery = district==="Dhaka" ? 60 : 130;
-  let total = cart.reduce((s,i)=>s+i.qty*i.price,0) + delivery;
-  let itemsText = cart.map(i=>`• ${i.name} x ${i.qty} = ৳ ${i.price*i.qty}`).join('\n');
-  let msg = `🛒 *NEW ORDER - South BD Shop*%0A%0A${itemsText}%0A%0Aডেলিভারি: ৳ ${delivery}%0A*মোট: ৳ ${total}*%0A%0A👤 নাম: ${name}%0A📞 ফোন: ${phone}%0A📍 ঠিকানা: ${addr}%0A📦 জেলা: ${district}`;
-  let myWhatsApp = "8801325118555";
-  cart = []; saveCart(); closeCheckout();
-  alert("✅ অর্ডার রেডি! WhatsApp এ পাঠানো হচ্ছে...");
-  window.open(`https://wa.me/${myWhatsApp}?text=${msg}`, '_blank');
+  let name=document.getElementById('custName').value.trim(), phone=document.getElementById('custPhone').value.trim(), addr=document.getElementById('custAddress').value.trim(), district=document.getElementById('custDistrict').value;
+  if(!name||!phone||!addr) return alert("নাম, ফোন, ঠিকানা পূরণ করুন!");
+  let delivery=district==="Dhaka"?60:130, total=cart.reduce((s,i)=>s+i.qty*i.price,0)+delivery;
+  let items=cart.map(i=>`• ${i.name} x ${i.qty} = ৳ ${i.price*i.qty}`).join('\n');
+  let msg=`🛒 *NEW ORDER - South BD Shop*%0A%0A${items}%0A%0Aডেলিভারি: ৳ ${delivery}%0A*মোট: ৳ ${total}*%0A%0A👤 ${name}%0A📞 ${phone}%0A📍 ${addr}%0A📦 ${district}`;
+  cart=[]; saveCart(); closeCheckout(); alert("✅ অর্ডার রেডি! WhatsApp এ যাচ্ছে...");
+  window.open(`https://wa.me/8801325118555?text=${msg}`,'_blank');
 }
+
+// ===== ADMIN =====
+function openAdmin(){ document.getElementById('adminModal').classList.remove('hidden'); renderAdminList(); }
+function closeAdmin(){ document.getElementById('adminModal').classList.add('hidden'); }
+function adminLogin(){
+  if(document.getElementById('adminPass').value==="admin123"){
+    document.getElementById('adminLoginBox').classList.add('hidden');
+    document.getElementById('adminPanelBox').classList.remove('hidden');
+  } else alert("❌ ভুল পাসওয়ার্ড! ডিফল্ট: admin123");
+}
+function readFile(input, cb){ let f=input.files[0]; if(!f) return cb(null); let r=new FileReader(); r.onload=e=>cb(e.target.result); r.readAsDataURL(f); }
+function changeBanner(){
+  readFile(document.getElementById('bannerFile'), data=>{
+    if(!data) return alert("আগে ব্যানার ছবি সিলেক্ট করো!");
+    localStorage.setItem('sb_banner', data); document.getElementById('bannerImg').src=data; alert("✅ ব্যানার চেঞ্জ হয়ে গেছে!");
+  });
+}
+function addProduct(){
+  let name=document.getElementById('newName').value.trim(), price=parseInt(document.getElementById('newPrice').value), desc=document.getElementById('newDesc').value.trim(), url=document.getElementById('newImgUrl').value.trim();
+  if(!name||!price) return alert("নাম + দাম অবশ্যই দিতে হবে!");
+  readFile(document.getElementById('newImgFile'), data=>{
+    let img = data || url || "https://via.placeholder.com/600";
+    products.unshift({id:Date.now(), name, price, desc, img, likes:0, time:"এখনই"});
+    saveProducts(); renderProducts(); renderAdminList();
+    document.getElementById('newName').value=''; document.getElementById('newPrice').value=''; document.getElementById('newDesc').value=''; document.getElementById('newImgUrl').value='';
+    alert("✅ প্রোডাক্ট পোস্ট হয়ে গেছে! Facebook এর মতো উপরে চলে আসছে।"); closeAdmin();
+  });
+}
+function renderAdminList(){
+  document.getElementById('adminProductList').innerHTML = products.map(p=>`<div class="flex items-center gap-2 border rounded-xl p-2"><img src="${p.img}" class="w-12 h-12 object-cover rounded-lg"><div class="flex-1"><p class="font-bold text-sm">${p.name}</p><p class="text-green-700 text-sm">৳ ${p.price}</p></div><button onclick="deleteProduct(${p.id})" class="bg-red-500 text-white px-3 py-1 rounded-full text-sm">Delete</button></div>`).join('');
+}
+function deleteProduct(id){ if(!confirm("ডিলিট করবা?")) return; products=products.filter(p=>p.id!==id); saveProducts(); renderProducts(); renderAdminList(); }
+function resetProducts(){ if(!confirm("সব ডিলিট করে আগের ৪টা ফিরিয়ে আনবো?")) return; localStorage.removeItem('sb_products'); products=[...defaultProducts]; saveProducts(); renderProducts(); renderAdminList(); }
 
 // ===== LOGIN =====
-function googleLogin(){
-  auth.signInWithPopup(provider).then(r=>{ updateUserUI(r.user); }).catch(e=>alert("Error: "+e.message));
-}
+function googleLogin(){ auth.signInWithPopup(provider).then(r=>updateUserUI(r.user)).catch(e=>alert(e.message)); }
 function logout(){ auth.signOut().then(()=>location.reload()); }
-function updateUserUI(user){
-  document.getElementById('userArea').innerHTML = `<div class="flex items-center gap-2"><img src="${user.photoURL}" class="w-8 h-8 rounded-full"><span class="hidden md:inline">${user.displayName}</span><button onclick="logout()" class="bg-red-500 px-3 py-1 rounded-full text-sm">Logout</button></div>`;
-}
+function updateUserUI(u){ document.getElementById('userArea').innerHTML=`<div class="flex items-center gap-1"><img src="${u.photoURL}" class="w-8 h-8 rounded-full"><button onclick="logout()" class="bg-red-500 px-2 py-1 rounded-full text-xs">Logout</button></div>`; }
 auth.onAuthStateChanged(u=>{ if(u) updateUserUI(u); });
 
-renderProducts(); updateCartUI();
+renderProducts();
 </script>
 </body>
 </html>

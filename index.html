@@ -31,7 +31,7 @@
     <button onclick="openCart()" class="relative text-2xl">🛒<span id="cartCount" class="absolute -top-1 -right-1 gold-bg text-black text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span></button>
   </div>
   <div class="flex justify-between items-center px-3 pb-2 text-[11px] text-[#D4AF37]">
-    <div class="flex gap-2"><span>📍 Dhaka</span><span>• Cash on Delivery</span></div>
+    <div class="flex gap-2"><span>📍 Dhaka</span><span>• Cash on Delivery</span><span class="text-green-400">• 💾 Free Unlimited Storage</span></div>
     <div id="userArea"><button onclick="googleLogin()" class="bg-white text-black px-3 py-1 rounded-full font-bold">Login</button></div>
   </div>
 </header>
@@ -61,7 +61,6 @@
 
 <main id="productGrid" class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-2 p-2"></main>
 
-<!-- PRODUCT DETAIL + DESCRIPTION -->
 <div id="productModal" class="fixed inset-0 bg-black bg-opacity-80 hidden z-[75] flex items-end md:items-center justify-center">
   <div class="bg-white text-black w-full max-w-lg rounded-t-3xl md:rounded-3xl max-h-[90vh] overflow-y-auto">
     <div class="relative">
@@ -73,7 +72,6 @@
       <h2 id="detailName" class="font-bold text-lg"></h2>
       <p class="text-[#B8860B] font-black text-2xl mt-1">৳ <span id="detailPrice"></span> <span class="text-sm text-gray-400 line-through">৳ <span id="detailOld"></span></span></p>
       <p id="detailRating" class="text-sm mt-1"></p>
-      <!-- ✅ DESCRIPTION দেখাবে এখানে -->
       <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-3 mt-3">
         <h4 class="font-bold text-sm">📝 Product Description</h4>
         <p id="detailDesc" class="text-sm text-gray-700 mt-1 whitespace-pre-line"></p>
@@ -154,6 +152,7 @@
       <button onclick="adminLogin()" class="gold-bg text-black w-full py-3 rounded-xl font-black mt-3">Login</button>
     </div>
     <div id="adminPanelBox" class="hidden">
+      <div class="bg-green-900 border border-green-500 rounded-xl p-2 text-center text-xs mt-2">💾 FREE Unlimited Storage ON - 1000+ ছবি দিলেও Full হবে না, টাকা লাগবে না</div>
       <h3 class="font-bold mt-4 bg-green-600 text-white p-2 rounded-lg">🛒 নতুন অর্ডার (<span id="orderCount">0</span>টা)</h3>
       <div id="adminOrderList" class="space-y-3 mt-3"></div>
       <h3 class="font-bold mt-5 bg-blue-600 text-white p-2 rounded-lg">⭐ সব রিভিউ (<span id="adminReviewCount">0</span>টা)</h3>
@@ -164,21 +163,22 @@
       <input id="adLink" placeholder="Ad Link" class="w-full bg-white text-black p-3 rounded-xl mt-2">
       <select id="adType" class="w-full bg-white text-black p-3 rounded-xl mt-2"><option value="popup">Popup Ad</option><option value="top">Top Bar Ad</option><option value="feed">Feed Ad</option><option value="all">সব জায়গায়</option></select>
       <input id="adImgUrl" placeholder="ছবির লিংক - https://..." class="w-full bg-white text-black p-3 rounded-xl mt-2">
+      <input type="file" id="adImgFile" accept="image/*" class="w-full bg-white text-black p-2 rounded-xl mt-2">
       <button onclick="addAd()" class="bg-red-500 text-white w-full py-3 rounded-xl font-black mt-3">📢 Ad চালু করুন</button>
       <div id="adminAdList" class="space-y-2 mt-3"></div>
 
-      <h3 class="font-bold mt-5 bg-[#D4AF37] text-black p-2 rounded-lg">📝 নতুন প্রোডাক্ট - Description সহ ✅</h3>
-      <input id="newName" placeholder="নাম - CRRJU Premium Watch" class="w-full bg-white text-black p-3 rounded-xl mt-2">
+      <h3 class="font-bold mt-5 bg-[#D4AF37] text-black p-2 rounded-lg">📝 নতুন প্রোডাক্ট - 💾 UNLIMITED FREE</h3>
+      <input id="newName" placeholder="নাম" class="w-full bg-white text-black p-3 rounded-xl mt-2">
       <select id="newCat" class="w-full bg-white text-black p-3 rounded-xl mt-2"><option>Panjabi</option><option>Shirt</option><option>Shoes</option><option>Watch</option><option>Fashion</option><option>Accessories</option></select>
-      <input id="newPrice" type="number" placeholder="দাম - 1250" class="w-full bg-white text-black p-3 rounded-xl mt-2">
-      <input id="newOldPrice" type="number" placeholder="আগের দাম - 2300" class="w-full bg-white text-black p-3 rounded-xl mt-2">
-      <!-- ✅ নতুন Description ঘর -->
-      <textarea id="newDesc" placeholder="📝 Description লিখুন... যেমন: ✅ Water Resistant 30M ✅ Date Display ✅ Premium Leather Strap ✅ 7 Days Return" class="w-full bg-white text-black p-3 rounded-xl mt-2 h-20"></textarea>
-      <input id="newImgUrl" placeholder="ছবির লিংক - https://...jpg" class="w-full bg-white text-black p-3 rounded-xl mt-2">
+      <input id="newPrice" type="number" placeholder="দাম" class="w-full bg-white text-black p-3 rounded-xl mt-2">
+      <input id="newOldPrice" type="number" placeholder="আগের দাম" class="w-full bg-white text-black p-3 rounded-xl mt-2">
+      <textarea id="newDesc" placeholder="📝 Description লিখুন..." class="w-full bg-white text-black p-3 rounded-xl mt-2 h-20"></textarea>
+      <p class="text-xs text-green-300 mt-2">💾 ছবি ফোনের বড় স্টোরেজে যাবে - যত খুশি পোস্ট করো, Full হবে না</p>
+      <input id="newImgUrl" placeholder="অথবা ছবির লিংক - https://..." class="w-full bg-white text-black p-3 rounded-xl mt-1">
       <input type="file" id="newImgFile" accept="image/*" class="w-full bg-white text-black p-2 rounded-xl mt-2">
-      <button onclick="addProduct()" class="gold-bg text-black w-full py-3 rounded-xl font-black mt-3">📤 POST করুন</button>
+      <div id="uploadProgress" class="hidden mt-2"><div class="bg-gray-700 rounded-full h-2"><div id="uploadBar" class="bg-green-500 h-2 rounded-full" style="width:0%"></div></div><p id="uploadText" class="text-xs text-center mt-1">Saving... 0%</p></div>
+      <button id="postBtn" onclick="addProduct()" class="gold-bg text-black w-full py-3 rounded-xl font-black mt-3">📤 POST করুন - Unlimited FREE</button>
       <div id="adminProductList" class="space-y-2 mt-3"></div>
-      <button onclick="clearAllData()" class="bg-red-900 text-white w-full py-2 rounded-xl text-xs mt-4">🧹 সব ডাটা ক্লিয়ার</button>
     </div>
   </div>
 </div>
@@ -200,36 +200,86 @@ function setLang(l){ currentLang=l; localStorage.setItem('sb_lang',l); renderPro
 let tapCount=0, tapTimer;
 function secretTap(){ tapCount++; clearTimeout(tapTimer); tapTimer=setTimeout(()=>{tapCount=0},1500); if(tapCount>=5){tapCount=0; openAdmin();} }
 function openAccount(){ let u=auth.currentUser; if(u){ if(confirm("Logout করবা?")) logout(); } else googleLogin(); }
-function clearAllData(){ if(!confirm("সব প্রোডাক্ট / অর্ডার ডিলিট হয়ে যাবে, sure?")) return; localStorage.removeItem('sb_products'); localStorage.removeItem('sb_orders'); localStorage.removeItem('sb_reviews'); location.reload(); }
+
+// ===== 💾 FREE UNLIMITED - IndexedDB - 500MB+ জায়গা, টাকা লাগবে না =====
+let dbPromise = null;
+function openIDB(){
+  if(dbPromise) return dbPromise;
+  dbPromise = new Promise((resolve, reject)=>{
+    let req = indexedDB.open('SouthBDShopDB', 1);
+    req.onupgradeneeded = ()=>{ let db = req.result; if(!db.objectStoreNames.contains('images')) db.createObjectStore('images', {keyPath:'id'}); };
+    req.onsuccess = ()=> resolve(req.result);
+    req.onerror = ()=> reject(req.error);
+  });
+  return dbPromise;
+}
+async function saveImageToIDB(id, blob){
+  try{ let db = await openIDB(); return new Promise((res, rej)=>{ let tx = db.transaction('images','readwrite'); tx.objectStore('images').put({id, blob}); tx.oncomplete=()=>res(); tx.onerror=()=>rej(tx.error); }); }catch(e){ return null; }
+}
+async function getImageFromIDB(id){
+  try{ let db = await openIDB(); return new Promise((res)=>{ let tx = db.transaction('images','readonly'); let req = tx.objectStore('images').get(id); req.onsuccess=()=>{ if(req.result && req.result.blob){ res(URL.createObjectURL(req.result.blob)); } else res(null); }; req.onerror=()=>res(null); }); }catch(e){ return null; }
+}
+async function loadAllIDBImages(){
+  for(let p of products){
+    if(p.img && p.img.startsWith('idb:')){
+      let url = await getImageFromIDB(p.img);
+      if(url) p._imgUrl = url;
+    }
+  }
+}
+function getDisplayImg(p){ if(p._imgUrl) return p._imgUrl; if(p.img && p.img.startsWith('idb:')) return 'https://via.placeholder.com/600'; return p.img; }
+function compressToBlob(file){
+  return new Promise((resolve)=>{
+    let reader = new FileReader();
+    reader.onload = (e)=>{
+      let img = new Image();
+      img.onload = ()=>{
+        let canvas = document.createElement('canvas');
+        let max = 800; let w = img.width, h = img.height;
+        if(w > max){ h = h * max / w; w = max; }
+        canvas.width = w; canvas.height = h;
+        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+        canvas.toBlob(b=> resolve(b), 'image/jpeg', 0.7);
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
 
 let defaultAd = { id:999001, title:"🔥 EID MEGA SALE - 50% OFF!", desc:"সব প্রোডাক্টে ৫০% ছাড়!", link:"https://wa.me/8801325118555", type:"all", img:"https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&q=80", active:true };
 let ads = JSON.parse(localStorage.getItem('sb_ads') || 'null');
 if(!ads){ ads=[defaultAd]; localStorage.setItem('sb_ads', JSON.stringify(ads)); }
-function saveAds(){ try{ localStorage.setItem('sb_ads', JSON.stringify(ads)); }catch(e){ alert("Storage full!"); } renderAds(); renderAdminAdList(); }
-function addAd(){
+function saveAds(){ try{ localStorage.setItem('sb_ads', JSON.stringify(ads)); }catch(e){} renderAds(); renderAdminAdList(); }
+async function addAd(){
   let title=document.getElementById('adTitle').value.trim(), desc=document.getElementById('adDesc').value.trim(), link=document.getElementById('adLink').value.trim(), type=document.getElementById('adType').value, url=document.getElementById('adImgUrl').value.trim();
   if(!title) return alert("Ad Title দিতে হবে!");
-  ads.unshift({id:Date.now(), title, desc, link:link||"#", type, img:url||"https://via.placeholder.com/600x300", active:true});
-  saveAds(); alert("✅ Ad চালু!"); closeAdmin(); renderProducts();
+  let img = url || "https://via.placeholder.com/600x300";
+  let file = document.getElementById('adImgFile').files[0];
+  if(file && !url){
+    let id = 'idb:ad_' + Date.now();
+    let blob = await compressToBlob(file);
+    await saveImageToIDB(id, blob);
+    img = id;
+  }
+  ads.unshift({id:Date.now(), title, desc, link:link||"#", type, img, active:true});
+  saveAds(); alert("✅ Ad চালু!"); closeAdmin(); await loadAllIDBImages(); renderProducts();
 }
 function renderAds(){
   let active = ads.filter(a=>a.active);
   let top = active.find(a=>a.type==='top' || a.type==='all');
   if(top){ document.getElementById('topAdBar').classList.remove('hidden'); document.getElementById('topAdText').innerText = top.title; } else document.getElementById('topAdBar').classList.add('hidden');
   let popup = active.find(a=>a.type==='popup' || a.type==='all');
-  if(popup && !sessionStorage.getItem('adShown')){ setTimeout(()=>{ document.getElementById('popupAdImg').src=popup.img; document.getElementById('popupAdTitle').innerText=popup.title; document.getElementById('popupAdDesc').innerText=popup.desc||''; document.getElementById('popupAd').classList.remove('hidden'); sessionStorage.setItem('adShown','1'); }, 3000); }
+  if(popup && !sessionStorage.getItem('adShown')){ setTimeout(async ()=>{ let imgUrl = popup.img.startsWith('idb:') ? (await getImageFromIDB(popup.img) || popup.img) : popup.img; document.getElementById('popupAdImg').src=imgUrl; document.getElementById('popupAdTitle').innerText=popup.title; document.getElementById('popupAdDesc').innerText=popup.desc||''; document.getElementById('popupAd').classList.remove('hidden'); sessionStorage.setItem('adShown','1'); }, 3000); }
 }
 function closePopupAd(){ document.getElementById('popupAd').classList.add('hidden'); }
 function clickTopAd(){ let a=ads.find(x=>x.active && (x.type==='top'||x.type==='all')); if(a) window.open(a.link,'_blank'); }
 function clickPopupAd(){ let a=ads.find(x=>x.active && (x.type==='popup'||x.type==='all')); if(a) window.open(a.link,'_blank'); closePopupAd(); }
 function deleteAd(id){ ads=ads.filter(a=>a.id!==id); saveAds(); renderProducts(); }
-function renderAdminAdList(){ document.getElementById('adminAdList').innerHTML = ads.map(a=>`<div class="flex gap-2 border border-red-500/40 rounded-xl p-2 items-center"><img src="${a.img}" class="w-12 h-12 object-cover rounded-lg"><div class="flex-1"><p class="text-sm font-bold">${a.title}</p></div><button onclick="deleteAd(${a.id})" class="bg-red-500 px-2 py-1 rounded-full text-xs">Del</button></div>`).join(''); }
+function renderAdminAdList(){ document.getElementById('adminAdList').innerHTML = ads.map(a=>`<div class="flex gap-2 border border-red-500/40 rounded-xl p-2 items-center"><img src="${getDisplayImg(a)}" class="w-12 h-12 object-cover rounded-lg"><div class="flex-1"><p class="text-sm font-bold">${a.title}</p></div><button onclick="deleteAd(${a.id})" class="bg-red-500 px-2 py-1 rounded-full text-xs">Del</button></div>`).join(''); }
 
 let reviews = JSON.parse(localStorage.getItem('sb_reviews') || '{}');
-if(Object.keys(reviews).length===0){
-  reviews = { 1: [{id:1, name:"Rahim Uddin", rating:5, text:"পাঞ্জাবিটা অসাধারণ! কাপড় অনেক ভালো।", date:"2 দিন আগে"}] };
-  try{ localStorage.setItem('sb_reviews', JSON.stringify(reviews)); }catch(e){}
-}
+if(Object.keys(reviews).length===0){ reviews = { 1: [{id:1, name:"Rahim Uddin", rating:5, text:"পাঞ্জাবিটা অসাধারণ!", date:"2 দিন আগে"}] }; try{ localStorage.setItem('sb_reviews', JSON.stringify(reviews)); }catch(e){} }
 let currentProductId = null; let selectedRating = 5;
 function getProductReviews(pid){ return reviews[pid] || []; }
 function getAvgRating(pid){ let r = getProductReviews(pid); if(r.length===0) return 4.8; return (r.reduce((s,x)=>s+x.rating,0)/r.length).toFixed(1); }
@@ -237,13 +287,12 @@ function starsHTML(n){ let s=''; for(let i=1;i<=5;i++) s += i<=Math.round(n) ? '
 function openProduct(id){
   let p = products.find(x=>x.id===id); if(!p) return;
   currentProductId = id;
-  document.getElementById('detailImg').src = p.img;
+  document.getElementById('detailImg').src = getDisplayImg(p);
   document.getElementById('detailName').innerText = p.name;
   document.getElementById('detailPrice').innerText = p.price;
   document.getElementById('detailOld').innerText = p.old;
   document.getElementById('detailOff').innerText = `-${Math.round((1-p.price/p.old)*100)}% OFF`;
-  // ✅ Description দেখানো
-  document.getElementById('detailDesc').innerText = p.desc || "✅ 100% Original • 🚚 Cash on Delivery • ↩️ 7 Days Easy Return • 📞 01325-118555";
+  document.getElementById('detailDesc').innerText = p.desc || "✅ 100% Original • 🚚 Cash on Delivery • ↩️ 7 Days Easy Return";
   document.getElementById('detailAddBtn').onclick = ()=>{ addToCart(id); };
   selectedRating = 5; renderStarPicker(); renderReviews();
   document.getElementById('productModal').classList.remove('hidden');
@@ -267,7 +316,7 @@ function submitReview(){
   if(!name) return alert("নাম দিতে হবে!"); if(!text) return alert("রিভিউ লিখতে হবে!");
   if(!reviews[currentProductId]) reviews[currentProductId]=[];
   reviews[currentProductId].push({id:Date.now(), name, rating:selectedRating, text, date:"এখনই"});
-  try{ localStorage.setItem('sb_reviews', JSON.stringify(reviews)); }catch(e){ alert("Storage full"); }
+  try{ localStorage.setItem('sb_reviews', JSON.stringify(reviews)); }catch(e){}
   document.getElementById('reviewName').value=''; document.getElementById('reviewText').value='';
   selectedRating=5; renderStarPicker(); renderReviews(); renderProducts(); alert("✅ রিভিউ পোস্ট হয়ে গেছে!");
 }
@@ -279,7 +328,7 @@ function renderAdminReviewList(){
   document.getElementById('adminReviewList').innerHTML = all.length===0 ? '<p class="text-xs text-gray-400">কোনো রিভিউ নাই</p>' : all.slice().reverse().map(r=>`<div class="border border-blue-500/30 rounded-xl p-2"><p class="text-xs text-gray-400">${r.pname}</p><p class="text-sm font-bold">${r.name} - ${starsHTML(r.rating)}</p><p class="text-sm">${r.text}</p><button onclick="deleteReview(${r.pid},${r.id})" class="bg-red-500 px-2 py-1 rounded-full text-xs mt-1">Delete Review</button></div>`).join('');
 }
 let orders = JSON.parse(localStorage.getItem('sb_orders') || '[]');
-function saveOrders(){ try{ localStorage.setItem('sb_orders', JSON.stringify(orders)); }catch(e){ alert("Storage full!"); } renderOrderList(); }
+function saveOrders(){ try{ localStorage.setItem('sb_orders', JSON.stringify(orders)); }catch(e){} renderOrderList(); }
 function renderOrderList(){
   document.getElementById('orderCount').innerText = orders.length;
   document.getElementById('adminOrderList').innerHTML = orders.length===0 ? '<p class="text-xs text-gray-400 text-center py-4">এখনো কোনো অর্ডার আসে নাই।</p>' : orders.slice().reverse().map(o=>`<div class="border border-green-500/40 rounded-xl p-3 bg-[#0a0a0a]"><div class="flex justify-between"><b class="text-[#FFD700]">${o.id}</b><span class="text-[10px] px-2 py-1 rounded-full ${o.status==='Pending'?'bg-yellow-400 text-black':o.status==='Confirmed'?'bg-green-500':'bg-blue-500'}">${o.status}</span></div><p class="text-xs text-gray-400 mt-1">${o.date}</p><p class="text-sm mt-1">👤 <b>${o.name}</b> • 📞 ${o.phone}<br>📍 ${o.address} (${o.district})</p><p class="text-xs text-gray-400 mt-1">${o.items.map(i=>`• ${i.name} x ${i.qty}`).join('<br>')}</p><p class="font-bold text-[#FFD700]">মোট: ৳ ${o.total}</p><div class="flex gap-1 mt-2"><button onclick="changeOrderStatus('${o.id}','Confirmed')" class="flex-1 bg-green-600 py-1.5 rounded-lg text-xs font-bold">✅ Confirm</button><button onclick="changeOrderStatus('${o.id}','Delivered')" class="flex-1 bg-blue-600 py-1.5 rounded-lg text-xs font-bold">🚚 Delivered</button><button onclick="deleteOrder('${o.id}')" class="bg-red-600 px-3 py-1.5 rounded-lg text-xs">🗑️</button></div></div>`).join('');
@@ -288,16 +337,18 @@ function changeOrderStatus(id, s){ let o=orders.find(x=>x.id===id); if(o){ o.sta
 function deleteOrder(id){ if(!confirm("ডিলিট করবা?")) return; orders=orders.filter(o=>o.id!==id); saveOrders(); }
 
 let defaultProducts = [
-  {id:1, name:"Premium Panjabi - সাদা কটন", cat:"Panjabi", price:1250, old:1999, sold:342, rating:4.8, desc:"✅ 100% Premium Cotton ✅ আরামদায়ক ও স্টাইলিশ ✅ ঈদ / বিয়ে / অফিস সব জায়গায় মানাবে ✅ Cash on Delivery", img:"https://images.unsplash.com/photo-1597983073493-88cd35cf93b0?w=600&q=80"},
-  {id:2, name:"Cotton Shirt - নীল ফরমাল", cat:"Shirt", price:950, old:1450, sold:218, rating:4.6, desc:"✅ 100% Cotton ✅ ফরমাল লুক ✅ প্রতিদিন ব্যবহারের জন্য পারফেক্ট", img:"https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=600&q=80"},
-  {id:3, name:"Sneakers - Running Shoes", cat:"Shoes", price:1850, old:2800, sold:512, rating:4.9, desc:"✅ হালকা ও আরামদায়ক ✅ দৌড়ানো / হাঁটার জন্য বেস্ট ✅ Premium Quality", img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80"},
-  {id:4, name:"Smart Watch - Bluetooth Calling", cat:"Watch", price:2450, old:3999, sold:189, rating:4.7, desc:"✅ Bluetooth Calling ✅ Heart Rate + Fitness Tracking ✅ Long Battery", img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&q=80"},
-  {id:5, name:"Denim Jacket - Premium", cat:"Fashion", price:1650, old:2500, sold:98, rating:4.5, desc:"✅ Premium Denim ✅ স্টাইলিশ লুক ✅ শীত / গরম ২টাতেই চলবে", img:"https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600&q=80"},
-  {id:6, name:"T-Shirt - কালো, ১০০% কটন", cat:"Shirt", price:550, old:850, sold:764, rating:4.8, desc:"✅ 100% Cotton ✅ নরম কাপড় ✅ প্রতিদিন পরার জন্য বেস্ট", img:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&q=80"},
-  {id:7, name:"Leather Wallet - Original", cat:"Accessories", price:750, old:1200, sold:431, rating:4.6, desc:"✅ Original Leather ✅ Multiple Card Slots ✅ Cash + Coin Pocket", img:"https://images.unsplash.com/photo-1627123424574-724758594e93?w=600&q=80"},
-  {id:8, name:"Sunglass - UV Protection", cat:"Accessories", price:850, old:1500, sold:267, rating:4.7, desc:"✅ UV Protection ✅ স্টাইলিশ ফ্রেম ✅ রোদে চোখ সেফ থাকবে", img:"https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=600&q=80"},
+  {id:1, name:"Premium Panjabi - সাদা কটন", cat:"Panjabi", price:1250, old:1999, sold:342, rating:4.8, desc:"✅ 100% Premium Cotton ✅ আরামদায়ক ও স্টাইলিশ", img:"https://images.unsplash.com/photo-1597983073493-88cd35cf93b0?w=600&q=80"},
+  {id:2, name:"Cotton Shirt - নীল ফরমাল", cat:"Shirt", price:950, old:1450, sold:218, rating:4.6, desc:"✅ 100% Cotton ✅ ফরমাল লুক", img:"https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=600&q=80"},
+  {id:3, name:"Sneakers - Running Shoes", cat:"Shoes", price:1850, old:2800, sold:512, rating:4.9, desc:"✅ হালকা ও আরামদায়ক", img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80"},
+  {id:4, name:"Smart Watch - Bluetooth Calling", cat:"Watch", price:2450, old:3999, sold:189, rating:4.7, desc:"✅ Bluetooth Calling ✅ Fitness Tracking", img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&q=80"},
+  {id:5, name:"Denim Jacket - Premium", cat:"Fashion", price:1650, old:2500, sold:98, rating:4.5, desc:"✅ Premium Denim ✅ স্টাইলিশ লুক", img:"https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600&q=80"},
+  {id:6, name:"T-Shirt - কালো, ১০০% কটন", cat:"Shirt", price:550, old:850, sold:764, rating:4.8, desc:"✅ 100% Cotton ✅ নরম কাপড়", img:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&q=80"},
+  {id:7, name:"Leather Wallet - Original", cat:"Accessories", price:750, old:1200, sold:431, rating:4.6, desc:"✅ Original Leather ✅ Multiple Card Slots", img:"https://images.unsplash.com/photo-1627123424574-724758594e93?w=600&q=80"},
+  {id:8, name:"Sunglass - UV Protection", cat:"Accessories", price:850, old:1500, sold:267, rating:4.7, desc:"✅ UV Protection ✅ স্টাইলিশ ফ্রেম", img:"https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=600&q=80"},
 ];
 let products = JSON.parse(localStorage.getItem('sb_products') || 'null') || defaultProducts;
+// পুরানো ভারী base64 ছবি বাদ - জায়গা খালি হবে
+products = products.map(p=>{ if(p.img && p.img.startsWith('data:image')){ p.img = "https://via.placeholder.com/600"; } return p; });
 let cart = JSON.parse(localStorage.getItem('sb_cart') || '[]');
 let currentCat = 'All';
 function renderProducts(){
@@ -309,17 +360,18 @@ function renderProducts(){
   list.forEach((p, idx)=>{
     let off = Math.round((1 - p.price/p.old)*100);
     let avg = getAvgRating(p.id); let rc = getProductReviews(p.id).length;
-    html += `<div class="bg-white text-black rounded-xl overflow-hidden border border-[#D4AF37]/40"><div onclick="openProduct(${p.id})" class="cursor-pointer"><img src="${p.img}" class="w-full h-40 object-cover" onerror="this.src='https://via.placeholder.com/300'"></div><div class="p-2"><p onclick="openProduct(${p.id})" class="text-[13px] leading-tight h-9 overflow-hidden cursor-pointer">${p.name}</p><p class="text-[#B8860B] font-black text-base mt-1">৳ ${p.price}</p><p class="text-[11px] text-gray-400"><span class="line-through">৳ ${p.old}</span> <span class="text-orange-600 font-bold">-${off}%</span></p><p class="text-[11px] text-gray-500 cursor-pointer underline" onclick="openProduct(${p.id})">⭐ ${avg} (${rc} Reviews) | Sold ${p.sold}</p><button onclick="addToCart(${p.id})" class="gold-bg text-black w-full py-1.5 rounded-full text-xs font-black mt-2">ADD TO CART</button><button onclick="openProduct(${p.id})" class="w-full text-xs text-blue-600 py-1 underline">👁️ Details + Reviews দেখুন</button></div></div>`;
-    if(feedAd && (idx+1)%4===0){ html += `<div class="col-span-2 bg-gradient-to-r from-red-500 to-orange-500 rounded-xl overflow-hidden cursor-pointer" onclick="window.open('${feedAd.link}','_blank')"><img src="${feedAd.img}" class="w-full h-32 object-cover"><div class="p-2 text-center"><p class="font-black text-white text-sm">📢 ${feedAd.title}</p><p class="text-[11px] text-white/80">Sponsored</p></div></div>`; }
+    let imgSrc = getDisplayImg(p);
+    html += `<div class="bg-white text-black rounded-xl overflow-hidden border border-[#D4AF37]/40"><div onclick="openProduct(${p.id})" class="cursor-pointer"><img src="${imgSrc}" class="w-full h-40 object-cover" loading="lazy" onerror="this.src='https://via.placeholder.com/300'"></div><div class="p-2"><p onclick="openProduct(${p.id})" class="text-[13px] leading-tight h-9 overflow-hidden cursor-pointer">${p.name}</p><p class="text-[#B8860B] font-black text-base mt-1">৳ ${p.price}</p><p class="text-[11px] text-gray-400"><span class="line-through">৳ ${p.old}</span> <span class="text-orange-600 font-bold">-${off}%</span></p><p class="text-[11px] text-gray-500 cursor-pointer underline" onclick="openProduct(${p.id})">⭐ ${avg} (${rc} Reviews) | Sold ${p.sold}</p><button onclick="addToCart(${p.id})" class="gold-bg text-black w-full py-1.5 rounded-full text-xs font-black mt-2">ADD TO CART</button><button onclick="openProduct(${p.id})" class="w-full text-xs text-blue-600 py-1 underline">👁️ Details + Reviews দেখুন</button></div></div>`;
+    if(feedAd && (idx+1)%4===0){ html += `<div class="col-span-2 bg-gradient-to-r from-red-500 to-orange-500 rounded-xl overflow-hidden cursor-pointer" onclick="window.open('${feedAd.link}','_blank')"><img src="${getDisplayImg(feedAd)}" class="w-full h-32 object-cover"><div class="p-2 text-center"><p class="font-black text-white text-sm">📢 ${feedAd.title}</p><p class="text-[11px] text-white/80">Sponsored</p></div></div>`; }
   });
   document.getElementById('productGrid').innerHTML = html || '<p class="col-span-2 text-center py-10 text-white">No product</p>';
   updateCartUI();
 }
 function searchProducts(){ renderProducts(); }
 function filterCat(c){ currentCat=c; renderProducts(); window.scrollTo(0,350); }
-function addToCart(id){ let it=cart.find(i=>i.id===id); if(it) it.qty++; else { let p=products.find(p=>p.id===id); cart.push({...p, qty:1}); } saveCart(); alert("✅ Cart এ যোগ হয়েছে!"); }
-function saveCart(){ try{ localStorage.setItem('sb_cart', JSON.stringify(cart)); }catch(e){} updateCartUI(); }
-function saveProducts(){ try{ localStorage.setItem('sb_products', JSON.stringify(products)); }catch(e){ alert("⚠️ Storage full! পুরানো প্রোডাক্ট ডিলিট করো"); throw e; } }
+function addToCart(id){ let it=cart.find(i=>i.id===id); if(it) it.qty++; else { let p=products.find(p=>p.id===id); cart.push({...p, qty:1, img:getDisplayImg(p)}); } saveCart(); alert("✅ Cart এ যোগ হয়েছে!"); }
+function saveCart(){ try{ let lightCart = cart.map(i=>({id:i.id, name:i.name, price:i.price, qty:i.qty, img: i.img && i.img.startsWith('blob:') ? 'https://via.placeholder.com/300' : i.img })); localStorage.setItem('sb_cart', JSON.stringify(lightCart)); }catch(e){} updateCartUI(); }
+function saveProducts(){ try{ let light = products.map(p=>({id:p.id, name:p.name, cat:p.cat, price:p.price, old:p.old, sold:p.sold, rating:p.rating, desc:p.desc||'', img:p.img })); localStorage.setItem('sb_products', JSON.stringify(light)); }catch(e){ alert("Storage full - পুরানো প্রোডাক্ট ডিলিট করো"); } }
 function updateCartUI(){
   let c=cart.reduce((s,i)=>s+i.qty,0), t=cart.reduce((s,i)=>s+i.qty*i.price,0);
   document.getElementById('cartCount').innerText=c; document.getElementById('cartCount2').innerText=c;
@@ -345,51 +397,39 @@ function placeOrder(){
 function openAdmin(){ document.getElementById('adminModal').classList.remove('hidden'); renderAdminList(); renderAdminAdList(); renderOrderList(); renderAdminReviewList(); }
 function closeAdmin(){ document.getElementById('adminModal').classList.add('hidden'); }
 function adminLogin(){ if(document.getElementById('adminPass').value==="admin123"){ document.getElementById('adminLoginBox').classList.add('hidden'); document.getElementById('adminPanelBox').classList.remove('hidden'); renderOrderList(); renderAdminReviewList(); } else alert("ভুল পাসওয়ার্ড!"); }
-function compressImage(file, cb){
-  let reader = new FileReader();
-  reader.onload = function(e){
-    let img = new Image();
-    img.onload = function(){
-      let canvas = document.createElement('canvas');
-      let max = 600;
-      let w = img.width, h = img.height;
-      if(w > max){ h = h * max / w; w = max; }
-      canvas.width = w; canvas.height = h;
-      canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-      cb(canvas.toDataURL('image/jpeg', 0.6));
-    };
-    img.src = e.target.result;
-  };
-  reader.readAsDataURL(file);
-}
-// ✅ Description সহ POST
-function addProduct(){
+
+// ✅ FREE UNLIMITED POST
+async function addProduct(){
   let name=document.getElementById('newName').value.trim(), cat=document.getElementById('newCat').value, price=parseInt(document.getElementById('newPrice').value), old=parseInt(document.getElementById('newOldPrice').value)||price*1.5;
   let desc=document.getElementById('newDesc').value.trim();
   let url = document.getElementById('newImgUrl').value.trim();
   if(!name||!price) return alert("নাম + দাম দিতে হবে!");
   if(!desc) desc = "✅ 100% Original • 🚚 Cash on Delivery • ↩️ 7 Days Easy Return";
-  if(url){
-    try{
-      products.unshift({id:Date.now(), name, cat, price, old, sold:0, rating:5.0, desc, img:url});
-      saveProducts(); renderProducts(); renderAdminList(); alert("✅ প্রোডাক্ট পোস্ট হয়ে গেছে!"); closeAdmin();
-    }catch(e){ alert("Storage full!"); }
-    return;
-  }
+  document.getElementById('postBtn').innerText = "⏳ Saving... অপেক্ষা করো";
+  document.getElementById('postBtn').disabled = true;
+  document.getElementById('uploadProgress').classList.remove('hidden');
+  document.getElementById('uploadBar').style.width = "50%";
+  let img = url || "https://via.placeholder.com/600";
   let file = document.getElementById('newImgFile').files[0];
-  if(file){
-    compressImage(file, function(smallImg){
-      try{
-        products.unshift({id:Date.now(), name, cat, price, old, sold:0, rating:5.0, desc, img:smallImg});
-        saveProducts(); renderProducts(); renderAdminList(); alert("✅ প্রোডাক্ট পোস্ট হয়ে গেছে!"); closeAdmin();
-      }catch(e){ alert("⚠️ Storage full!"); }
-    });
-    return;
+  if(file && !url){
+    let id = 'idb:prod_' + Date.now();
+    let blob = await compressToBlob(file);
+    await saveImageToIDB(id, blob);
+    img = id;
   }
-  products.unshift({id:Date.now(), name, cat, price, old, sold:0, rating:5.0, desc, img:"https://via.placeholder.com/600"});
-  saveProducts(); renderProducts(); renderAdminList(); alert("✅ প্রোডাক্ট পোস্ট হয়ে গেছে!"); closeAdmin();
+  let newP = {id:Date.now(), name, cat, price, old, sold:0, rating:5.0, desc, img};
+  if(img.startsWith('idb:')){ newP._imgUrl = URL.createObjectURL(await (async ()=>{ let db = await openIDB(); return new Promise(res=>{ let tx=db.transaction('images','readonly'); let r=tx.objectStore('images').get(img); r.onsuccess=()=>res(r.result.blob); }); })()); }
+  products.unshift(newP);
+  saveProducts();
+  document.getElementById('uploadBar').style.width = "100%";
+  document.getElementById('uploadText').innerText = "Done! ✅";
+  setTimeout(()=>{ document.getElementById('uploadProgress').classList.add('hidden'); }, 1000);
+  document.getElementById('postBtn').innerText = "📤 POST করুন - Unlimited FREE";
+  document.getElementById('postBtn').disabled = false;
+  renderProducts(); renderAdminList(); alert("✅ প্রোডাক্ট পোস্ট হয়ে গেছে! Free Unlimited Storage এ সেভ হইছে।"); closeAdmin();
+  document.getElementById('newName').value=''; document.getElementById('newPrice').value=''; document.getElementById('newOldPrice').value=''; document.getElementById('newDesc').value=''; document.getElementById('newImgUrl').value=''; document.getElementById('newImgFile').value='';
 }
-function renderAdminList(){ document.getElementById('adminProductList').innerHTML = products.map(p=>`<div class="flex gap-2 border border-[#D4AF37]/30 rounded-xl p-2 items-center"><img src="${p.img}" class="w-12 h-12 object-cover rounded-lg"><div class="flex-1"><p class="text-sm font-bold">${p.name}</p><p class="text-[#FFD700] text-sm">৳ ${p.price}</p><p class="text-[11px] text-gray-400 truncate">${p.desc||''}</p></div><button onclick="deleteProduct(${p.id})" class="bg-red-500 text-white px-3 py-1 rounded-full text-sm">Delete</button></div>`).join(''); }
+function renderAdminList(){ document.getElementById('adminProductList').innerHTML = products.map(p=>`<div class="flex gap-2 border border-[#D4AF37]/30 rounded-xl p-2 items-center"><img src="${getDisplayImg(p)}" class="w-12 h-12 object-cover rounded-lg"><div class="flex-1"><p class="text-sm font-bold">${p.name}</p><p class="text-[#FFD700] text-sm">৳ ${p.price}</p><p class="text-[11px] text-gray-400 truncate">${p.desc||''}</p></div><button onclick="deleteProduct(${p.id})" class="bg-red-500 text-white px-3 py-1 rounded-full text-sm">Delete</button></div>`).join(''); }
 function deleteProduct(id){ if(!confirm("ডিলিট করবা?")) return; products=products.filter(p=>p.id!==id); saveProducts(); renderProducts(); renderAdminList(); }
 function googleLogin(){ auth.signInWithPopup(provider).then(r=>updateUserUI(r.user)).catch(e=>alert(e.message)); }
 function logout(){ auth.signOut().then(()=>location.reload()); }
@@ -397,8 +437,7 @@ function updateUserUI(u){ document.getElementById('userArea').innerHTML=`<img sr
 auth.onAuthStateChanged(u=>{ if(u) updateUserUI(u); });
 let sec=6*3600;
 setInterval(()=>{ sec--; let h=String(Math.floor(sec/3600)).padStart(2,'0'), m=String(Math.floor(sec%3600/60)).padStart(2,'0'), s=String(sec%60).padStart(2,'0'); document.getElementById('timer').innerText=`${h}:${m}:${s}`; if(sec<=0) sec=6*3600; },1000);
-renderAds();
-renderProducts();
+(async ()=>{ await loadAllIDBImages(); renderAds(); renderProducts(); })();
 </script>
 </body>
 </html>

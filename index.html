@@ -16,10 +16,8 @@
 </head>
 <body class="bg-[#0f0f0f] text-white pb-24">
 
-<!-- TOP AD -->
 <div id="topAdBar" class="hidden bg-[#FFD700] text-black text-center text-xs font-bold py-1.5 px-2 cursor-pointer" onclick="clickTopAd()">📢 <span id="topAdText">Special Offer!</span> 👉 Tap to View</div>
 
-<!-- HEADER -->
 <header class="bg-[#0a0a0a] sticky top-0 z-50 border-b-2 border-[#D4AF37]">
   <div class="flex items-center gap-2 p-3">
     <img src="logo.jpg" onclick="secretTap()" class="w-11 h-11 rounded-full object-cover border-2 border-[#D4AF37] cursor-pointer shrink-0" onerror="this.src='https://via.placeholder.com/100'">
@@ -38,13 +36,11 @@
   </div>
 </header>
 
-<!-- BANNER -->
 <div class="relative overflow-hidden">
   <img src="banner.jpg" class="w-full h-48 md:h-72 object-cover" onerror="this.src='https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&q=80'">
   <div class="bg-black text-center py-1 text-[11px] text-[#FFD700] tracking-widest">— Shop Smart • Live Better —</div>
 </div>
 
-<!-- CATEGORIES -->
 <div class="bg-[#1a1a1a] mt-2 mx-2 rounded-xl p-3 border border-[#D4AF37]/30">
   <h2 class="text-[#FFD700] font-bold text-sm mb-2">✨ Categories</h2>
   <div class="flex gap-4 overflow-x-auto no-scrollbar text-center text-[11px]">
@@ -58,7 +54,6 @@
   </div>
 </div>
 
-<!-- FLASH SALE -->
 <div class="bg-[#1a1a1a] mt-2 mx-2 p-3 rounded-xl border border-[#D4AF37]/30 flex justify-between items-center">
   <h2 class="font-bold text-[#FFD700]">⚡ Flash Sale</h2>
   <div class="text-sm font-bold">Ends in <span id="timer" class="gold-bg text-black px-2 py-1 rounded">05:59:59</span></div>
@@ -66,7 +61,6 @@
 
 <main id="productGrid" class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-2 p-2"></main>
 
-<!-- ===== PRODUCT DETAIL + REVIEW - দারাজের মতো ===== -->
 <div id="productModal" class="fixed inset-0 bg-black bg-opacity-80 hidden z-[75] flex items-end md:items-center justify-center">
   <div class="bg-white text-black w-full max-w-lg rounded-t-3xl md:rounded-3xl max-h-[90vh] overflow-y-auto">
     <div class="relative">
@@ -77,28 +71,24 @@
     <div class="p-4">
       <h2 id="detailName" class="font-bold text-lg"></h2>
       <p class="text-[#B8860B] font-black text-2xl mt-1">৳ <span id="detailPrice"></span> <span class="text-sm text-gray-400 line-through">৳ <span id="detailOld"></span></span></p>
-      <p id="detailRating" class="text-sm mt-1">⭐ 4.8 | Sold 342 | <span class="text-blue-600 underline cursor-pointer" onclick="scrollToReviews()">125 Reviews দেখুন</span></p>
+      <p id="detailRating" class="text-sm mt-1"></p>
       <p id="detailDesc" class="text-sm text-gray-600 mt-2"></p>
       <div class="flex gap-2 mt-4">
         <button id="detailAddBtn" class="flex-1 gold-bg text-black py-3 rounded-xl font-black">🛒 ADD TO CART</button>
         <button onclick="closeProduct(); openCheckout()" class="flex-1 bg-black text-white py-3 rounded-xl font-black">⚡ BUY NOW</button>
       </div>
-
-      <!-- REVIEWS -->
       <div id="reviewsSection" class="border-t mt-5 pt-3">
         <h3 class="font-bold">⭐ Customer Reviews</h3>
-        <div id="reviewSummary" class="flex items-center gap-3 mt-2 bg-yellow-50 p-3 rounded-xl">
+        <div class="flex items-center gap-3 mt-2 bg-yellow-50 p-3 rounded-xl">
           <div class="text-3xl font-black" id="avgRating">4.8</div>
           <div><div id="avgStars" class="text-[#FFD700]">⭐⭐⭐⭐⭐</div><p class="text-xs text-gray-500"><span id="reviewCount">0</span> Reviews</p></div>
         </div>
         <div id="reviewList" class="space-y-3 mt-3"></div>
-
-        <!-- ADD REVIEW -->
         <div class="bg-gray-100 rounded-xl p-3 mt-4">
           <h4 class="font-bold text-sm">✍️ আপনার রিভিউ দিন</h4>
           <input id="reviewName" placeholder="আপনার নাম *" class="w-full bg-white border p-2.5 rounded-xl mt-2 text-sm">
           <div class="flex gap-1 mt-2 items-center"><span class="text-sm">রেটিং:</span><span id="starPicker"></span><span id="starText" class="text-xs text-gray-500 ml-1"></span></div>
-          <textarea id="reviewText" placeholder="প্রোডাক্টটা কেমন লাগছে? লিখুন..." class="w-full bg-white border p-2.5 rounded-xl mt-2 text-sm"></textarea>
+          <textarea id="reviewText" placeholder="প্রোডাক্টটা কেমন লাগছে?" class="w-full bg-white border p-2.5 rounded-xl mt-2 text-sm"></textarea>
           <button onclick="submitReview()" class="bg-black text-white w-full py-2.5 rounded-xl font-bold mt-2 text-sm">⭐ Review পোস্ট করুন</button>
         </div>
       </div>
@@ -106,9 +96,8 @@
   </div>
 </div>
 
-<!-- POPUP AD -->
 <div id="popupAd" class="fixed inset-0 bg-black bg-opacity-80 hidden z-[90] flex items-center justify-center p-4">
-  <div class="bg-white text-black w-full max-w-sm rounded-2xl overflow-hidden ad-pulse relative">
+  <div class="bg-white text-black w-full max-w-sm rounded-2xl overflow-hidden relative">
     <button onclick="closePopupAd()" class="absolute top-2 right-2 bg-black text-white w-8 h-8 rounded-full z-10">✕</button>
     <img id="popupAdImg" src="" class="w-full h-64 object-cover">
     <div class="p-4 text-center">
@@ -120,7 +109,6 @@
   </div>
 </div>
 
-<!-- ORDER SUCCESS -->
 <div id="orderSuccess" class="fixed inset-0 bg-black bg-opacity-80 hidden z-[95] flex items-center justify-center p-4">
   <div class="bg-white text-black w-full max-w-sm rounded-2xl p-6 text-center">
     <div class="text-6xl">✅</div>
@@ -131,7 +119,6 @@
   </div>
 </div>
 
-<!-- CART -->
 <div id="cartDrawer" class="fixed inset-0 bg-black bg-opacity-70 hidden z-[60]">
   <div class="bg-[#1a1a1a] text-white absolute right-0 top-0 h-full w-[92%] max-w-sm p-4 overflow-y-auto border-l-2 border-[#D4AF37]">
     <div class="flex justify-between"><h2 class="font-bold text-[#FFD700]">🛒 Cart</h2><button onclick="closeCart()" class="text-2xl">✕</button></div>
@@ -141,7 +128,6 @@
   </div>
 </div>
 
-<!-- CHECKOUT -->
 <div id="checkoutModal" class="fixed inset-0 bg-black bg-opacity-70 hidden z-[70] flex items-center justify-center p-4">
   <div class="bg-[#1a1a1a] text-white w-full max-w-md rounded-2xl p-5 border border-[#D4AF37]">
     <h2 class="font-bold text-xl text-center text-[#FFD700]">Checkout - ৳ <span id="checkoutTotal">0</span></h2>
@@ -155,7 +141,6 @@
   </div>
 </div>
 
-<!-- ADMIN -->
 <div id="adminModal" class="fixed inset-0 bg-black bg-opacity-70 hidden z-[80] flex items-center justify-center p-4">
   <div class="bg-[#1a1a1a] text-white w-full max-w-lg rounded-2xl p-5 max-h-[90vh] overflow-y-auto border border-[#D4AF37]">
     <div class="flex justify-between"><h2 class="font-bold text-xl text-[#FFD700]">⚙️ Admin Panel</h2><button onclick="closeAdmin()" class="text-2xl">✕</button></div>
@@ -167,7 +152,7 @@
       <h3 class="font-bold mt-4 bg-green-600 text-white p-2 rounded-lg">🛒 নতুন অর্ডার (<span id="orderCount">0</span>টা)</h3>
       <div id="adminOrderList" class="space-y-3 mt-3"></div>
 
-      <h3 class="font-bold mt-5 bg-blue-600 text-white p-2 rounded-lg">⭐ সব রিভিউ (<span id="adminReviewCount">0</span>টা) - খারাপটা ডিলিট করতে পারবা</h3>
+      <h3 class="font-bold mt-5 bg-blue-600 text-white p-2 rounded-lg">⭐ সব রিভিউ (<span id="adminReviewCount">0</span>টা)</h3>
       <div id="adminReviewList" class="space-y-2 mt-2"></div>
 
       <h3 class="font-bold mt-5 bg-red-500 text-white p-2 rounded-lg">📢 Display Ad</h3>
@@ -175,24 +160,27 @@
       <input id="adDesc" placeholder="Ad Description" class="w-full bg-white text-black p-3 rounded-xl mt-2">
       <input id="adLink" placeholder="Ad Link" class="w-full bg-white text-black p-3 rounded-xl mt-2">
       <select id="adType" class="w-full bg-white text-black p-3 rounded-xl mt-2"><option value="popup">Popup Ad</option><option value="top">Top Bar Ad</option><option value="feed">Feed Ad</option><option value="all">সব জায়গায়</option></select>
-      <input type="file" id="adImgFile" accept="image/*" class="w-full bg-white text-black p-2 rounded-xl mt-2">
-      <input id="adImgUrl" placeholder="অথবা ছবির লিংক" class="w-full bg-white text-black p-3 rounded-xl mt-2">
+      <input id="adImgUrl" placeholder="ছবির লিংক - https://..." class="w-full bg-white text-black p-3 rounded-xl mt-2">
       <button onclick="addAd()" class="bg-red-500 text-white w-full py-3 rounded-xl font-black mt-3">📢 Ad চালু করুন</button>
       <div id="adminAdList" class="space-y-2 mt-3"></div>
 
-      <h3 class="font-bold mt-5 bg-[#D4AF37] text-black p-2 rounded-lg">📝 নতুন প্রোডাক্ট</h3>
-      <input id="newName" placeholder="নাম" class="w-full bg-white text-black p-3 rounded-xl mt-2">
+      <h3 class="font-bold mt-5 bg-[#D4AF37] text-black p-2 rounded-lg">📝 নতুন প্রোডাক্ট - ✅ FIXED</h3>
+      <input id="newName" placeholder="নাম - CRRJU Premium Watch" class="w-full bg-white text-black p-3 rounded-xl mt-2">
       <select id="newCat" class="w-full bg-white text-black p-3 rounded-xl mt-2"><option>Panjabi</option><option>Shirt</option><option>Shoes</option><option>Watch</option><option>Fashion</option><option>Accessories</option></select>
-      <input id="newPrice" type="number" placeholder="দাম" class="w-full bg-white text-black p-3 rounded-xl mt-2">
-      <input id="newOldPrice" type="number" placeholder="আগের দাম" class="w-full bg-white text-black p-3 rounded-xl mt-2">
+      <input id="newPrice" type="number" placeholder="দাম - 1250" class="w-full bg-white text-black p-3 rounded-xl mt-2">
+      <input id="newOldPrice" type="number" placeholder="আগের দাম - 2300" class="w-full bg-white text-black p-3 rounded-xl mt-2">
+      <!-- ✅ নতুন: লিংক দিয়ে ছবি দিবা, ফাইল দিয়ে না -->
+      <p class="text-xs text-yellow-300 mt-2">👇 ছবির লিংক দাও (ফাইল সিলেক্ট করবা না)</p>
+      <input id="newImgUrl" placeholder="ছবির লিংক - https://...jpg" class="w-full bg-white text-black p-3 rounded-xl mt-1">
       <input type="file" id="newImgFile" accept="image/*" class="w-full bg-white text-black p-2 rounded-xl mt-2">
+      <p class="text-[11px] text-gray-400 mt-1">💡 ফাইল দিলেও এখন অটো ছোট হয়ে যাবে। লিংক দিলে ১০০% হবে।</p>
       <button onclick="addProduct()" class="gold-bg text-black w-full py-3 rounded-xl font-black mt-3">📤 POST করুন</button>
       <div id="adminProductList" class="space-y-2 mt-3"></div>
+      <button onclick="clearAllData()" class="bg-red-900 text-white w-full py-2 rounded-xl text-xs mt-4">🧹 সব ডাটা ক্লিয়ার (যদি আটকে যায়)</button>
     </div>
   </div>
 </div>
 
-<!-- BOTTOM NAV -->
 <div class="fixed bottom-0 left-0 right-0 bg-black border-t-2 border-[#D4AF37] flex justify-around py-2 text-[11px] z-50 text-white">
   <button onclick="window.scrollTo(0,0)" class="text-[#FFD700] font-bold">🏠<br>Home</button>
   <button onclick="filterCat('All')" class="font-bold">📂<br>Categories</button>
@@ -205,25 +193,22 @@ const firebaseConfig = { apiKey: "AIzaSyAma5y5lNIWiIjezlsc8tk2-5yO1W1qhSI", auth
 firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
 const provider = new firebase.auth.GoogleAuthProvider();
-
 let currentLang = localStorage.getItem('sb_lang') || 'bn';
 function setLang(l){ currentLang=l; localStorage.setItem('sb_lang',l); renderProducts(); }
 let tapCount=0, tapTimer;
 function secretTap(){ tapCount++; clearTimeout(tapTimer); tapTimer=setTimeout(()=>{tapCount=0},1500); if(tapCount>=5){tapCount=0; openAdmin();} }
 function openAccount(){ let u=auth.currentUser; if(u){ if(confirm("Logout করবা?")) logout(); } else googleLogin(); }
+function clearAllData(){ if(!confirm("সব প্রোডাক্ট / অর্ডার ডিলিট হয়ে যাবে, sure?")) return; localStorage.removeItem('sb_products'); localStorage.removeItem('sb_orders'); localStorage.removeItem('sb_reviews'); location.reload(); }
 
-// ADS
 let defaultAd = { id:999001, title:"🔥 EID MEGA SALE - 50% OFF!", desc:"সব প্রোডাক্টে ৫০% ছাড়!", link:"https://wa.me/8801325118555", type:"all", img:"https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&q=80", active:true };
 let ads = JSON.parse(localStorage.getItem('sb_ads') || 'null');
 if(!ads){ ads=[defaultAd]; localStorage.setItem('sb_ads', JSON.stringify(ads)); }
-function saveAds(){ localStorage.setItem('sb_ads', JSON.stringify(ads)); renderAds(); renderAdminAdList(); }
+function saveAds(){ try{ localStorage.setItem('sb_ads', JSON.stringify(ads)); }catch(e){ alert("Storage full! পুরানো Ad ডিলিট করো"); } renderAds(); renderAdminAdList(); }
 function addAd(){
   let title=document.getElementById('adTitle').value.trim(), desc=document.getElementById('adDesc').value.trim(), link=document.getElementById('adLink').value.trim(), type=document.getElementById('adType').value, url=document.getElementById('adImgUrl').value.trim();
   if(!title) return alert("Ad Title দিতে হবে!");
-  readFile(document.getElementById('adImgFile'), data=>{
-    ads.unshift({id:Date.now(), title, desc, link:link||"https://wa.me/8801325118555", type, img:data||url||"https://via.placeholder.com/600x300", active:true});
-    saveAds(); alert("✅ Ad চালু!"); closeAdmin(); renderProducts();
-  });
+  ads.unshift({id:Date.now(), title, desc, link:link||"#", type, img:url||"https://via.placeholder.com/600x300", active:true});
+  saveAds(); alert("✅ Ad চালু!"); closeAdmin(); renderProducts();
 }
 function renderAds(){
   let active = ads.filter(a=>a.active);
@@ -238,29 +223,15 @@ function clickPopupAd(){ let a=ads.find(x=>x.active && (x.type==='popup'||x.type
 function deleteAd(id){ ads=ads.filter(a=>a.id!==id); saveAds(); renderProducts(); }
 function renderAdminAdList(){ document.getElementById('adminAdList').innerHTML = ads.map(a=>`<div class="flex gap-2 border border-red-500/40 rounded-xl p-2 items-center"><img src="${a.img}" class="w-12 h-12 object-cover rounded-lg"><div class="flex-1"><p class="text-sm font-bold">${a.title}</p></div><button onclick="deleteAd(${a.id})" class="bg-red-500 px-2 py-1 rounded-full text-xs">Del</button></div>`).join(''); }
 
-// ===== ⭐ REVIEWS - দারাজের মতো =====
 let reviews = JSON.parse(localStorage.getItem('sb_reviews') || '{}');
-// ডেমো রিভিউ - প্রথমবারের জন্য
 if(Object.keys(reviews).length===0){
-  reviews = {
-    1: [{id:1, name:"Rahim Uddin", rating:5, text:"পাঞ্জাবিটা অসাধারণ! কাপড় অনেক ভালো, ঈদে পরে সবাই প্রশংসা করছে।", date:"2 দিন আগে"}, {id:2, name:"Nasrin Akter", rating:4, text:"ভালো লেগেছে, সাইজ একটু বড় আসছে। বাকি সব ঠিক আছে।", date:"5 দিন আগে"}],
-    3: [{id:3, name:"Sabbir Hossain", rating:5, text:"জুতাটা অনেক আরামদায়ক, দৌড়াতে মজা। দাম অনুযায়ী বেস্ট!", date:"1 দিন আগে"}],
-    4: [{id:4, name:"Mim Islam", rating:5, text:"ঘড়িটা দেখতে প্রিমিয়াম লাগে, ব্যাটারি অনেক দিন যায়।", date:"3 দিন আগে"}]
-  };
-  localStorage.setItem('sb_reviews', JSON.stringify(reviews));
+  reviews = { 1: [{id:1, name:"Rahim Uddin", rating:5, text:"পাঞ্জাবিটা অসাধারণ! কাপড় অনেক ভালো।", date:"2 দিন আগে"}] };
+  try{ localStorage.setItem('sb_reviews', JSON.stringify(reviews)); }catch(e){}
 }
-let currentProductId = null;
-let selectedRating = 5;
-
+let currentProductId = null; let selectedRating = 5;
 function getProductReviews(pid){ return reviews[pid] || []; }
-function getAvgRating(pid){
-  let r = getProductReviews(pid);
-  if(r.length===0) return 4.8;
-  return (r.reduce((s,x)=>s+x.rating,0)/r.length).toFixed(1);
-}
-function starsHTML(n){
-  let s=''; for(let i=1;i<=5;i++) s += i<=Math.round(n) ? '⭐' : '☆'; return s;
-}
+function getAvgRating(pid){ let r = getProductReviews(pid); if(r.length===0) return 4.8; return (r.reduce((s,x)=>s+x.rating,0)/r.length).toFixed(1); }
+function starsHTML(n){ let s=''; for(let i=1;i<=5;i++) s += i<=Math.round(n) ? '⭐' : '☆'; return s; }
 function openProduct(id){
   let p = products.find(x=>x.id===id); if(!p) return;
   currentProductId = id;
@@ -271,16 +242,12 @@ function openProduct(id){
   document.getElementById('detailOff').innerText = `-${Math.round((1-p.price/p.old)*100)}% OFF`;
   document.getElementById('detailDesc').innerText = `✅ 100% Original • 🚚 Cash on Delivery • ↩️ 7 Days Easy Return • 📞 01325-118555`;
   document.getElementById('detailAddBtn').onclick = ()=>{ addToCart(id); };
-  selectedRating = 5; renderStarPicker();
-  renderReviews();
+  selectedRating = 5; renderStarPicker(); renderReviews();
   document.getElementById('productModal').classList.remove('hidden');
 }
 function closeProduct(){ document.getElementById('productModal').classList.add('hidden'); }
 function scrollToReviews(){ document.getElementById('reviewsSection').scrollIntoView({behavior:'smooth'}); }
-function renderStarPicker(){
-  document.getElementById('starPicker').innerHTML = [1,2,3,4,5].map(i=>`<span class="star-btn ${i<=selectedRating?'active':''}" onclick="setRating(${i})">${i<=selectedRating?'⭐':'☆'}</span>`).join('');
-  document.getElementById('starText').innerText = selectedRating + " / 5";
-}
+function renderStarPicker(){ document.getElementById('starPicker').innerHTML = [1,2,3,4,5].map(i=>`<span class="star-btn ${i<=selectedRating?'active':''}" onclick="setRating(${i})">${i<=selectedRating?'⭐':'☆'}</span>`).join(''); document.getElementById('starText').innerText = selectedRating + " / 5"; }
 function setRating(n){ selectedRating=n; renderStarPicker(); }
 function renderReviews(){
   let list = getProductReviews(currentProductId);
@@ -289,67 +256,34 @@ function renderReviews(){
   document.getElementById('avgStars').innerText = starsHTML(avg);
   document.getElementById('reviewCount').innerText = list.length;
   document.getElementById('detailRating').innerHTML = `⭐ ${avg} | Sold ${products.find(p=>p.id===currentProductId)?.sold || 0} | <span class="text-blue-600 underline cursor-pointer" onclick="scrollToReviews()">${list.length} Reviews দেখুন</span>`;
-  document.getElementById('reviewList').innerHTML = list.length===0 ? '<p class="text-sm text-gray-500 text-center py-3">এখনো কোনো রিভিউ নাই। প্রথম রিভিউটা তুমি দাও! 😊</p>' : list.slice().reverse().map(r=>`
-    <div class="flex gap-3 border-b pb-3">
-      <div class="w-9 h-9 bg-[#D4AF37] rounded-full flex items-center justify-center font-bold text-black shrink-0">${r.name.charAt(0)}</div>
-      <div class="flex-1">
-        <p class="font-bold text-sm">${r.name} <span class="text-xs text-gray-400 font-normal">• ${r.date}</span></p>
-        <p class="text-xs text-[#FFAA00]">${starsHTML(r.rating)} ${r.rating}/5</p>
-        <p class="text-sm mt-1">${r.text}</p>
-        <p class="text-xs text-gray-400 mt-1">👍 Helpful • 💬 Reply</p>
-      </div>
-    </div>`).join('');
+  document.getElementById('reviewList').innerHTML = list.length===0 ? '<p class="text-sm text-gray-500 text-center py-3">এখনো কোনো রিভিউ নাই।</p>' : list.slice().reverse().map(r=>`<div class="flex gap-3 border-b pb-3"><div class="w-9 h-9 bg-[#D4AF37] rounded-full flex items-center justify-center font-bold text-black shrink-0">${r.name.charAt(0)}</div><div class="flex-1"><p class="font-bold text-sm">${r.name} <span class="text-xs text-gray-400 font-normal">• ${r.date}</span></p><p class="text-xs text-[#FFAA00]">${starsHTML(r.rating)} ${r.rating}/5</p><p class="text-sm mt-1">${r.text}</p></div></div>`).join('');
 }
 function submitReview(){
   let name = document.getElementById('reviewName').value.trim();
   let text = document.getElementById('reviewText').value.trim();
-  if(!name) return alert("নাম দিতে হবে!");
-  if(!text) return alert("রিভিউ লিখতে হবে!");
+  if(!name) return alert("নাম দিতে হবে!"); if(!text) return alert("রিভিউ লিখতে হবে!");
   if(!reviews[currentProductId]) reviews[currentProductId]=[];
   reviews[currentProductId].push({id:Date.now(), name, rating:selectedRating, text, date:"এখনই"});
-  localStorage.setItem('sb_reviews', JSON.stringify(reviews));
+  try{ localStorage.setItem('sb_reviews', JSON.stringify(reviews)); }catch(e){ alert("Storage full"); }
   document.getElementById('reviewName').value=''; document.getElementById('reviewText').value='';
-  selectedRating=5; renderStarPicker(); renderReviews(); renderProducts();
-  alert("✅ ধন্যবাদ! তোমার রিভিউ পোস্ট হয়ে গেছে।");
+  selectedRating=5; renderStarPicker(); renderReviews(); renderProducts(); alert("✅ রিভিউ পোস্ট হয়ে গেছে!");
 }
-function deleteReview(pid, rid){
-  if(!confirm("এই রিভিউ ডিলিট করবা?")) return;
-  reviews[pid] = reviews[pid].filter(r=>r.id!==rid);
-  localStorage.setItem('sb_reviews', JSON.stringify(reviews));
-  renderAdminReviewList(); renderProducts(); if(currentProductId===pid) renderReviews();
-}
+function deleteReview(pid, rid){ if(!confirm("এই রিভিউ ডিলিট করবা?")) return; reviews[pid] = reviews[pid].filter(r=>r.id!==rid); try{ localStorage.setItem('sb_reviews', JSON.stringify(reviews)); }catch(e){} renderAdminReviewList(); renderProducts(); if(currentProductId===pid) renderReviews(); }
 function renderAdminReviewList(){
   let all = [];
-  for(let pid in reviews){ reviews[pid].forEach(r=> all.push({...r, pid, pname: products.find(p=>p.id==pid)?.name || "Deleted Product"})); }
+  for(let pid in reviews){ reviews[pid].forEach(r=> all.push({...r, pid, pname: products.find(p=>p.id==pid)?.name || "Deleted"})); }
   document.getElementById('adminReviewCount').innerText = all.length;
-  document.getElementById('adminReviewList').innerHTML = all.length===0 ? '<p class="text-xs text-gray-400">কোনো রিভিউ নাই</p>' : all.slice().reverse().map(r=>`
-    <div class="border border-blue-500/30 rounded-xl p-2">
-      <p class="text-xs text-gray-400">${r.pname}</p>
-      <p class="text-sm font-bold">${r.name} - ${starsHTML(r.rating)}</p>
-      <p class="text-sm">${r.text}</p>
-      <button onclick="deleteReview(${r.pid},${r.id})" class="bg-red-500 px-2 py-1 rounded-full text-xs mt-1">Delete Review</button>
-    </div>`).join('');
+  document.getElementById('adminReviewList').innerHTML = all.length===0 ? '<p class="text-xs text-gray-400">কোনো রিভিউ নাই</p>' : all.slice().reverse().map(r=>`<div class="border border-blue-500/30 rounded-xl p-2"><p class="text-xs text-gray-400">${r.pname}</p><p class="text-sm font-bold">${r.name} - ${starsHTML(r.rating)}</p><p class="text-sm">${r.text}</p><button onclick="deleteReview(${r.pid},${r.id})" class="bg-red-500 px-2 py-1 rounded-full text-xs mt-1">Delete Review</button></div>`).join('');
 }
-
-// ORDERS
 let orders = JSON.parse(localStorage.getItem('sb_orders') || '[]');
-function saveOrders(){ localStorage.setItem('sb_orders', JSON.stringify(orders)); renderOrderList(); }
+function saveOrders(){ try{ localStorage.setItem('sb_orders', JSON.stringify(orders)); }catch(e){ alert("Storage full! পুরানো অর্ডার ডিলিট করো"); } renderOrderList(); }
 function renderOrderList(){
   document.getElementById('orderCount').innerText = orders.length;
-  document.getElementById('adminOrderList').innerHTML = orders.length===0 ? '<p class="text-xs text-gray-400 text-center py-4">এখনো কোনো অর্ডার আসে নাই।</p>' : orders.slice().reverse().map(o=>`
-    <div class="border border-green-500/40 rounded-xl p-3 bg-[#0a0a0a]">
-      <div class="flex justify-between"><b class="text-[#FFD700]">${o.id}</b><span class="text-[10px] px-2 py-1 rounded-full ${o.status==='Pending'?'bg-yellow-400 text-black':o.status==='Confirmed'?'bg-green-500':'bg-blue-500'}">${o.status}</span></div>
-      <p class="text-xs text-gray-400 mt-1">${o.date}</p>
-      <p class="text-sm mt-1">👤 <b>${o.name}</b> • 📞 ${o.phone}<br>📍 ${o.address} (${o.district})</p>
-      <p class="text-xs text-gray-400 mt-1">${o.items.map(i=>`• ${i.name} x ${i.qty}`).join('<br>')}</p>
-      <p class="font-bold text-[#FFD700]">মোট: ৳ ${o.total}</p>
-      <div class="flex gap-1 mt-2"><button onclick="changeOrderStatus('${o.id}','Confirmed')" class="flex-1 bg-green-600 py-1.5 rounded-lg text-xs font-bold">✅ Confirm</button><button onclick="changeOrderStatus('${o.id}','Delivered')" class="flex-1 bg-blue-600 py-1.5 rounded-lg text-xs font-bold">🚚 Delivered</button><button onclick="deleteOrder('${o.id}')" class="bg-red-600 px-3 py-1.5 rounded-lg text-xs">🗑️</button></div>
-    </div>`).join('');
+  document.getElementById('adminOrderList').innerHTML = orders.length===0 ? '<p class="text-xs text-gray-400 text-center py-4">এখনো কোনো অর্ডার আসে নাই।</p>' : orders.slice().reverse().map(o=>`<div class="border border-green-500/40 rounded-xl p-3 bg-[#0a0a0a]"><div class="flex justify-between"><b class="text-[#FFD700]">${o.id}</b><span class="text-[10px] px-2 py-1 rounded-full ${o.status==='Pending'?'bg-yellow-400 text-black':o.status==='Confirmed'?'bg-green-500':'bg-blue-500'}">${o.status}</span></div><p class="text-xs text-gray-400 mt-1">${o.date}</p><p class="text-sm mt-1">👤 <b>${o.name}</b> • 📞 ${o.phone}<br>📍 ${o.address} (${o.district})</p><p class="text-xs text-gray-400 mt-1">${o.items.map(i=>`• ${i.name} x ${i.qty}`).join('<br>')}</p><p class="font-bold text-[#FFD700]">মোট: ৳ ${o.total}</p><div class="flex gap-1 mt-2"><button onclick="changeOrderStatus('${o.id}','Confirmed')" class="flex-1 bg-green-600 py-1.5 rounded-lg text-xs font-bold">✅ Confirm</button><button onclick="changeOrderStatus('${o.id}','Delivered')" class="flex-1 bg-blue-600 py-1.5 rounded-lg text-xs font-bold">🚚 Delivered</button><button onclick="deleteOrder('${o.id}')" class="bg-red-600 px-3 py-1.5 rounded-lg text-xs">🗑️</button></div></div>`).join('');
 }
 function changeOrderStatus(id, s){ let o=orders.find(x=>x.id===id); if(o){ o.status=s; saveOrders(); } }
 function deleteOrder(id){ if(!confirm("ডিলিট করবা?")) return; orders=orders.filter(o=>o.id!==id); saveOrders(); }
 
-// PRODUCTS
 let defaultProducts = [
   {id:1, name:"Premium Panjabi - সাদা কটন", cat:"Panjabi", price:1250, old:1999, sold:342, rating:4.8, img:"https://images.unsplash.com/photo-1597983073493-88cd35cf93b0?w=600&q=80"},
   {id:2, name:"Cotton Shirt - নীল ফরমাল", cat:"Shirt", price:950, old:1450, sold:218, rating:4.6, img:"https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=600&q=80"},
@@ -363,7 +297,6 @@ let defaultProducts = [
 let products = JSON.parse(localStorage.getItem('sb_products') || 'null') || defaultProducts;
 let cart = JSON.parse(localStorage.getItem('sb_cart') || '[]');
 let currentCat = 'All';
-
 function renderProducts(){
   let list = products.filter(p => (currentCat==='All' || p.cat===currentCat));
   let q = document.getElementById('searchInput').value.toLowerCase();
@@ -372,19 +305,8 @@ function renderProducts(){
   let html = '';
   list.forEach((p, idx)=>{
     let off = Math.round((1 - p.price/p.old)*100);
-    let avg = getAvgRating(p.id);
-    let rc = getProductReviews(p.id).length;
-    html += `<div class="bg-white text-black rounded-xl overflow-hidden border border-[#D4AF37]/40">
-      <div onclick="openProduct(${p.id})" class="cursor-pointer"><img src="${p.img}" class="w-full h-40 object-cover" onerror="this.src='https://via.placeholder.com/300'"></div>
-      <div class="p-2">
-        <p onclick="openProduct(${p.id})" class="text-[13px] leading-tight h-9 overflow-hidden cursor-pointer">${p.name}</p>
-        <p class="text-[#B8860B] font-black text-base mt-1">৳ ${p.price}</p>
-        <p class="text-[11px] text-gray-400"><span class="line-through">৳ ${p.old}</span> <span class="text-orange-600 font-bold">-${off}%</span></p>
-        <p class="text-[11px] text-gray-500 cursor-pointer underline" onclick="openProduct(${p.id})">⭐ ${avg} (${rc} Reviews) | Sold ${p.sold}</p>
-        <button onclick="addToCart(${p.id})" class="gold-bg text-black w-full py-1.5 rounded-full text-xs font-black mt-2">ADD TO CART</button>
-        <button onclick="openProduct(${p.id})" class="w-full text-xs text-blue-600 py-1 underline">👁️ Details + Reviews দেখুন</button>
-      </div>
-    </div>`;
+    let avg = getAvgRating(p.id); let rc = getProductReviews(p.id).length;
+    html += `<div class="bg-white text-black rounded-xl overflow-hidden border border-[#D4AF37]/40"><div onclick="openProduct(${p.id})" class="cursor-pointer"><img src="${p.img}" class="w-full h-40 object-cover" onerror="this.src='https://via.placeholder.com/300'"></div><div class="p-2"><p onclick="openProduct(${p.id})" class="text-[13px] leading-tight h-9 overflow-hidden cursor-pointer">${p.name}</p><p class="text-[#B8860B] font-black text-base mt-1">৳ ${p.price}</p><p class="text-[11px] text-gray-400"><span class="line-through">৳ ${p.old}</span> <span class="text-orange-600 font-bold">-${off}%</span></p><p class="text-[11px] text-gray-500 cursor-pointer underline" onclick="openProduct(${p.id})">⭐ ${avg} (${rc} Reviews) | Sold ${p.sold}</p><button onclick="addToCart(${p.id})" class="gold-bg text-black w-full py-1.5 rounded-full text-xs font-black mt-2">ADD TO CART</button><button onclick="openProduct(${p.id})" class="w-full text-xs text-blue-600 py-1 underline">👁️ Details + Reviews দেখুন</button></div></div>`;
     if(feedAd && (idx+1)%4===0){ html += `<div class="col-span-2 bg-gradient-to-r from-red-500 to-orange-500 rounded-xl overflow-hidden cursor-pointer" onclick="window.open('${feedAd.link}','_blank')"><img src="${feedAd.img}" class="w-full h-32 object-cover"><div class="p-2 text-center"><p class="font-black text-white text-sm">📢 ${feedAd.title}</p><p class="text-[11px] text-white/80">Sponsored</p></div></div>`; }
   });
   document.getElementById('productGrid').innerHTML = html || '<p class="col-span-2 text-center py-10 text-white">No product</p>';
@@ -392,10 +314,9 @@ function renderProducts(){
 }
 function searchProducts(){ renderProducts(); }
 function filterCat(c){ currentCat=c; renderProducts(); window.scrollTo(0,350); }
-
 function addToCart(id){ let it=cart.find(i=>i.id===id); if(it) it.qty++; else { let p=products.find(p=>p.id===id); cart.push({...p, qty:1}); } saveCart(); alert("✅ Cart এ যোগ হয়েছে!"); }
-function saveCart(){ localStorage.setItem('sb_cart', JSON.stringify(cart)); updateCartUI(); }
-function saveProducts(){ localStorage.setItem('sb_products', JSON.stringify(products)); }
+function saveCart(){ try{ localStorage.setItem('sb_cart', JSON.stringify(cart)); }catch(e){} updateCartUI(); }
+function saveProducts(){ try{ localStorage.setItem('sb_products', JSON.stringify(products)); }catch(e){ alert("⚠️ Storage full! পুরানো প্রোডাক্ট ডিলিট করো, তারপর আবার চেষ্টা করো।"); throw e; } }
 function updateCartUI(){
   let c=cart.reduce((s,i)=>s+i.qty,0), t=cart.reduce((s,i)=>s+i.qty*i.price,0);
   document.getElementById('cartCount').innerText=c; document.getElementById('cartCount2').innerText=c;
@@ -418,29 +339,63 @@ function placeOrder(){
   document.getElementById('orderIdText').innerText = orderId;
   document.getElementById('orderSuccess').classList.remove('hidden');
 }
-
 function openAdmin(){ document.getElementById('adminModal').classList.remove('hidden'); renderAdminList(); renderAdminAdList(); renderOrderList(); renderAdminReviewList(); }
 function closeAdmin(){ document.getElementById('adminModal').classList.add('hidden'); }
 function adminLogin(){ if(document.getElementById('adminPass').value==="admin123"){ document.getElementById('adminLoginBox').classList.add('hidden'); document.getElementById('adminPanelBox').classList.remove('hidden'); renderOrderList(); renderAdminReviewList(); } else alert("ভুল পাসওয়ার্ড!"); }
-function readFile(inp,cb){ let f=inp.files[0]; if(!f) return cb(null); let r=new FileReader(); r.onload=e=>cb(e.target.result); r.readAsDataURL(f); }
+
+// ✅ FIXED - ছবি অটো ছোট করা + লিংক সাপোর্ট
+function compressImage(file, cb){
+  let reader = new FileReader();
+  reader.onload = function(e){
+    let img = new Image();
+    img.onload = function(){
+      let canvas = document.createElement('canvas');
+      let max = 600;
+      let w = img.width, h = img.height;
+      if(w > max){ h = h * max / w; w = max; }
+      canvas.width = w; canvas.height = h;
+      canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+      cb(canvas.toDataURL('image/jpeg', 0.6));
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
 function addProduct(){
   let name=document.getElementById('newName').value.trim(), cat=document.getElementById('newCat').value, price=parseInt(document.getElementById('newPrice').value), old=parseInt(document.getElementById('newOldPrice').value)||price*1.5;
+  let url = document.getElementById('newImgUrl').value.trim();
   if(!name||!price) return alert("নাম + দাম দিতে হবে!");
-  readFile(document.getElementById('newImgFile'), data=>{
-    products.unshift({id:Date.now(), name, cat, price, old, sold:0, rating:5.0, img:data||"https://via.placeholder.com/600"});
-    saveProducts(); renderProducts(); renderAdminList(); alert("✅ প্রোডাক্ট পোস্ট হয়ে গেছে!"); closeAdmin();
-  });
+  // ১. লিংক দিলে সরাসরি পোস্ট - ১০০% হবে
+  if(url){
+    try{
+      products.unshift({id:Date.now(), name, cat, price, old, sold:0, rating:5.0, img:url});
+      saveProducts(); renderProducts(); renderAdminList(); alert("✅ প্রোডাক্ট পোস্ট হয়ে গেছে!"); closeAdmin();
+    }catch(e){ alert("Storage full! পুরানো প্রোডাক্ট ডিলিট করো"); }
+    return;
+  }
+  // ২. ফাইল দিলে অটো ছোট করে পোস্ট
+  let file = document.getElementById('newImgFile').files[0];
+  if(file){
+    compressImage(file, function(smallImg){
+      try{
+        products.unshift({id:Date.now(), name, cat, price, old, sold:0, rating:5.0, img:smallImg});
+        saveProducts(); renderProducts(); renderAdminList(); alert("✅ প্রোডাক্ট পোস্ট হয়ে গেছে!"); closeAdmin();
+      }catch(e){ alert("⚠️ Storage full! নিচে 🧹 সব ডাটা ক্লিয়ার বাটনে চাপ দিয়ে আবার চেষ্টা করো"); }
+    });
+    return;
+  }
+  // ৩. ছবি ছাড়া
+  products.unshift({id:Date.now(), name, cat, price, old, sold:0, rating:5.0, img:"https://via.placeholder.com/600"});
+  saveProducts(); renderProducts(); renderAdminList(); alert("✅ প্রোডাক্ট পোস্ট হয়ে গেছে!"); closeAdmin();
 }
 function renderAdminList(){ document.getElementById('adminProductList').innerHTML = products.map(p=>`<div class="flex gap-2 border border-[#D4AF37]/30 rounded-xl p-2 items-center"><img src="${p.img}" class="w-12 h-12 object-cover rounded-lg"><div class="flex-1"><p class="text-sm font-bold">${p.name}</p><p class="text-[#FFD700] text-sm">৳ ${p.price}</p></div><button onclick="deleteProduct(${p.id})" class="bg-red-500 text-white px-3 py-1 rounded-full text-sm">Delete</button></div>`).join(''); }
 function deleteProduct(id){ if(!confirm("ডিলিট করবা?")) return; products=products.filter(p=>p.id!==id); saveProducts(); renderProducts(); renderAdminList(); }
-
 function googleLogin(){ auth.signInWithPopup(provider).then(r=>updateUserUI(r.user)).catch(e=>alert(e.message)); }
 function logout(){ auth.signOut().then(()=>location.reload()); }
 function updateUserUI(u){ document.getElementById('userArea').innerHTML=`<img src="${u.photoURL}" class="w-7 h-7 rounded-full border-2 border-[#D4AF37]" onclick="openAccount()">`; }
 auth.onAuthStateChanged(u=>{ if(u) updateUserUI(u); });
 let sec=6*3600;
 setInterval(()=>{ sec--; let h=String(Math.floor(sec/3600)).padStart(2,'0'), m=String(Math.floor(sec%3600/60)).padStart(2,'0'), s=String(sec%60).padStart(2,'0'); document.getElementById('timer').innerText=`${h}:${m}:${s}`; if(sec<=0) sec=6*3600; },1000);
-
 renderAds();
 renderProducts();
 </script>

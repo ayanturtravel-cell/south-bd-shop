@@ -61,6 +61,7 @@
 
 <main id="productGrid" class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-2 p-2"></main>
 
+<!-- PRODUCT DETAIL + DESCRIPTION -->
 <div id="productModal" class="fixed inset-0 bg-black bg-opacity-80 hidden z-[75] flex items-end md:items-center justify-center">
   <div class="bg-white text-black w-full max-w-lg rounded-t-3xl md:rounded-3xl max-h-[90vh] overflow-y-auto">
     <div class="relative">
@@ -72,7 +73,11 @@
       <h2 id="detailName" class="font-bold text-lg"></h2>
       <p class="text-[#B8860B] font-black text-2xl mt-1">৳ <span id="detailPrice"></span> <span class="text-sm text-gray-400 line-through">৳ <span id="detailOld"></span></span></p>
       <p id="detailRating" class="text-sm mt-1"></p>
-      <p id="detailDesc" class="text-sm text-gray-600 mt-2"></p>
+      <!-- ✅ DESCRIPTION দেখাবে এখানে -->
+      <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-3 mt-3">
+        <h4 class="font-bold text-sm">📝 Product Description</h4>
+        <p id="detailDesc" class="text-sm text-gray-700 mt-1 whitespace-pre-line"></p>
+      </div>
       <div class="flex gap-2 mt-4">
         <button id="detailAddBtn" class="flex-1 gold-bg text-black py-3 rounded-xl font-black">🛒 ADD TO CART</button>
         <button onclick="closeProduct(); openCheckout()" class="flex-1 bg-black text-white py-3 rounded-xl font-black">⚡ BUY NOW</button>
@@ -151,10 +156,8 @@
     <div id="adminPanelBox" class="hidden">
       <h3 class="font-bold mt-4 bg-green-600 text-white p-2 rounded-lg">🛒 নতুন অর্ডার (<span id="orderCount">0</span>টা)</h3>
       <div id="adminOrderList" class="space-y-3 mt-3"></div>
-
       <h3 class="font-bold mt-5 bg-blue-600 text-white p-2 rounded-lg">⭐ সব রিভিউ (<span id="adminReviewCount">0</span>টা)</h3>
       <div id="adminReviewList" class="space-y-2 mt-2"></div>
-
       <h3 class="font-bold mt-5 bg-red-500 text-white p-2 rounded-lg">📢 Display Ad</h3>
       <input id="adTitle" placeholder="Ad Title" class="w-full bg-white text-black p-3 rounded-xl mt-2">
       <input id="adDesc" placeholder="Ad Description" class="w-full bg-white text-black p-3 rounded-xl mt-2">
@@ -164,19 +167,18 @@
       <button onclick="addAd()" class="bg-red-500 text-white w-full py-3 rounded-xl font-black mt-3">📢 Ad চালু করুন</button>
       <div id="adminAdList" class="space-y-2 mt-3"></div>
 
-      <h3 class="font-bold mt-5 bg-[#D4AF37] text-black p-2 rounded-lg">📝 নতুন প্রোডাক্ট - ✅ FIXED</h3>
+      <h3 class="font-bold mt-5 bg-[#D4AF37] text-black p-2 rounded-lg">📝 নতুন প্রোডাক্ট - Description সহ ✅</h3>
       <input id="newName" placeholder="নাম - CRRJU Premium Watch" class="w-full bg-white text-black p-3 rounded-xl mt-2">
       <select id="newCat" class="w-full bg-white text-black p-3 rounded-xl mt-2"><option>Panjabi</option><option>Shirt</option><option>Shoes</option><option>Watch</option><option>Fashion</option><option>Accessories</option></select>
       <input id="newPrice" type="number" placeholder="দাম - 1250" class="w-full bg-white text-black p-3 rounded-xl mt-2">
       <input id="newOldPrice" type="number" placeholder="আগের দাম - 2300" class="w-full bg-white text-black p-3 rounded-xl mt-2">
-      <!-- ✅ নতুন: লিংক দিয়ে ছবি দিবা, ফাইল দিয়ে না -->
-      <p class="text-xs text-yellow-300 mt-2">👇 ছবির লিংক দাও (ফাইল সিলেক্ট করবা না)</p>
-      <input id="newImgUrl" placeholder="ছবির লিংক - https://...jpg" class="w-full bg-white text-black p-3 rounded-xl mt-1">
+      <!-- ✅ নতুন Description ঘর -->
+      <textarea id="newDesc" placeholder="📝 Description লিখুন... যেমন: ✅ Water Resistant 30M ✅ Date Display ✅ Premium Leather Strap ✅ 7 Days Return" class="w-full bg-white text-black p-3 rounded-xl mt-2 h-20"></textarea>
+      <input id="newImgUrl" placeholder="ছবির লিংক - https://...jpg" class="w-full bg-white text-black p-3 rounded-xl mt-2">
       <input type="file" id="newImgFile" accept="image/*" class="w-full bg-white text-black p-2 rounded-xl mt-2">
-      <p class="text-[11px] text-gray-400 mt-1">💡 ফাইল দিলেও এখন অটো ছোট হয়ে যাবে। লিংক দিলে ১০০% হবে।</p>
       <button onclick="addProduct()" class="gold-bg text-black w-full py-3 rounded-xl font-black mt-3">📤 POST করুন</button>
       <div id="adminProductList" class="space-y-2 mt-3"></div>
-      <button onclick="clearAllData()" class="bg-red-900 text-white w-full py-2 rounded-xl text-xs mt-4">🧹 সব ডাটা ক্লিয়ার (যদি আটকে যায়)</button>
+      <button onclick="clearAllData()" class="bg-red-900 text-white w-full py-2 rounded-xl text-xs mt-4">🧹 সব ডাটা ক্লিয়ার</button>
     </div>
   </div>
 </div>
@@ -203,7 +205,7 @@ function clearAllData(){ if(!confirm("সব প্রোডাক্ট / অ�
 let defaultAd = { id:999001, title:"🔥 EID MEGA SALE - 50% OFF!", desc:"সব প্রোডাক্টে ৫০% ছাড়!", link:"https://wa.me/8801325118555", type:"all", img:"https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&q=80", active:true };
 let ads = JSON.parse(localStorage.getItem('sb_ads') || 'null');
 if(!ads){ ads=[defaultAd]; localStorage.setItem('sb_ads', JSON.stringify(ads)); }
-function saveAds(){ try{ localStorage.setItem('sb_ads', JSON.stringify(ads)); }catch(e){ alert("Storage full! পুরানো Ad ডিলিট করো"); } renderAds(); renderAdminAdList(); }
+function saveAds(){ try{ localStorage.setItem('sb_ads', JSON.stringify(ads)); }catch(e){ alert("Storage full!"); } renderAds(); renderAdminAdList(); }
 function addAd(){
   let title=document.getElementById('adTitle').value.trim(), desc=document.getElementById('adDesc').value.trim(), link=document.getElementById('adLink').value.trim(), type=document.getElementById('adType').value, url=document.getElementById('adImgUrl').value.trim();
   if(!title) return alert("Ad Title দিতে হবে!");
@@ -240,7 +242,8 @@ function openProduct(id){
   document.getElementById('detailPrice').innerText = p.price;
   document.getElementById('detailOld').innerText = p.old;
   document.getElementById('detailOff').innerText = `-${Math.round((1-p.price/p.old)*100)}% OFF`;
-  document.getElementById('detailDesc').innerText = `✅ 100% Original • 🚚 Cash on Delivery • ↩️ 7 Days Easy Return • 📞 01325-118555`;
+  // ✅ Description দেখানো
+  document.getElementById('detailDesc').innerText = p.desc || "✅ 100% Original • 🚚 Cash on Delivery • ↩️ 7 Days Easy Return • 📞 01325-118555";
   document.getElementById('detailAddBtn').onclick = ()=>{ addToCart(id); };
   selectedRating = 5; renderStarPicker(); renderReviews();
   document.getElementById('productModal').classList.remove('hidden');
@@ -276,7 +279,7 @@ function renderAdminReviewList(){
   document.getElementById('adminReviewList').innerHTML = all.length===0 ? '<p class="text-xs text-gray-400">কোনো রিভিউ নাই</p>' : all.slice().reverse().map(r=>`<div class="border border-blue-500/30 rounded-xl p-2"><p class="text-xs text-gray-400">${r.pname}</p><p class="text-sm font-bold">${r.name} - ${starsHTML(r.rating)}</p><p class="text-sm">${r.text}</p><button onclick="deleteReview(${r.pid},${r.id})" class="bg-red-500 px-2 py-1 rounded-full text-xs mt-1">Delete Review</button></div>`).join('');
 }
 let orders = JSON.parse(localStorage.getItem('sb_orders') || '[]');
-function saveOrders(){ try{ localStorage.setItem('sb_orders', JSON.stringify(orders)); }catch(e){ alert("Storage full! পুরানো অর্ডার ডিলিট করো"); } renderOrderList(); }
+function saveOrders(){ try{ localStorage.setItem('sb_orders', JSON.stringify(orders)); }catch(e){ alert("Storage full!"); } renderOrderList(); }
 function renderOrderList(){
   document.getElementById('orderCount').innerText = orders.length;
   document.getElementById('adminOrderList').innerHTML = orders.length===0 ? '<p class="text-xs text-gray-400 text-center py-4">এখনো কোনো অর্ডার আসে নাই।</p>' : orders.slice().reverse().map(o=>`<div class="border border-green-500/40 rounded-xl p-3 bg-[#0a0a0a]"><div class="flex justify-between"><b class="text-[#FFD700]">${o.id}</b><span class="text-[10px] px-2 py-1 rounded-full ${o.status==='Pending'?'bg-yellow-400 text-black':o.status==='Confirmed'?'bg-green-500':'bg-blue-500'}">${o.status}</span></div><p class="text-xs text-gray-400 mt-1">${o.date}</p><p class="text-sm mt-1">👤 <b>${o.name}</b> • 📞 ${o.phone}<br>📍 ${o.address} (${o.district})</p><p class="text-xs text-gray-400 mt-1">${o.items.map(i=>`• ${i.name} x ${i.qty}`).join('<br>')}</p><p class="font-bold text-[#FFD700]">মোট: ৳ ${o.total}</p><div class="flex gap-1 mt-2"><button onclick="changeOrderStatus('${o.id}','Confirmed')" class="flex-1 bg-green-600 py-1.5 rounded-lg text-xs font-bold">✅ Confirm</button><button onclick="changeOrderStatus('${o.id}','Delivered')" class="flex-1 bg-blue-600 py-1.5 rounded-lg text-xs font-bold">🚚 Delivered</button><button onclick="deleteOrder('${o.id}')" class="bg-red-600 px-3 py-1.5 rounded-lg text-xs">🗑️</button></div></div>`).join('');
@@ -285,14 +288,14 @@ function changeOrderStatus(id, s){ let o=orders.find(x=>x.id===id); if(o){ o.sta
 function deleteOrder(id){ if(!confirm("ডিলিট করবা?")) return; orders=orders.filter(o=>o.id!==id); saveOrders(); }
 
 let defaultProducts = [
-  {id:1, name:"Premium Panjabi - সাদা কটন", cat:"Panjabi", price:1250, old:1999, sold:342, rating:4.8, img:"https://images.unsplash.com/photo-1597983073493-88cd35cf93b0?w=600&q=80"},
-  {id:2, name:"Cotton Shirt - নীল ফরমাল", cat:"Shirt", price:950, old:1450, sold:218, rating:4.6, img:"https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=600&q=80"},
-  {id:3, name:"Sneakers - Running Shoes", cat:"Shoes", price:1850, old:2800, sold:512, rating:4.9, img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80"},
-  {id:4, name:"Smart Watch - Bluetooth Calling", cat:"Watch", price:2450, old:3999, sold:189, rating:4.7, img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&q=80"},
-  {id:5, name:"Denim Jacket - Premium", cat:"Fashion", price:1650, old:2500, sold:98, rating:4.5, img:"https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600&q=80"},
-  {id:6, name:"T-Shirt - কালো, ১০০% কটন", cat:"Shirt", price:550, old:850, sold:764, rating:4.8, img:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&q=80"},
-  {id:7, name:"Leather Wallet - Original", cat:"Accessories", price:750, old:1200, sold:431, rating:4.6, img:"https://images.unsplash.com/photo-1627123424574-724758594e93?w=600&q=80"},
-  {id:8, name:"Sunglass - UV Protection", cat:"Accessories", price:850, old:1500, sold:267, rating:4.7, img:"https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=600&q=80"},
+  {id:1, name:"Premium Panjabi - সাদা কটন", cat:"Panjabi", price:1250, old:1999, sold:342, rating:4.8, desc:"✅ 100% Premium Cotton ✅ আরামদায়ক ও স্টাইলিশ ✅ ঈদ / বিয়ে / অফিস সব জায়গায় মানাবে ✅ Cash on Delivery", img:"https://images.unsplash.com/photo-1597983073493-88cd35cf93b0?w=600&q=80"},
+  {id:2, name:"Cotton Shirt - নীল ফরমাল", cat:"Shirt", price:950, old:1450, sold:218, rating:4.6, desc:"✅ 100% Cotton ✅ ফরমাল লুক ✅ প্রতিদিন ব্যবহারের জন্য পারফেক্ট", img:"https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=600&q=80"},
+  {id:3, name:"Sneakers - Running Shoes", cat:"Shoes", price:1850, old:2800, sold:512, rating:4.9, desc:"✅ হালকা ও আরামদায়ক ✅ দৌড়ানো / হাঁটার জন্য বেস্ট ✅ Premium Quality", img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80"},
+  {id:4, name:"Smart Watch - Bluetooth Calling", cat:"Watch", price:2450, old:3999, sold:189, rating:4.7, desc:"✅ Bluetooth Calling ✅ Heart Rate + Fitness Tracking ✅ Long Battery", img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&q=80"},
+  {id:5, name:"Denim Jacket - Premium", cat:"Fashion", price:1650, old:2500, sold:98, rating:4.5, desc:"✅ Premium Denim ✅ স্টাইলিশ লুক ✅ শীত / গরম ২টাতেই চলবে", img:"https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600&q=80"},
+  {id:6, name:"T-Shirt - কালো, ১০০% কটন", cat:"Shirt", price:550, old:850, sold:764, rating:4.8, desc:"✅ 100% Cotton ✅ নরম কাপড় ✅ প্রতিদিন পরার জন্য বেস্ট", img:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&q=80"},
+  {id:7, name:"Leather Wallet - Original", cat:"Accessories", price:750, old:1200, sold:431, rating:4.6, desc:"✅ Original Leather ✅ Multiple Card Slots ✅ Cash + Coin Pocket", img:"https://images.unsplash.com/photo-1627123424574-724758594e93?w=600&q=80"},
+  {id:8, name:"Sunglass - UV Protection", cat:"Accessories", price:850, old:1500, sold:267, rating:4.7, desc:"✅ UV Protection ✅ স্টাইলিশ ফ্রেম ✅ রোদে চোখ সেফ থাকবে", img:"https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=600&q=80"},
 ];
 let products = JSON.parse(localStorage.getItem('sb_products') || 'null') || defaultProducts;
 let cart = JSON.parse(localStorage.getItem('sb_cart') || '[]');
@@ -316,7 +319,7 @@ function searchProducts(){ renderProducts(); }
 function filterCat(c){ currentCat=c; renderProducts(); window.scrollTo(0,350); }
 function addToCart(id){ let it=cart.find(i=>i.id===id); if(it) it.qty++; else { let p=products.find(p=>p.id===id); cart.push({...p, qty:1}); } saveCart(); alert("✅ Cart এ যোগ হয়েছে!"); }
 function saveCart(){ try{ localStorage.setItem('sb_cart', JSON.stringify(cart)); }catch(e){} updateCartUI(); }
-function saveProducts(){ try{ localStorage.setItem('sb_products', JSON.stringify(products)); }catch(e){ alert("⚠️ Storage full! পুরানো প্রোডাক্ট ডিলিট করো, তারপর আবার চেষ্টা করো।"); throw e; } }
+function saveProducts(){ try{ localStorage.setItem('sb_products', JSON.stringify(products)); }catch(e){ alert("⚠️ Storage full! পুরানো প্রোডাক্ট ডিলিট করো"); throw e; } }
 function updateCartUI(){
   let c=cart.reduce((s,i)=>s+i.qty,0), t=cart.reduce((s,i)=>s+i.qty*i.price,0);
   document.getElementById('cartCount').innerText=c; document.getElementById('cartCount2').innerText=c;
@@ -342,8 +345,6 @@ function placeOrder(){
 function openAdmin(){ document.getElementById('adminModal').classList.remove('hidden'); renderAdminList(); renderAdminAdList(); renderOrderList(); renderAdminReviewList(); }
 function closeAdmin(){ document.getElementById('adminModal').classList.add('hidden'); }
 function adminLogin(){ if(document.getElementById('adminPass').value==="admin123"){ document.getElementById('adminLoginBox').classList.add('hidden'); document.getElementById('adminPanelBox').classList.remove('hidden'); renderOrderList(); renderAdminReviewList(); } else alert("ভুল পাসওয়ার্ড!"); }
-
-// ✅ FIXED - ছবি অটো ছোট করা + লিংক সাপোর্ট
 function compressImage(file, cb){
   let reader = new FileReader();
   reader.onload = function(e){
@@ -361,34 +362,34 @@ function compressImage(file, cb){
   };
   reader.readAsDataURL(file);
 }
+// ✅ Description সহ POST
 function addProduct(){
   let name=document.getElementById('newName').value.trim(), cat=document.getElementById('newCat').value, price=parseInt(document.getElementById('newPrice').value), old=parseInt(document.getElementById('newOldPrice').value)||price*1.5;
+  let desc=document.getElementById('newDesc').value.trim();
   let url = document.getElementById('newImgUrl').value.trim();
   if(!name||!price) return alert("নাম + দাম দিতে হবে!");
-  // ১. লিংক দিলে সরাসরি পোস্ট - ১০০% হবে
+  if(!desc) desc = "✅ 100% Original • 🚚 Cash on Delivery • ↩️ 7 Days Easy Return";
   if(url){
     try{
-      products.unshift({id:Date.now(), name, cat, price, old, sold:0, rating:5.0, img:url});
+      products.unshift({id:Date.now(), name, cat, price, old, sold:0, rating:5.0, desc, img:url});
       saveProducts(); renderProducts(); renderAdminList(); alert("✅ প্রোডাক্ট পোস্ট হয়ে গেছে!"); closeAdmin();
-    }catch(e){ alert("Storage full! পুরানো প্রোডাক্ট ডিলিট করো"); }
+    }catch(e){ alert("Storage full!"); }
     return;
   }
-  // ২. ফাইল দিলে অটো ছোট করে পোস্ট
   let file = document.getElementById('newImgFile').files[0];
   if(file){
     compressImage(file, function(smallImg){
       try{
-        products.unshift({id:Date.now(), name, cat, price, old, sold:0, rating:5.0, img:smallImg});
+        products.unshift({id:Date.now(), name, cat, price, old, sold:0, rating:5.0, desc, img:smallImg});
         saveProducts(); renderProducts(); renderAdminList(); alert("✅ প্রোডাক্ট পোস্ট হয়ে গেছে!"); closeAdmin();
-      }catch(e){ alert("⚠️ Storage full! নিচে 🧹 সব ডাটা ক্লিয়ার বাটনে চাপ দিয়ে আবার চেষ্টা করো"); }
+      }catch(e){ alert("⚠️ Storage full!"); }
     });
     return;
   }
-  // ৩. ছবি ছাড়া
-  products.unshift({id:Date.now(), name, cat, price, old, sold:0, rating:5.0, img:"https://via.placeholder.com/600"});
+  products.unshift({id:Date.now(), name, cat, price, old, sold:0, rating:5.0, desc, img:"https://via.placeholder.com/600"});
   saveProducts(); renderProducts(); renderAdminList(); alert("✅ প্রোডাক্ট পোস্ট হয়ে গেছে!"); closeAdmin();
 }
-function renderAdminList(){ document.getElementById('adminProductList').innerHTML = products.map(p=>`<div class="flex gap-2 border border-[#D4AF37]/30 rounded-xl p-2 items-center"><img src="${p.img}" class="w-12 h-12 object-cover rounded-lg"><div class="flex-1"><p class="text-sm font-bold">${p.name}</p><p class="text-[#FFD700] text-sm">৳ ${p.price}</p></div><button onclick="deleteProduct(${p.id})" class="bg-red-500 text-white px-3 py-1 rounded-full text-sm">Delete</button></div>`).join(''); }
+function renderAdminList(){ document.getElementById('adminProductList').innerHTML = products.map(p=>`<div class="flex gap-2 border border-[#D4AF37]/30 rounded-xl p-2 items-center"><img src="${p.img}" class="w-12 h-12 object-cover rounded-lg"><div class="flex-1"><p class="text-sm font-bold">${p.name}</p><p class="text-[#FFD700] text-sm">৳ ${p.price}</p><p class="text-[11px] text-gray-400 truncate">${p.desc||''}</p></div><button onclick="deleteProduct(${p.id})" class="bg-red-500 text-white px-3 py-1 rounded-full text-sm">Delete</button></div>`).join(''); }
 function deleteProduct(id){ if(!confirm("ডিলিট করবা?")) return; products=products.filter(p=>p.id!==id); saveProducts(); renderProducts(); renderAdminList(); }
 function googleLogin(){ auth.signInWithPopup(provider).then(r=>updateUserUI(r.user)).catch(e=>alert(e.message)); }
 function logout(){ auth.signOut().then(()=>location.reload()); }

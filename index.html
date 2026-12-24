@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>South BD Shop - Shop Smart, Live Better</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#D4AF37">
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -32,7 +34,7 @@
     <button onclick="openCart()" class="relative text-2xl">🛒<span id="cartCount" class="absolute -top-1 -right-1 gold-bg text-black text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span></button>
   </div>
   <div class="flex justify-between items-center px-3 pb-2 text-[11px] text-[#D4AF37]">
-    <div class="flex gap-2"><span>📍 Dhaka</span><span>• Cash on Delivery</span><span class="text-green-400">• 💾 Free Unlimited Storage</span></div>
+    <div class="flex gap-2"><span>📍 Dhaka</span><span>• Cash on Delivery</span><span class="text-green-400">• 🔴 LIVE</span></div>
     <div id="userArea"><button onclick="googleLogin()" class="bg-white text-black px-3 py-1 rounded-full font-bold">Login</button></div>
   </div>
 </header>
@@ -62,6 +64,7 @@
 
 <main id="productGrid" class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-2 p-2"></main>
 
+<!-- Product Modal -->
 <div id="productModal" class="fixed inset-0 bg-black bg-opacity-80 hidden z-[75] flex items-end md:items-center justify-center">
   <div class="bg-white text-black w-full max-w-lg rounded-t-3xl md:rounded-3xl max-h-[90vh] overflow-y-auto">
     <div class="relative">
@@ -100,6 +103,7 @@
   </div>
 </div>
 
+<!-- Popup Ad -->
 <div id="popupAd" class="fixed inset-0 bg-black bg-opacity-80 hidden z-[90] flex items-center justify-center p-4">
   <div class="bg-white text-black w-full max-w-sm rounded-2xl overflow-hidden relative">
     <button onclick="closePopupAd()" class="absolute top-2 right-2 bg-black text-white w-8 h-8 rounded-full z-10">✕</button>
@@ -113,6 +117,7 @@
   </div>
 </div>
 
+<!-- Order Success -->
 <div id="orderSuccess" class="fixed inset-0 bg-black bg-opacity-80 hidden z-[95] flex items-center justify-center p-4">
   <div class="bg-white text-black w-full max-w-sm rounded-2xl p-6 text-center">
     <div class="text-6xl">✅</div>
@@ -123,6 +128,7 @@
   </div>
 </div>
 
+<!-- Cart -->
 <div id="cartDrawer" class="fixed inset-0 bg-black bg-opacity-70 hidden z-[60]">
   <div class="bg-[#1a1a1a] text-white absolute right-0 top-0 h-full w-[92%] max-w-sm p-4 overflow-y-auto border-l-2 border-[#D4AF37]">
     <div class="flex justify-between"><h2 class="font-bold text-[#FFD700]">🛒 Cart</h2><button onclick="closeCart()" class="text-2xl">✕</button></div>
@@ -132,6 +138,7 @@
   </div>
 </div>
 
+<!-- Checkout -->
 <div id="checkoutModal" class="fixed inset-0 bg-black bg-opacity-70 hidden z-[70] flex items-center justify-center p-4">
   <div class="bg-[#1a1a1a] text-white w-full max-w-md rounded-2xl p-5 border border-[#D4AF37]">
     <h2 class="font-bold text-xl text-center text-[#FFD700]">Checkout - ৳ <span id="checkoutTotal">0</span></h2>
@@ -145,6 +152,7 @@
   </div>
 </div>
 
+<!-- Admin -->
 <div id="adminModal" class="fixed inset-0 bg-black bg-opacity-70 hidden z-[80] flex items-center justify-center p-4">
   <div class="bg-[#1a1a1a] text-white w-full max-w-lg rounded-2xl p-5 max-h-[90vh] overflow-y-auto border border-[#D4AF37]">
     <div class="flex justify-between"><h2 class="font-bold text-xl text-[#FFD700]">⚙️ Admin Panel</h2><button onclick="closeAdmin()" class="text-2xl">✕</button></div>
@@ -184,6 +192,18 @@
   </div>
 </div>
 
+<!-- 📱 APP DOWNLOAD POPUP -->
+<div id="appPopup" class="fixed inset-0 bg-black bg-opacity-80 hidden z-[100] flex items-center justify-center p-4">
+  <div class="bg-[#1a1a1a] text-white w-full max-w-sm rounded-2xl p-5 text-center border-2 border-[#D4AF37] relative">
+    <button onclick="closeAppPopup()" class="absolute top-2 right-2 bg-white text-black w-8 h-8 rounded-full">✕</button>
+    <img src="logo.jpg" class="w-20 h-20 rounded-full mx-auto border-2 border-[#D4AF37] object-cover">
+    <h2 class="font-black text-xl mt-3 text-[#FFD700]">South BD Shop App</h2>
+    <p class="text-sm text-gray-300 mt-1">অ্যাপ ইনস্টল করলে হোম স্ক্রিনে<br>আমাদের দোকানটা চলে আসবে!</p>
+    <button onclick="installApp()" class="gold-bg text-black w-full py-3 rounded-xl font-black mt-4">📱 APP INSTALL করো</button>
+    <button onclick="closeAppPopup()" class="text-xs text-gray-400 mt-3 underline">পরে করবো</button>
+  </div>
+</div>
+
 <div class="fixed bottom-0 left-0 right-0 bg-black border-t-2 border-[#D4AF37] flex justify-around py-2 text-[11px] z-50 text-white">
   <button onclick="window.scrollTo(0,0)" class="text-[#FFD700] font-bold">🏠<br>Home</button>
   <button onclick="filterCat('All')" class="font-bold">📂<br>Categories</button>
@@ -203,7 +223,6 @@ let tapCount=0, tapTimer;
 function secretTap(){ tapCount++; clearTimeout(tapTimer); tapTimer=setTimeout(()=>{tapCount=0},1500); if(tapCount>=5){tapCount=0; openAdmin();} }
 function openAccount(){ let u=auth.currentUser; if(u){ if(confirm("Logout করবা?")) logout(); } else googleLogin(); }
 
-// ===== IndexedDB শুধু তোমার ফোনে ছবি দেখার জন্য, আসল ডাটা Firebase এ =====
 let dbPromise = null;
 function openIDB(){
   if(dbPromise) return dbPromise;
@@ -258,12 +277,7 @@ async function addAd(){
   if(!title) return alert("Ad Title দিতে হবে!");
   let img = url || "https://via.placeholder.com/600x300";
   let file = document.getElementById('adImgFile').files[0];
-  if(file && !url){
-    let id = 'idb:ad_' + Date.now();
-    let blob = await compressToBlob(file);
-    await saveImageToIDB(id, blob);
-    img = id;
-  }
+  if(file && !url){ let id = 'idb:ad_' + Date.now(); let blob = await compressToBlob(file); await saveImageToIDB(id, blob); img = id; }
   ads.unshift({id:Date.now(), title, desc, link:link||"#", type, img, active:true});
   saveAds(); alert("✅ Ad চালু!"); closeAdmin(); await loadAllIDBImages(); renderProducts();
 }
@@ -371,10 +385,7 @@ function searchProducts(){ renderProducts(); }
 function filterCat(c){ currentCat=c; renderProducts(); window.scrollTo(0,350); }
 function addToCart(id){ let it=cart.find(i=>i.id===id); if(it) it.qty++; else { let p=products.find(p=>p.id===id); cart.push({...p, qty:1, img:getDisplayImg(p)}); } saveCart(); alert("✅ Cart এ যোগ হয়েছে!"); }
 function saveCart(){ try{ let lightCart = cart.map(i=>({id:i.id, name:i.name, price:i.price, qty:i.qty, img: i.img && i.img.startsWith('blob:') ? 'https://via.placeholder.com/300' : i.img })); localStorage.setItem('sb_cart', JSON.stringify(lightCart)); }catch(e){} updateCartUI(); }
-function saveProducts(){
-  // এখন আর শুধু localStorage না, Firebase এ যাবে addProduct থেকে
-  try{ localStorage.setItem('sb_products', JSON.stringify(products)); }catch(e){}
-}
+function saveProducts(){ try{ localStorage.setItem('sb_products', JSON.stringify(products)); }catch(e){} }
 function updateCartUI(){
   let c=cart.reduce((s,i)=>s+i.qty,0), t=cart.reduce((s,i)=>s+i.qty*i.price,0);
   document.getElementById('cartCount').innerText=c; document.getElementById('cartCount2').innerText=c;
@@ -401,7 +412,6 @@ function openAdmin(){ document.getElementById('adminModal').classList.remove('hi
 function closeAdmin(){ document.getElementById('adminModal').classList.add('hidden'); }
 function adminLogin(){ if(document.getElementById('adminPass').value==="admin123"){ document.getElementById('adminLoginBox').classList.add('hidden'); document.getElementById('adminPanelBox').classList.remove('hidden'); renderOrderList(); renderAdminReviewList(); } else alert("ভুল পাসওয়ার্ড!"); }
 
-// ✅ FIXED - Firebase LIVE POST
 async function addProduct(){
   let name=document.getElementById('newName').value.trim(), cat=document.getElementById('newCat').value, price=parseInt(document.getElementById('newPrice').value), old=parseInt(document.getElementById('newOldPrice').value)||price*1.5;
   let desc=document.getElementById('newDesc').value.trim();
@@ -422,10 +432,7 @@ async function addProduct(){
     alert("⚠️ ছবি ফাইল দিছো - এটা শুধু তুমি দেখবা। সবার দেখাতে চাইলে ছবির লিংক দাও।");
   }
   let newP = {id:Date.now(), name, cat, price, old, sold:0, rating:5.0, desc, img};
-  // 🔴 আসল FIX - Firebase এ সেভ
-  try{
-    await db.collection('products').doc(String(newP.id)).set(newP);
-  }catch(e){ alert("Firebase Error: "+e.message); }
+  try{ await db.collection('products').doc(String(newP.id)).set(newP); }catch(e){ alert("Firebase Error: "+e.message); }
   if(img.startsWith('idb:')){ newP._imgUrl = URL.createObjectURL(await (async ()=>{ let db2 = await openIDB(); return new Promise(res=>{ let tx=db2.transaction('images','readonly'); let r=tx.objectStore('images').get(img); r.onsuccess=()=>res(r.result.blob); }); })()); }
   products.unshift(newP);
   saveProducts();
@@ -446,12 +453,11 @@ auth.onAuthStateChanged(u=>{ if(u) updateUserUI(u); });
 let sec=6*3600;
 setInterval(()=>{ sec--; let h=String(Math.floor(sec/3600)).padStart(2,'0'), m=String(Math.floor(sec%3600/60)).padStart(2,'0'), s=String(sec%60).padStart(2,'0'); document.getElementById('timer').innerText=`${h}:${m}:${s}`; if(sec<=0) sec=6*3600; },1000);
 
-// 🔴 LIVE LISTENER - Firebase থেকে সবাই প্রোডাক্ট দেখবে
+// 🔴 LIVE - Firebase থেকে প্রোডাক্ট
 db.collection('products').onSnapshot(async (snap)=>{
   let fbProducts = [];
   snap.forEach(doc => fbProducts.push(doc.data()));
   if(fbProducts.length > 0){
-    // নতুনটা আগে দেখাবে
     fbProducts.sort((a,b)=> b.id - a.id);
     products = fbProducts;
     await loadAllIDBImages();
@@ -459,6 +465,30 @@ db.collection('products').onSnapshot(async (snap)=>{
     renderAdminList();
   }
 }, (err)=>{ console.log("Firestore error", err); });
+
+// 📱 APP DOWNLOAD PWA
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', (e)=>{
+  e.preventDefault();
+  deferredPrompt = e;
+  setTimeout(()=>{ if(!sessionStorage.getItem('appPopupClosed')){ document.getElementById('appPopup').classList.remove('hidden'); } }, 2000);
+});
+async function installApp(){
+  if(deferredPrompt){
+    deferredPrompt.prompt();
+    let choice = await deferredPrompt.userChoice;
+    if(choice.outcome === 'accepted'){ alert("✅ App Install হয়ে গেছে!"); }
+    deferredPrompt = null;
+    closeAppPopup();
+  } else {
+    alert("ফোনের উপরে ⋮ মেনু থেকে 'Add to Home Screen' / 'Install App' এ চাপ দাও");
+  }
+}
+function closeAppPopup(){
+  document.getElementById('appPopup').classList.add('hidden');
+  sessionStorage.setItem('appPopupClosed','1');
+}
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('se.js').catch(()=>{}); }
 
 (async ()=>{ await loadAllIDBImages(); renderAds(); renderProducts(); })();
 </script>

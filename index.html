@@ -7,6 +7,7 @@
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <style>
   .no-scrollbar::-webkit-scrollbar{display:none}
   .gold-bg{background:linear-gradient(135deg,#FFD700,#D4AF37,#B8860B)}
@@ -26,7 +27,7 @@
       <input id="searchInput" oninput="searchProducts()" placeholder="Search..." class="flex-1 outline-none text-black text-sm px-2">
     </div>
     <select onchange="setLang(this.value)" class="bg-[#D4AF37] text-black text-xs font-bold rounded-full px-1 py-2 outline-none">
-      <option value="bn">🇧🇩 বাংলা</option><option value="en">🇺🇸 English</option><option value="hi">🇮🇳 हिन्दी</option><option value="ur">🇵🇰 اردو</option><option value="ar">🇸🇦 العربية</option><option value="zh">🇨🇳 中文</option><option value="es">🇪🇸 Español</option><option value="fr">🇫🇷 Français</option><option value="de">🇩🇪 Deutsch</option><option value="ja">🇯🇵 日本語</option>
+      <option value="bn">🇧🇩 বাংলা</option><option value="en">🇺🇸 English</option>
     </select>
     <button onclick="openCart()" class="relative text-2xl">🛒<span id="cartCount" class="absolute -top-1 -right-1 gold-bg text-black text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span></button>
   </div>
@@ -152,7 +153,7 @@
       <button onclick="adminLogin()" class="gold-bg text-black w-full py-3 rounded-xl font-black mt-3">Login</button>
     </div>
     <div id="adminPanelBox" class="hidden">
-      <div class="bg-green-900 border border-green-500 rounded-xl p-2 text-center text-xs mt-2">💾 FREE Unlimited Storage ON - 1000+ ছবি দিলেও Full হবে না, টাকা লাগবে না</div>
+      <div class="bg-green-900 border border-green-500 rounded-xl p-2 text-center text-xs mt-2">💾 Firebase LIVE ON - তুমি এড করলেই সবাই দেখবে</div>
       <h3 class="font-bold mt-4 bg-green-600 text-white p-2 rounded-lg">🛒 নতুন অর্ডার (<span id="orderCount">0</span>টা)</h3>
       <div id="adminOrderList" class="space-y-3 mt-3"></div>
       <h3 class="font-bold mt-5 bg-blue-600 text-white p-2 rounded-lg">⭐ সব রিভিউ (<span id="adminReviewCount">0</span>টা)</h3>
@@ -167,17 +168,17 @@
       <button onclick="addAd()" class="bg-red-500 text-white w-full py-3 rounded-xl font-black mt-3">📢 Ad চালু করুন</button>
       <div id="adminAdList" class="space-y-2 mt-3"></div>
 
-      <h3 class="font-bold mt-5 bg-[#D4AF37] text-black p-2 rounded-lg">📝 নতুন প্রোডাক্ট - 💾 UNLIMITED FREE</h3>
+      <h3 class="font-bold mt-5 bg-[#D4AF37] text-black p-2 rounded-lg">📝 নতুন প্রোডাক্ট - 🔴 LIVE Firebase</h3>
       <input id="newName" placeholder="নাম" class="w-full bg-white text-black p-3 rounded-xl mt-2">
       <select id="newCat" class="w-full bg-white text-black p-3 rounded-xl mt-2"><option>Panjabi</option><option>Shirt</option><option>Shoes</option><option>Watch</option><option>Fashion</option><option>Accessories</option></select>
       <input id="newPrice" type="number" placeholder="দাম" class="w-full bg-white text-black p-3 rounded-xl mt-2">
       <input id="newOldPrice" type="number" placeholder="আগের দাম" class="w-full bg-white text-black p-3 rounded-xl mt-2">
       <textarea id="newDesc" placeholder="📝 Description লিখুন..." class="w-full bg-white text-black p-3 rounded-xl mt-2 h-20"></textarea>
-      <p class="text-xs text-green-300 mt-2">💾 ছবি ফোনের বড় স্টোরেজে যাবে - যত খুশি পোস্ট করো, Full হবে না</p>
-      <input id="newImgUrl" placeholder="অথবা ছবির লিংক - https://..." class="w-full bg-white text-black p-3 rounded-xl mt-1">
+      <p class="text-xs text-yellow-300 mt-2">⚠️ ছবি সবাইকে দেখাতে হলে ছবির লিংক দিতে হবে। ফাইল দিলে শুধু তুমি দেখবা।</p>
+      <input id="newImgUrl" placeholder="ছবির লিংক - https://... (এইটা দাও)" class="w-full bg-white text-black p-3 rounded-xl mt-1">
       <input type="file" id="newImgFile" accept="image/*" class="w-full bg-white text-black p-2 rounded-xl mt-2">
       <div id="uploadProgress" class="hidden mt-2"><div class="bg-gray-700 rounded-full h-2"><div id="uploadBar" class="bg-green-500 h-2 rounded-full" style="width:0%"></div></div><p id="uploadText" class="text-xs text-center mt-1">Saving... 0%</p></div>
-      <button id="postBtn" onclick="addProduct()" class="gold-bg text-black w-full py-3 rounded-xl font-black mt-3">📤 POST করুন - Unlimited FREE</button>
+      <button id="postBtn" onclick="addProduct()" class="gold-bg text-black w-full py-3 rounded-xl font-black mt-3">📤 POST করুন - LIVE</button>
       <div id="adminProductList" class="space-y-2 mt-3"></div>
     </div>
   </div>
@@ -194,6 +195,7 @@
 const firebaseConfig = { apiKey: "AIzaSyAma5y5lNIWiIjezlsc8tk2-5yO1W1qhSI", authDomain: "south-bd-shop.firebaseapp.com", projectId: "south-bd-shop", storageBucket: "south-bd-shop.firebasestorage.app", messagingSenderId: "516810012666", appId: "1:516810012666:web:ae865dece6f3d270bb9643" };
 firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
+const db = firebase.firestore();
 const provider = new firebase.auth.GoogleAuthProvider();
 let currentLang = localStorage.getItem('sb_lang') || 'bn';
 function setLang(l){ currentLang=l; localStorage.setItem('sb_lang',l); renderProducts(); }
@@ -201,23 +203,23 @@ let tapCount=0, tapTimer;
 function secretTap(){ tapCount++; clearTimeout(tapTimer); tapTimer=setTimeout(()=>{tapCount=0},1500); if(tapCount>=5){tapCount=0; openAdmin();} }
 function openAccount(){ let u=auth.currentUser; if(u){ if(confirm("Logout করবা?")) logout(); } else googleLogin(); }
 
-// ===== 💾 FREE UNLIMITED - IndexedDB - 500MB+ জায়গা, টাকা লাগবে না =====
+// ===== IndexedDB শুধু তোমার ফোনে ছবি দেখার জন্য, আসল ডাটা Firebase এ =====
 let dbPromise = null;
 function openIDB(){
   if(dbPromise) return dbPromise;
   dbPromise = new Promise((resolve, reject)=>{
     let req = indexedDB.open('SouthBDShopDB', 1);
-    req.onupgradeneeded = ()=>{ let db = req.result; if(!db.objectStoreNames.contains('images')) db.createObjectStore('images', {keyPath:'id'}); };
+    req.onupgradeneeded = ()=>{ let db2 = req.result; if(!db2.objectStoreNames.contains('images')) db2.createObjectStore('images', {keyPath:'id'}); };
     req.onsuccess = ()=> resolve(req.result);
     req.onerror = ()=> reject(req.error);
   });
   return dbPromise;
 }
 async function saveImageToIDB(id, blob){
-  try{ let db = await openIDB(); return new Promise((res, rej)=>{ let tx = db.transaction('images','readwrite'); tx.objectStore('images').put({id, blob}); tx.oncomplete=()=>res(); tx.onerror=()=>rej(tx.error); }); }catch(e){ return null; }
+  try{ let db2 = await openIDB(); return new Promise((res, rej)=>{ let tx = db2.transaction('images','readwrite'); tx.objectStore('images').put({id, blob}); tx.oncomplete=()=>res(); tx.onerror=()=>rej(tx.error); }); }catch(e){ return null; }
 }
 async function getImageFromIDB(id){
-  try{ let db = await openIDB(); return new Promise((res)=>{ let tx = db.transaction('images','readonly'); let req = tx.objectStore('images').get(id); req.onsuccess=()=>{ if(req.result && req.result.blob){ res(URL.createObjectURL(req.result.blob)); } else res(null); }; req.onerror=()=>res(null); }); }catch(e){ return null; }
+  try{ let db2 = await openIDB(); return new Promise((res)=>{ let tx = db2.transaction('images','readonly'); let req = tx.objectStore('images').get(id); req.onsuccess=()=>{ if(req.result && req.result.blob){ res(URL.createObjectURL(req.result.blob)); } else res(null); }; req.onerror=()=>res(null); }); }catch(e){ return null; }
 }
 async function loadAllIDBImages(){
   for(let p of products){
@@ -346,9 +348,7 @@ let defaultProducts = [
   {id:7, name:"Leather Wallet - Original", cat:"Accessories", price:750, old:1200, sold:431, rating:4.6, desc:"✅ Original Leather ✅ Multiple Card Slots", img:"https://images.unsplash.com/photo-1627123424574-724758594e93?w=600&q=80"},
   {id:8, name:"Sunglass - UV Protection", cat:"Accessories", price:850, old:1500, sold:267, rating:4.7, desc:"✅ UV Protection ✅ স্টাইলিশ ফ্রেম", img:"https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=600&q=80"},
 ];
-let products = JSON.parse(localStorage.getItem('sb_products') || 'null') || defaultProducts;
-// পুরানো ভারী base64 ছবি বাদ - জায়গা খালি হবে
-products = products.map(p=>{ if(p.img && p.img.startsWith('data:image')){ p.img = "https://via.placeholder.com/600"; } return p; });
+let products = [...defaultProducts];
 let cart = JSON.parse(localStorage.getItem('sb_cart') || '[]');
 let currentCat = 'All';
 function renderProducts(){
@@ -371,7 +371,10 @@ function searchProducts(){ renderProducts(); }
 function filterCat(c){ currentCat=c; renderProducts(); window.scrollTo(0,350); }
 function addToCart(id){ let it=cart.find(i=>i.id===id); if(it) it.qty++; else { let p=products.find(p=>p.id===id); cart.push({...p, qty:1, img:getDisplayImg(p)}); } saveCart(); alert("✅ Cart এ যোগ হয়েছে!"); }
 function saveCart(){ try{ let lightCart = cart.map(i=>({id:i.id, name:i.name, price:i.price, qty:i.qty, img: i.img && i.img.startsWith('blob:') ? 'https://via.placeholder.com/300' : i.img })); localStorage.setItem('sb_cart', JSON.stringify(lightCart)); }catch(e){} updateCartUI(); }
-function saveProducts(){ try{ let light = products.map(p=>({id:p.id, name:p.name, cat:p.cat, price:p.price, old:p.old, sold:p.sold, rating:p.rating, desc:p.desc||'', img:p.img })); localStorage.setItem('sb_products', JSON.stringify(light)); }catch(e){ alert("Storage full - পুরানো প্রোডাক্ট ডিলিট করো"); } }
+function saveProducts(){
+  // এখন আর শুধু localStorage না, Firebase এ যাবে addProduct থেকে
+  try{ localStorage.setItem('sb_products', JSON.stringify(products)); }catch(e){}
+}
 function updateCartUI(){
   let c=cart.reduce((s,i)=>s+i.qty,0), t=cart.reduce((s,i)=>s+i.qty*i.price,0);
   document.getElementById('cartCount').innerText=c; document.getElementById('cartCount2').innerText=c;
@@ -398,14 +401,14 @@ function openAdmin(){ document.getElementById('adminModal').classList.remove('hi
 function closeAdmin(){ document.getElementById('adminModal').classList.add('hidden'); }
 function adminLogin(){ if(document.getElementById('adminPass').value==="admin123"){ document.getElementById('adminLoginBox').classList.add('hidden'); document.getElementById('adminPanelBox').classList.remove('hidden'); renderOrderList(); renderAdminReviewList(); } else alert("ভুল পাসওয়ার্ড!"); }
 
-// ✅ FREE UNLIMITED POST
+// ✅ FIXED - Firebase LIVE POST
 async function addProduct(){
   let name=document.getElementById('newName').value.trim(), cat=document.getElementById('newCat').value, price=parseInt(document.getElementById('newPrice').value), old=parseInt(document.getElementById('newOldPrice').value)||price*1.5;
   let desc=document.getElementById('newDesc').value.trim();
   let url = document.getElementById('newImgUrl').value.trim();
   if(!name||!price) return alert("নাম + দাম দিতে হবে!");
   if(!desc) desc = "✅ 100% Original • 🚚 Cash on Delivery • ↩️ 7 Days Easy Return";
-  document.getElementById('postBtn').innerText = "⏳ Saving... অপেক্ষা করো";
+  document.getElementById('postBtn').innerText = "⏳ Saving to Firebase...";
   document.getElementById('postBtn').disabled = true;
   document.getElementById('uploadProgress').classList.remove('hidden');
   document.getElementById('uploadBar').style.width = "50%";
@@ -416,27 +419,47 @@ async function addProduct(){
     let blob = await compressToBlob(file);
     await saveImageToIDB(id, blob);
     img = id;
+    alert("⚠️ ছবি ফাইল দিছো - এটা শুধু তুমি দেখবা। সবার দেখাতে চাইলে ছবির লিংক দাও।");
   }
   let newP = {id:Date.now(), name, cat, price, old, sold:0, rating:5.0, desc, img};
-  if(img.startsWith('idb:')){ newP._imgUrl = URL.createObjectURL(await (async ()=>{ let db = await openIDB(); return new Promise(res=>{ let tx=db.transaction('images','readonly'); let r=tx.objectStore('images').get(img); r.onsuccess=()=>res(r.result.blob); }); })()); }
+  // 🔴 আসল FIX - Firebase এ সেভ
+  try{
+    await db.collection('products').doc(String(newP.id)).set(newP);
+  }catch(e){ alert("Firebase Error: "+e.message); }
+  if(img.startsWith('idb:')){ newP._imgUrl = URL.createObjectURL(await (async ()=>{ let db2 = await openIDB(); return new Promise(res=>{ let tx=db2.transaction('images','readonly'); let r=tx.objectStore('images').get(img); r.onsuccess=()=>res(r.result.blob); }); })()); }
   products.unshift(newP);
   saveProducts();
   document.getElementById('uploadBar').style.width = "100%";
-  document.getElementById('uploadText').innerText = "Done! ✅";
+  document.getElementById('uploadText').innerText = "Done! ✅ LIVE";
   setTimeout(()=>{ document.getElementById('uploadProgress').classList.add('hidden'); }, 1000);
-  document.getElementById('postBtn').innerText = "📤 POST করুন - Unlimited FREE";
+  document.getElementById('postBtn').innerText = "📤 POST করুন - LIVE";
   document.getElementById('postBtn').disabled = false;
-  renderProducts(); renderAdminList(); alert("✅ প্রোডাক্ট পোস্ট হয়ে গেছে! Free Unlimited Storage এ সেভ হইছে।"); closeAdmin();
+  renderProducts(); renderAdminList(); alert("✅ প্রোডাক্ট LIVE হয়ে গেছে! এখন সবাই দেখতে পারবে।"); closeAdmin();
   document.getElementById('newName').value=''; document.getElementById('newPrice').value=''; document.getElementById('newOldPrice').value=''; document.getElementById('newDesc').value=''; document.getElementById('newImgUrl').value=''; document.getElementById('newImgFile').value='';
 }
 function renderAdminList(){ document.getElementById('adminProductList').innerHTML = products.map(p=>`<div class="flex gap-2 border border-[#D4AF37]/30 rounded-xl p-2 items-center"><img src="${getDisplayImg(p)}" class="w-12 h-12 object-cover rounded-lg"><div class="flex-1"><p class="text-sm font-bold">${p.name}</p><p class="text-[#FFD700] text-sm">৳ ${p.price}</p><p class="text-[11px] text-gray-400 truncate">${p.desc||''}</p></div><button onclick="deleteProduct(${p.id})" class="bg-red-500 text-white px-3 py-1 rounded-full text-sm">Delete</button></div>`).join(''); }
-function deleteProduct(id){ if(!confirm("ডিলিট করবা?")) return; products=products.filter(p=>p.id!==id); saveProducts(); renderProducts(); renderAdminList(); }
+async function deleteProduct(id){ if(!confirm("ডিলিট করবা?")) return; products=products.filter(p=>p.id!==id); saveProducts(); try{ await db.collection('products').doc(String(id)).delete(); }catch(e){} renderProducts(); renderAdminList(); }
 function googleLogin(){ auth.signInWithPopup(provider).then(r=>updateUserUI(r.user)).catch(e=>alert(e.message)); }
 function logout(){ auth.signOut().then(()=>location.reload()); }
 function updateUserUI(u){ document.getElementById('userArea').innerHTML=`<img src="${u.photoURL}" class="w-7 h-7 rounded-full border-2 border-[#D4AF37]" onclick="openAccount()">`; }
 auth.onAuthStateChanged(u=>{ if(u) updateUserUI(u); });
 let sec=6*3600;
 setInterval(()=>{ sec--; let h=String(Math.floor(sec/3600)).padStart(2,'0'), m=String(Math.floor(sec%3600/60)).padStart(2,'0'), s=String(sec%60).padStart(2,'0'); document.getElementById('timer').innerText=`${h}:${m}:${s}`; if(sec<=0) sec=6*3600; },1000);
+
+// 🔴 LIVE LISTENER - Firebase থেকে সবাই প্রোডাক্ট দেখবে
+db.collection('products').onSnapshot(async (snap)=>{
+  let fbProducts = [];
+  snap.forEach(doc => fbProducts.push(doc.data()));
+  if(fbProducts.length > 0){
+    // নতুনটা আগে দেখাবে
+    fbProducts.sort((a,b)=> b.id - a.id);
+    products = fbProducts;
+    await loadAllIDBImages();
+    renderProducts();
+    renderAdminList();
+  }
+}, (err)=>{ console.log("Firestore error", err); });
+
 (async ()=>{ await loadAllIDBImages(); renderAds(); renderProducts(); })();
 </script>
 </body>

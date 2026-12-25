@@ -27,17 +27,16 @@
   <div class="flex justify-between items-center px-3 pb-2 text-[11px] text-[#D4AF37]"><div class="flex gap-2"><span data-i18n="location">📍 Dhaka</span><span>• COD</span><span class="text-green-400">• 🔴 LIVE</span></div><div class="flex gap-1"><button onclick="openSellerRegister()" class="bg-[#D4AF37] text-black px-2 py-1 rounded-full font-bold text-[11px]" data-i18n="becomeSeller">Become Seller</button><button onclick="openAccountModal()" class="bg-white text-black px-3 py-1 rounded-full font-bold" data-i18n="login">Login</button></div></div>
 </header>
 
-<!-- ===== BANNER + AD + INSTALL BUTTON - সব একসাথে ===== -->
+<!-- ===== BANNER - এখানে AD চলবে + ভিতরে INSTALL বাটন ===== -->
 <div class="relative overflow-hidden mx-2 mt-2 rounded-xl border border-[#D4AF37]/40">
   <img id="mainBannerImg" src="banner.jpg" class="w-full h-52 md:h-72 object-cover" onerror="this.src='https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&q=80'">
-  <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent"></div>
+  <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent pointer-events-none"></div>
   <div id="bannerAdBox" class="hidden absolute inset-0 cursor-pointer z-10" onclick="clickBannerAd()"></div>
-  <div class="absolute top-3 left-3 z-20">
+  <div class="absolute top-3 left-3 z-20 pointer-events-none">
     <p class="text-[#FFD700] font-black text-lg leading-tight drop-shadow">South BD Shop</p>
     <p class="text-white text-[12px] drop-shadow">Shop Smart • Live Better</p>
   </div>
   <div id="bannerAdLabel" class="hidden absolute top-3 right-3 z-20 bg-black/70 text-[10px] px-2 py-1 rounded-full border border-white/40">📢 AD</div>
-  <!-- ব্যানারের ভিতরে INSTALL বাটন -->
   <button onclick="installApp()" class="absolute bottom-3 right-3 z-20 gold-bg text-black font-black text-[13px] px-4 py-2.5 rounded-full shadow-lg border-2 border-white">📱 ইনস্টল করুন</button>
   <button onclick="installApp()" class="absolute bottom-3 left-3 z-20 bg-black/70 text-white font-bold text-[12px] px-3 py-2 rounded-full border border-white/50">⬇️ App ডাউনলোড করো</button>
 </div>
@@ -103,6 +102,8 @@
 <div id="adPopup" class="fixed inset-0 bg-black bg-opacity-80 hidden z-[98] flex items-center justify-center p-4"><div class="bg-white text-black w-full max-w-sm rounded-2xl overflow-hidden relative"><button onclick="closeAdPopup()" class="absolute top-2 right-2 bg-black text-white w-8 h-8 rounded-full z-10">✕</button><img id="adPopupImg" src="" class="w-full h-64 object-cover cursor-pointer" onclick="clickPopupAd()"><div class="p-4 text-center"><h3 id="adPopupText" class="font-black"></h3><button onclick="clickPopupAd()" class="gold-bg text-black w-full py-2 rounded-xl font-black mt-2">👉 দেখো</button></div></div></div>
 
 <div id="appPopup" class="fixed inset-0 bg-black bg-opacity-80 hidden z-[100] flex items-center justify-center p-4"><div class="bg-[#1a1a1a] text-white w-full max-w-sm rounded-2xl p-5 text-center border-2 border-[#D4AF37] relative"><button onclick="closeAppPopup()" class="absolute top-2 right-2 bg-white text-black w-8 h-8 rounded-full">✕</button><img src="logo-round.png" class="w-20 h-20 rounded-full mx-auto object-cover" onerror="this.src='icon-512.png'"><h2 class="font-black text-xl mt-3 text-[#FFD700]">South BD Shop App</h2><p class="text-sm text-gray-300 mt-1">অ্যাপ ইনস্টল করলে হোম স্ক্রিনে দোকানটা চলে আসবে!</p><button onclick="installApp()" class="gold-bg text-black w-full py-3 rounded-xl font-black mt-4">📱 APP INSTALL করো</button><button onclick="closeAppPopup()" class="text-xs text-gray-400 mt-3 underline">পরে করবো</button></div></div>
+
+<div id="installHelp" class="fixed inset-0 bg-black bg-opacity-80 hidden z-[110] flex items-center justify-center p-4"><div class="bg-white text-black w-full max-w-sm rounded-2xl p-5 text-center"><div class="text-5xl">📱</div><h2 class="font-black text-lg mt-2">App Install করো - ৩ সেকেন্ডে</h2><div class="text-left text-sm bg-yellow-50 rounded-xl p-3 mt-3 space-y-2"><p><b>১.</b> উপরে <b>⋮</b> (তিনটা ডট) চাপ দাও</p><p><b>২.</b> <b>Add to Home Screen</b> / <b>Install App</b> খুঁজো</p><p><b>৩.</b> <b>Install</b> চাপ দাও - হয়ে যাবে!</p></div><button onclick="closeInstallHelp()" class="gold-bg text-black w-full py-3 rounded-xl font-black mt-4">ঠিক আছে, বুঝছি</button></div></div>
 
 <div class="fixed bottom-0 left-0 right-0 bg-black border-t-2 border-[#D4AF37] flex justify-around py-2 text-[11px] z-50 text-white"><button onclick="window.scrollTo(0,0)" class="text-[#FFD700] font-bold">🏠<br><span data-i18n="home">Home</span></button><button onclick="openSellerDashboard()" class="font-bold">🏪<br><span data-i18n="seller">Seller</span></button><button onclick="openCart()" class="font-bold">🛒<br>Cart <span id="cartCount2">0</span></button><button onclick="openAccountModal()" class="font-bold">👤<br><span data-i18n="account">Account</span></button></div>
 
@@ -223,9 +224,10 @@ async function installApp(){
     if(c.outcome==='accepted') alert("✅ App Install হয়ে গেছে! হোম স্ক্রিনে দেখো");
     deferredPrompt=null;
   } else {
-    alert("ফোনের উপরে ⋮ মেনু থেকে 'Add to Home Screen' / 'Install App' চাপ দাও");
+    document.getElementById('installHelp').classList.remove('hidden');
   }
 }
+function closeInstallHelp(){ document.getElementById('installHelp').classList.add('hidden'); }
 function closeAppPopup(){ document.getElementById('appPopup').classList.add('hidden'); sessionStorage.setItem('appPopupClosed','1'); }
 if('serviceWorker' in navigator){ navigator.serviceWorker.register('se.js').catch(()=>{}); }
 let sec=6*3600; setInterval(()=>{ sec--; let h=String(Math.floor(sec/3600)).padStart(2,'0'), m=String(Math.floor(sec%3600/60)).padStart(2,'0'), s=String(sec%60).padStart(2,'0'); document.getElementById('timer').innerText=`${h}:${m}:${s}`; if(sec<=0) sec=6*3600; },1000);

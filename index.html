@@ -15,8 +15,6 @@
 </head>
 <body class="bg-[#0f0f0f] text-white pb-24">
 
-<button id="sideInstallBtn" onclick="installApp()" class="fixed right-0 top-1/2 -translate-y-1/2 z-[90] gold-bg text-black font-black text-[13px] px-2 py-4 rounded-l-xl shadow-lg border-2 border-white" style="writing-mode: vertical-rl;">📱 ইনস্টল করুন</button>
-
 <div id="topAdBar" class="hidden bg-[#FFD700] text-black text-center text-xs font-bold py-2 px-2 cursor-pointer" onclick="clickTopAd()">📢 <span id="topAdText">Special Offer!</span></div>
 
 <header class="bg-[#0a0a0a] sticky top-0 z-50 border-b-2 border-[#D4AF37]">
@@ -29,11 +27,21 @@
   <div class="flex justify-between items-center px-3 pb-2 text-[11px] text-[#D4AF37]"><div class="flex gap-2"><span data-i18n="location">📍 Dhaka</span><span>• COD</span><span class="text-green-400">• 🔴 LIVE</span></div><div class="flex gap-1"><button onclick="openSellerRegister()" class="bg-[#D4AF37] text-black px-2 py-1 rounded-full font-bold text-[11px]" data-i18n="becomeSeller">Become Seller</button><button onclick="openAccountModal()" class="bg-white text-black px-3 py-1 rounded-full font-bold" data-i18n="login">Login</button></div></div>
 </header>
 
-<div class="relative overflow-hidden">
-  <img id="mainBannerImg" src="banner.jpg" class="w-full h-48 md:h-72 object-cover" onerror="this.src='https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&q=80'">
-  <div id="bannerAdBox" class="hidden absolute inset-0 cursor-pointer" onclick="clickBannerAd()"></div>
-  <div class="bg-black text-center py-1 text-[11px] text-[#FFD700] tracking-widest">— Shop Smart • Live Better —</div>
+<!-- ===== BANNER + AD + INSTALL BUTTON - সব একসাথে ===== -->
+<div class="relative overflow-hidden mx-2 mt-2 rounded-xl border border-[#D4AF37]/40">
+  <img id="mainBannerImg" src="banner.jpg" class="w-full h-52 md:h-72 object-cover" onerror="this.src='https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&q=80'">
+  <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent"></div>
+  <div id="bannerAdBox" class="hidden absolute inset-0 cursor-pointer z-10" onclick="clickBannerAd()"></div>
+  <div class="absolute top-3 left-3 z-20">
+    <p class="text-[#FFD700] font-black text-lg leading-tight drop-shadow">South BD Shop</p>
+    <p class="text-white text-[12px] drop-shadow">Shop Smart • Live Better</p>
+  </div>
+  <div id="bannerAdLabel" class="hidden absolute top-3 right-3 z-20 bg-black/70 text-[10px] px-2 py-1 rounded-full border border-white/40">📢 AD</div>
+  <!-- ব্যানারের ভিতরে INSTALL বাটন -->
+  <button onclick="installApp()" class="absolute bottom-3 right-3 z-20 gold-bg text-black font-black text-[13px] px-4 py-2.5 rounded-full shadow-lg border-2 border-white">📱 ইনস্টল করুন</button>
+  <button onclick="installApp()" class="absolute bottom-3 left-3 z-20 bg-black/70 text-white font-bold text-[12px] px-3 py-2 rounded-full border border-white/50">⬇️ App ডাউনলোড করো</button>
 </div>
+<div class="bg-black text-center py-1 text-[11px] text-[#FFD700] tracking-widest">— Shop Smart • Live Better —</div>
 
 <div class="bg-[#1a1a1a] mt-2 mx-2 rounded-xl p-3 border border-[#D4AF37]/30">
   <h2 class="text-[#FFD700] font-bold text-sm mb-2" data-i18n="categories">✨ Categories - সব ধরনের প্রোডাক্ট</h2>
@@ -118,7 +126,8 @@ function renderAds(){
   let topAd=active.find(a=>a.type==='top');
   if(topAd){ currentTopAd=topAd; document.getElementById('topAdText').innerText=topAd.title; document.getElementById('topAdBar').classList.remove('hidden'); } else { document.getElementById('topAdBar').classList.add('hidden'); }
   let bannerAd=active.find(a=>a.type==='banner');
-  if(bannerAd){ currentBannerAd=bannerAd; document.getElementById('mainBannerImg').src=bannerAd.img; document.getElementById('bannerAdBox').classList.remove('hidden'); }
+  if(bannerAd){ currentBannerAd=bannerAd; document.getElementById('mainBannerImg').src=bannerAd.img; document.getElementById('bannerAdBox').classList.remove('hidden'); document.getElementById('bannerAdLabel').classList.remove('hidden'); }
+  else { document.getElementById('bannerAdLabel').classList.add('hidden'); }
   let midAd=active.find(a=>a.type==='banner' && a.id!==bannerAd?.id) || active.find(a=>a.type==='top' && a.id!==topAd?.id);
   if(!midAd) midAd=active.find(a=>a.type==='popup');
   if(midAd && active.length>1){ currentMidAd=midAd; document.getElementById('midAdImg').src=midAd.img; document.getElementById('midAdText').innerText=midAd.title; document.getElementById('midAdBox').classList.remove('hidden'); } else { document.getElementById('midAdBox').classList.add('hidden'); }

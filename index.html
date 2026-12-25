@@ -84,6 +84,7 @@
 
 <div id="midAdBox" class="hidden mx-2 mt-2 rounded-xl overflow-hidden cursor-pointer border border-purple-500" onclick="clickMidAd()"><img id="midAdImg" src="" class="w-full h-32 object-cover"><p id="midAdText" class="bg-purple-600 text-white text-center text-xs font-bold py-1"></p></div>
 
+<!-- ===== HOME PAGE - শুধু ছবি, কোনো লেখা নাই ===== -->
 <main id="productGrid" class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-2 p-2"></main>
 
 <!-- ===== CLIENT REVIEWS - হোম পেজে ===== -->
@@ -213,7 +214,7 @@ function renderProducts(){
   if(list.length===0){
     document.getElementById('productGrid').innerHTML = `<div class="col-span-2 md:col-span-4 text-center py-16"><div class="text-6xl">🛍️</div><h2 class="font-black text-xl mt-3 text-[#FFD700]">এখনো কোনো প্রোডাক্ট নাই</h2><p class="text-sm text-gray-400 mt-1">নতুন কালেকশন খুব শীঘ্রই আসতেছে... ✨</p></div>`;
   } else {
-    document.getElementById('productGrid').innerHTML=list.map(p=>{ let off=Math.round((1-p.price/p.old)*100); let avg=getAvgRating(p.id); return `<div class="bg-white text-black rounded-xl overflow-hidden border border-[#D4AF37]/40"><div onclick="openProduct(${p.id})" class="cursor-pointer"><img src="${p.img}" class="w-full h-40 object-cover" loading="lazy" onerror="this.src='https://via.placeholder.com/300'"></div><div class="p-2"><p onclick="openProduct(${p.id})" class="text-[13px] leading-tight h-9 overflow-hidden cursor-pointer">${p.name}</p><p class="text-[11px] text-gray-500">🏪 ${p.sellerName||'South BD Shop'}</p><p class="text-[#B8860B] font-black text-base mt-1">৳ ${p.price}</p><p class="text-[11px] text-gray-400"><span class="line-through">৳ ${p.old}</span> <span class="text-orange-600 font-bold">-${off}%</span></p><p class="text-[11px] text-gray-500">⭐ ${avg} | Sold ${p.sold}</p><button onclick="addToCart(${p.id})" class="gold-bg text-black w-full py-1.5 rounded-full text-xs font-black mt-2">ADD TO CART</button></div></div>`; }).join('');
+    document.getElementById('productGrid').innerHTML=list.map(p=>{ return `<div class="bg-white rounded-xl overflow-hidden border border-[#D4AF37]/40 cursor-pointer" onclick="openProduct(${p.id})"><img src="${p.img}" class="w-full h-48 object-cover" loading="lazy" onerror="this.src='https://via.placeholder.com/300'"></div>`; }).join('');
   }
   renderHomeReviews();
   updateCartUI();

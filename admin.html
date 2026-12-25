@@ -3,43 +3,60 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Admin Panel - South BD Shop</title>
+<title>South BD Admin - Admin Panel</title>
+<link rel="manifest" href="admin-manifest.json">
+<meta name="theme-color" content="#FF0000">
+<link rel="apple-touch-icon" href="icon-192.png">
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<style>.gold-bg{background:linear-gradient(135deg,#FFD700,#D4AF37,#B8860B)}</style>
+<style>
+.gold-bg{background:linear-gradient(135deg,#FFD700,#D4AF37,#B8860B)}
+.tabBtn.active{background:#FFD700!important;color:#000!important}
+.no-scrollbar::-webkit-scrollbar{display:none}
+</style>
 </head>
-<body class="bg-[#0f0f0f] text-white min-h-screen">
+<body class="bg-[#0f0f0f] text-white min-h-screen pb-20">
 
-<!-- Login -->
+<!-- ===== LOGIN ===== -->
 <div id="loginBox" class="min-h-screen flex items-center justify-center p-4">
-  <div class="bg-[#1a1a1a] w-full max-w-sm rounded-2xl p-6 border-2 border-[#D4AF37] text-center">
-    <img src="logo-round.png" class="w-20 h-20 rounded-full mx-auto object-cover" onerror="this.src='icon-512.png'">
-    <h1 class="font-black text-2xl mt-3 text-[#FFD700]">South BD Shop</h1>
-    <p class="text-xs text-gray-400">Admin / Super Admin Login</p>
-    <input id="adminPass" type="password" placeholder="পাসওয়ার্ড দাও" class="w-full bg-white text-black p-3 rounded-xl mt-4">
-    <button onclick="adminLogin()" class="gold-bg text-black w-full py-3 rounded-xl font-black mt-3">🔓 Login</button>
+  <div class="bg-[#1a1a1a] w-full max-w-sm rounded-2xl p-6 border-2 border-red-500 text-center">
+    <img src="logo-round.png" class="w-20 h-20 rounded-full mx-auto object-cover border-2 border-red-500" onerror="this.src='icon-512.png'">
+    <h1 class="font-black text-2xl mt-3 text-red-400">South BD Admin</h1>
+    <p class="text-xs text-gray-400">শুধু Admin দের জন্য • কাস্টমাররা ঢুকতে পারবে না</p>
+    <input id="adminPass" type="password" placeholder="পাসওয়ার্ড দাও" class="w-full bg-white text-black p-3 rounded-xl mt-4" onkeypress="if(event.key==='Enter') adminLogin()">
+    <button onclick="adminLogin()" class="bg-red-600 text-white w-full py-3 rounded-xl font-black mt-3">🔓 Login</button>
     <p class="text-[11px] text-gray-500 mt-3">Admin: admin123<br>Super Admin: super123</p>
-    <a href="index.html" class="text-xs text-[#FFD700] underline block mt-2">← হোম পেজে ফিরে যাও</a>
+    <button onclick="installAdminApp()" class="w-full bg-[#D4AF37] text-black py-2 rounded-xl font-bold text-sm mt-2">📱 Admin App Install করো</button>
+    <a href="index.html" class="text-xs text-[#FFD700] underline block mt-3">← হোম পেজে ফিরে যাও</a>
   </div>
 </div>
 
-<!-- Dashboard -->
-<div id="dashBox" class="hidden max-w-3xl mx-auto p-3 pb-20">
-  <div class="flex justify-between items-center bg-[#1a1a1a] p-3 rounded-xl border border-[#D4AF37]">
-    <div class="flex gap-2 items-center"><img src="logo-round.png" class="w-10 h-10 rounded-full object-cover" onerror="this.src='icon-512.png'"><div><h1 class="font-black text-[#FFD700]">Admin Dashboard</h1><p class="text-[11px] text-gray-400" id="adminRole">Admin</p></div></div>
-    <div class="flex gap-1"><a href="index.html" class="bg-white text-black px-3 py-2 rounded-full text-xs font-bold">🏠 Home</a><button onclick="logout()" class="bg-red-600 px-3 py-2 rounded-full text-xs font-bold">Logout</button></div>
+<!-- ===== DASHBOARD ===== -->
+<div id="dashBox" class="hidden max-w-3xl mx-auto p-3">
+  <!-- Header -->
+  <div class="flex justify-between items-center bg-[#1a1a1a] p-3 rounded-xl border border-red-500">
+    <div class="flex gap-2 items-center">
+      <img src="logo-round.png" class="w-11 h-11 rounded-full object-cover border-2 border-red-500" onerror="this.src='icon-512.png'">
+      <div><h1 class="font-black text-red-400 leading-none">Admin Dashboard</h1><p class="text-[11px] text-gray-400" id="adminRole">Admin</p></div>
+    </div>
+    <div class="flex gap-1">
+      <a href="index.html" class="bg-white text-black px-3 py-2 rounded-full text-xs font-bold">🏠 Shop</a>
+      <button onclick="logout()" class="bg-red-600 px-3 py-2 rounded-full text-xs font-bold">Logout</button>
+    </div>
   </div>
 
-  <div class="grid grid-cols-3 gap-2 mt-3 text-center text-xs">
-    <div class="bg-[#1a1a1a] border rounded-xl p-3">Total Sale<br><b class="text-[#FFD700] text-base">৳ <span id="totalSale">0</span></b></div>
-    <div class="bg-[#1a1a1a] border rounded-xl p-3">আমার কমিশন (<span id="commPer">10</span>%)<br><b class="text-green-400 text-base">৳ <span id="myComm">0</span></b></div>
-    <div class="bg-[#1a1a1a] border rounded-xl p-3">Sellers<br><b id="sellerCount">0</b></div>
+  <!-- Stats -->
+  <div class="grid grid-cols-4 gap-2 mt-3 text-center text-[11px]">
+    <div class="bg-[#1a1a1a] border rounded-xl p-2">Total Sale<br><b class="text-[#FFD700] text-sm">৳ <span id="totalSale">0</span></b></div>
+    <div class="bg-[#1a1a1a] border rounded-xl p-2">আমার কমিশন<br><b class="text-green-400 text-sm">৳ <span id="myComm">0</span></b><br><span class="text-[10px] text-gray-400">(<span id="commPer">10</span>%)</span></div>
+    <div class="bg-[#1a1a1a] border rounded-xl p-2">Orders<br><b id="orderCountTop">0</b></div>
+    <div class="bg-[#1a1a1a] border rounded-xl p-2">Sellers<br><b id="sellerCount">0</b></div>
   </div>
 
   <!-- Tabs -->
-  <div class="flex gap-1 mt-3 overflow-x-auto whitespace-nowrap pb-1">
-    <button onclick="showTab('products')" class="tabBtn bg-[#D4AF37] text-black px-3 py-2 rounded-full text-xs font-bold" data-tab="products">📦 Products</button>
+  <div class="flex gap-1 mt-3 overflow-x-auto no-scrollbar whitespace-nowrap pb-1">
+    <button onclick="showTab('products')" class="tabBtn active bg-[#1a1a1a] px-3 py-2 rounded-full text-xs font-bold" data-tab="products">📦 Products</button>
     <button onclick="showTab('sellers')" class="tabBtn bg-[#1a1a1a] px-3 py-2 rounded-full text-xs font-bold" data-tab="sellers">🏪 Sellers</button>
     <button onclick="showTab('orders')" class="tabBtn bg-[#1a1a1a] px-3 py-2 rounded-full text-xs font-bold" data-tab="orders">🛒 Orders</button>
     <button onclick="showTab('payment')" class="tabBtn bg-[#1a1a1a] px-3 py-2 rounded-full text-xs font-bold" data-tab="payment">💳 Payment</button>
@@ -48,7 +65,7 @@
     <button id="superTabBtn" onclick="showTab('super')" class="tabBtn bg-red-600 px-3 py-2 rounded-full text-xs font-bold hidden" data-tab="super">👑 Super Admin</button>
   </div>
 
-  <!-- Products Tab -->
+  <!-- PRODUCTS -->
   <div id="tab-products" class="tabContent">
     <div class="bg-[#1a1a1a] border border-[#D4AF37] rounded-xl p-3 mt-2">
       <h2 class="font-bold text-[#FFD700]">📝 নতুন প্রোডাক্ট - Direct LIVE</h2>
@@ -66,7 +83,7 @@
     <div id="allProductList" class="space-y-2 mt-2"></div>
   </div>
 
-  <!-- Sellers Tab -->
+  <!-- SELLERS -->
   <div id="tab-sellers" class="tabContent hidden">
     <h3 class="font-bold mt-2 bg-yellow-500 text-black p-2 rounded-lg">⏳ Pending Seller Approval (<span id="pendingSellerCount">0</span>)</h3>
     <div id="pendingSellerList" class="space-y-2 mt-2"></div>
@@ -74,32 +91,32 @@
     <div id="allSellerList" class="space-y-2 mt-2"></div>
   </div>
 
-  <!-- Orders Tab -->
+  <!-- ORDERS -->
   <div id="tab-orders" class="tabContent hidden">
     <h3 class="font-bold mt-2 bg-blue-600 p-2 rounded-lg">🛒 সব অর্ডার (<span id="orderCount">0</span>)</h3>
     <div id="orderList" class="space-y-2 mt-2"></div>
   </div>
 
-  <!-- Payment Tab -->
+  <!-- PAYMENT -->
   <div id="tab-payment" class="tabContent hidden">
-    <div class="bg-[#1a1a1a] border rounded-xl p-3 mt-2"><h3 class="font-bold text-sm">💳 তোমার Payment নাম্বার (কাস্টমার এইটা দেখবে)</h3><p class="text-xs text-gray-400">Super Admin থেকে চেঞ্জ করা যাবে</p><p class="text-sm mt-2">bKash: <b class="text-[#FFD700]" id="showBkash"></b> | Nagad: <b class="text-[#FFD700]" id="showNagad"></b> | Rocket: <b class="text-[#FFD700]" id="showRocket"></b></p></div>
+    <div class="bg-[#1a1a1a] border rounded-xl p-3 mt-2"><h3 class="font-bold text-sm">💳 তোমার Payment নাম্বার (কাস্টমার এইটা দেখবে)</h3><p class="text-sm mt-2">bKash: <b class="text-[#FFD700]" id="showBkash"></b> | Nagad: <b class="text-[#FFD700]" id="showNagad"></b> | Rocket: <b class="text-[#FFD700]" id="showRocket"></b></p></div>
     <h3 class="font-bold mt-4 bg-pink-600 p-2 rounded-lg">💳 bKash / Nagad Payment Check</h3>
     <div id="paymentList" class="space-y-2 mt-2"></div>
   </div>
 
-  <!-- Courier Tab -->
+  <!-- COURIER -->
   <div id="tab-courier" class="tabContent hidden">
     <h3 class="font-bold mt-2 bg-orange-600 p-2 rounded-lg">🚚 Courier Management</h3>
     <div id="courierList" class="space-y-2 mt-2"></div>
   </div>
 
-  <!-- Wallet Tab -->
+  <!-- WALLET -->
   <div id="tab-wallet" class="tabContent hidden">
-    <h3 class="font-bold mt-2 bg-green-600 p-2 rounded-lg">💰 Withdraw Requests</h3>
+    <h3 class="font-bold mt-2 bg-green-600 p-2 rounded-lg">💰 Withdraw Requests - Seller দের টাকা দিবা</h3>
     <div id="withdrawList" class="space-y-2 mt-2"></div>
   </div>
 
-  <!-- Super Admin Tab -->
+  <!-- SUPER ADMIN -->
   <div id="tab-super" class="tabContent hidden">
     <div class="bg-red-900/30 border border-red-500 rounded-xl p-3 mt-2">
       <h3 class="font-bold">👑 Super Admin - Platform Settings</h3>
@@ -110,7 +127,15 @@
       <button onclick="saveSettings()" class="gold-bg text-black w-full py-2 rounded-xl font-black mt-2">💾 Save Settings</button>
     </div>
     <div id="superReport" class="bg-[#1a1a1a] border rounded-xl p-3 text-sm mt-3"></div>
+    <button onclick="installAdminApp()" class="bg-white text-black w-full py-3 rounded-xl font-bold mt-3">📱 Admin App Install করো</button>
   </div>
+</div>
+
+<!-- Admin App Install Bar -->
+<div id="adminInstallBar" class="fixed bottom-0 left-0 right-0 bg-red-600 text-white text-center py-3 px-4 z-[999] hidden">
+  <p class="text-sm font-bold">📱 Admin App ইনস্টল করো - এক ক্লিকে Admin খুলবে</p>
+  <button onclick="installAdminApp()" class="bg-white text-black px-6 py-2 rounded-full font-black mt-1 text-sm">INSTALL ADMIN APP</button>
+  <button onclick="document.getElementById('adminInstallBar').classList.add('hidden'); sessionStorage.setItem('adminInstallClosed','1')" class="text-xs underline block mx-auto mt-1">পরে করবো</button>
 </div>
 
 <script>
@@ -121,20 +146,25 @@ let products=[], orders=JSON.parse(localStorage.getItem('sb_orders')||'[]'), isS
 let siteSettings=JSON.parse(localStorage.getItem('sb_settings')||'{"commission":10,"bkash":"01325-118555","nagad":"01325-118555","rocket":"01325-118555"}');
 function getComm(){ return siteSettings.commission||10; }
 function saveOrders(){ localStorage.setItem('sb_orders', JSON.stringify(orders)); }
+
 function adminLogin(){
   let p=document.getElementById('adminPass').value;
   if(p==="admin123"){ isSuper=false; document.getElementById('adminRole').innerText="Admin"; }
   else if(p==="super123"){ isSuper=true; document.getElementById('adminRole').innerText="👑 Super Admin"; document.getElementById('superTabBtn').classList.remove('hidden'); }
   else return alert("ভুল পাসওয়ার্ড!");
-  localStorage.setItem('sb_admin','1'); document.getElementById('loginBox').classList.add('hidden'); document.getElementById('dashBox').classList.remove('hidden'); loadAll();
+  localStorage.setItem('sb_admin','1'); localStorage.setItem('sb_admin_type', isSuper?'super':'admin');
+  document.getElementById('loginBox').classList.add('hidden'); document.getElementById('dashBox').classList.remove('hidden'); loadAll();
 }
-function logout(){ localStorage.removeItem('sb_admin'); location.reload(); }
-if(localStorage.getItem('sb_admin')){ document.getElementById('loginBox').classList.add('hidden'); document.getElementById('dashBox').classList.remove('hidden'); }
+function logout(){ localStorage.removeItem('sb_admin'); localStorage.removeItem('sb_admin_type'); location.reload(); }
+if(localStorage.getItem('sb_admin')){
+  if(localStorage.getItem('sb_admin_type')==='super'){ isSuper=true; document.getElementById('superTabBtn').classList.remove('hidden'); document.getElementById('adminRole').innerText="👑 Super Admin"; }
+  document.getElementById('loginBox').classList.add('hidden'); document.getElementById('dashBox').classList.remove('hidden'); loadAll();
+}
 function showTab(t){
   document.querySelectorAll('.tabContent').forEach(d=>d.classList.add('hidden'));
   document.getElementById('tab-'+t).classList.remove('hidden');
-  document.querySelectorAll('.tabBtn').forEach(b=>{ b.classList.remove('bg-[#D4AF37]','text-black'); if(!b.classList.contains('bg-red-600')) b.classList.add('bg-[#1a1a1a]'); });
-  let btn=document.querySelector(`[data-tab="${t}"]`); if(btn){ btn.classList.add('bg-[#D4AF37]','text-black'); btn.classList.remove('bg-[#1a1a1a]'); }
+  document.querySelectorAll('.tabBtn').forEach(b=>{ b.classList.remove('active'); });
+  let btn=document.querySelector(`[data-tab="${t}"]`); if(btn) btn.classList.add('active');
 }
 async function adminAddProduct(){
   let name=document.getElementById('newName').value.trim(), cat=document.getElementById('newCat').value, price=parseInt(document.getElementById('newPrice').value), old=parseInt(document.getElementById('newOldPrice').value)||price*1.5, img=document.getElementById('newImgUrl').value.trim(), desc=document.getElementById('newDesc').value.trim();
@@ -143,24 +173,21 @@ async function adminAddProduct(){
   alert("✅ LIVE হয়ে গেছে!"); document.getElementById('newName').value=''; document.getElementById('newPrice').value=''; document.getElementById('newOldPrice').value=''; document.getElementById('newImgUrl').value=''; document.getElementById('newDesc').value='';
 }
 async function loadAll(){
-  // Products
   let pSnap=await db.collection('products').get(); let all=[]; pSnap.forEach(d=>all.push(d.data())); products=all;
   let pending=all.filter(p=>p.status==='pending');
   document.getElementById('pendingProdCount').innerText=pending.length;
   document.getElementById('prodCount').innerText=all.length;
   document.getElementById('pendingProdList').innerHTML=pending.length===0?'<p class="text-xs text-gray-400 py-2">Pending Product নাই</p>':pending.map(p=>`<div class="flex gap-2 border border-yellow-500/30 rounded-xl p-2 items-center bg-[#1a1a1a]"><img src="${p.img}" class="w-12 h-12 object-cover rounded-lg"><div class="flex-1"><p class="text-sm font-bold">${p.name}</p><p class="text-xs">🏪 ${p.sellerName} • ৳ ${p.price}</p></div><button onclick="approveProduct('${p.id}')" class="bg-green-600 px-3 py-1 rounded-full text-xs font-bold">✅ Approve</button><button onclick="rejectProduct('${p.id}')" class="bg-red-600 px-3 py-1 rounded-full text-xs">❌</button></div>`).join('');
   document.getElementById('allProductList').innerHTML=all.length===0?'<p class="text-xs text-gray-400">প্রোডাক্ট নাই</p>':all.map(p=>`<div class="flex gap-2 border border-[#D4AF37]/30 rounded-xl p-2 items-center bg-[#1a1a1a]"><img src="${p.img}" class="w-12 h-12 object-cover rounded-lg"><div class="flex-1"><p class="text-sm font-bold">${p.name}</p><p class="text-[#FFD700] text-sm">৳ ${p.price} • ${p.sellerName||''} • ${p.status}</p></div><button onclick="deleteProduct(${p.id})" class="bg-red-500 px-3 py-1 rounded-full text-xs">Delete</button></div>`).join('');
-  // Sellers
   let sSnap=await db.collection('sellers').get(); let sellers=[]; sSnap.forEach(d=>sellers.push(d.data()));
   let ps=sellers.filter(s=>s.status==='pending');
   document.getElementById('sellerCount').innerText=sellers.length;
   document.getElementById('pendingSellerCount').innerText=ps.length;
   document.getElementById('pendingSellerList').innerHTML=ps.length===0?'<p class="text-xs text-gray-400 py-2">Pending Seller নাই</p>':ps.map(s=>`<div class="border border-yellow-500/30 rounded-xl p-2 bg-[#1a1a1a]"><p class="font-bold">${s.shopName} • ${s.owner}</p><p class="text-xs">📞 ${s.phone} • ${s.address}</p><div class="flex gap-1 mt-1"><button onclick="approveSeller('${s.id}')" class="flex-1 bg-green-600 py-1 rounded-lg text-xs font-bold">✅ Approve</button><button onclick="rejectSeller('${s.id}')" class="flex-1 bg-red-600 py-1 rounded-lg text-xs">❌ Reject</button></div></div>`).join('');
   document.getElementById('allSellerList').innerHTML=sellers.length===0?'<p class="text-xs text-gray-400">সেলার নাই</p>':sellers.map(s=>`<div class="border border-[#D4AF37]/30 rounded-xl p-2 flex justify-between items-center bg-[#1a1a1a]"><div><p class="text-sm font-bold">${s.shopName} • ${s.status}</p><p class="text-xs">Wallet: ৳ ${s.wallet||0} • Sale: ৳ ${s.totalSale||0} • ${s.phone}</p></div><button onclick="deleteSeller('${s.id}')" class="bg-red-600 px-2 py-1 rounded-full text-xs">Delete</button></div>`).join('');
-  // Orders / Payment / Courier
   let totalSale=orders.reduce((s,o)=>s+o.total,0);
   document.getElementById('totalSale').innerText=totalSale; document.getElementById('myComm').innerText=Math.round(totalSale*getComm()/100); document.getElementById('commPer').innerText=getComm();
-  document.getElementById('orderCount').innerText=orders.length;
+  document.getElementById('orderCount').innerText=orders.length; document.getElementById('orderCountTop').innerText=orders.length;
   document.getElementById('showBkash').innerText=siteSettings.bkash; document.getElementById('showNagad').innerText=siteSettings.nagad; document.getElementById('showRocket').innerText=siteSettings.rocket;
   document.getElementById('orderList').innerHTML=orders.length===0?'<p class="text-xs text-gray-400">অর্ডার নাই</p>':orders.slice().reverse().map(o=>`<div class="border border-green-500/40 rounded-xl p-3 bg-[#1a1a1a]"><div class="flex justify-between"><b class="text-[#FFD700]">${o.id}</b><select onchange="changeOrderStatus('${o.id}',this.value)" class="bg-white text-black text-xs rounded px-1"><option ${o.status==='Pending'?'selected':''}>Pending</option><option ${o.status==='Confirmed'?'selected':''}>Confirmed</option><option ${o.status==='Shipped'?'selected':''}>Shipped</option><option ${o.status==='Delivered'?'selected':''}>Delivered</option><option ${o.status==='Cancelled'?'selected':''}>Cancelled</option></select></div><p class="text-sm mt-1">👤 ${o.name} • 📞 ${o.phone}<br>📍 ${o.address} • 💳 ${o.payMethod} (${o.payStatus})<br>🚚 ${o.courier} • Tracking: ${o.trackingId||'নাই'}</p><p class="text-xs text-gray-400">${o.items.map(i=>i.name+" x "+i.qty).join('<br>')}</p><p class="font-bold text-[#FFD700]">মোট: ৳ ${o.total}</p><button onclick="deleteOrder('${o.id}')" class="bg-red-600 px-3 py-1 rounded-lg text-xs mt-1">Delete</button></div>`).join('');
   let payOrders=orders.filter(o=>o.payMethod!=="COD");
@@ -183,7 +210,26 @@ function updateTracking(id){ let v=document.getElementById('track_'+id).value.tr
 function changeOrderStatus(id, s){ let o=orders.find(x=>x.id===id); if(o){ o.status=s; saveOrders(); loadAll(); } }
 function deleteOrder(id){ if(!confirm("ডিলিট করবা?")) return; orders=orders.filter(o=>o.id!==id); saveOrders(); loadAll(); }
 async function approveWithdraw(wid, sellerId, amt){ let sDoc=await db.collection('sellers').doc(sellerId).get(); if(sDoc.exists){ let s=sDoc.data(); await db.collection('sellers').doc(sellerId).update({wallet:Math.max(0,(s.wallet||0)-amt)}); } await db.collection('withdraws').doc(wid).update({status:"paid"}); alert("✅ Withdraw Paid!"); loadAll(); }
-async function saveSettings(){ if(!isSuper && !confirm("তুমি Super Admin না, তাও Save করবা?")) return; let comm=parseInt(document.getElementById('superComm').value)||10; siteSettings={commission:comm, bkash:document.getElementById('superBkash').value.trim(), nagad:document.getElementById('superNagad').value.trim(), rocket:document.getElementById('superRocket').value.trim()}; localStorage.setItem('sb_settings', JSON.stringify(siteSettings)); try{ await db.collection('settings').doc('site').set(siteSettings); }catch(e){} alert("✅ Settings Save!"); loadAll(); }
+async function saveSettings(){ let comm=parseInt(document.getElementById('superComm').value)||10; siteSettings={commission:comm, bkash:document.getElementById('superBkash').value.trim(), nagad:document.getElementById('superNagad').value.trim(), rocket:document.getElementById('superRocket').value.trim()}; localStorage.setItem('sb_settings', JSON.stringify(siteSettings)); try{ await db.collection('settings').doc('site').set(siteSettings); }catch(e){} alert("✅ Settings Save!"); loadAll(); }
+
+// ===== Admin App Install =====
+let adminDeferred = null;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault(); adminDeferred = e;
+  if(!sessionStorage.getItem('adminInstallClosed')) document.getElementById('adminInstallBar').classList.remove('hidden');
+});
+async function installAdminApp(){
+  if(adminDeferred){
+    adminDeferred.prompt();
+    let c = await adminDeferred.userChoice;
+    if(c.outcome === 'accepted') alert("✅ Admin App Install হয়ে গেছে! হোম স্ক্রিনে 'BD Admin' নামে আসবে");
+    adminDeferred = null;
+    document.getElementById('adminInstallBar').classList.add('hidden');
+  } else {
+    alert("ফোনের ⋮ মেনু থেকে 'Add to Home Screen' / 'Install App' চাপ দাও");
+  }
+}
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('se.js').catch(()=>{}); }
 db.collection('products').onSnapshot(()=>{ if(!document.getElementById('dashBox').classList.contains('hidden')) loadAll(); });
 db.collection('settings').doc('site').onSnapshot(doc=>{ if(doc.exists){ siteSettings=doc.data(); localStorage.setItem('sb_settings', JSON.stringify(siteSettings)); } });
 </script>

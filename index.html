@@ -15,6 +15,8 @@
 </head>
 <body class="bg-[#0f0f0f] text-white pb-24">
 
+<button id="sideInstallBtn" onclick="installApp()" class="fixed right-0 top-1/2 -translate-y-1/2 z-[90] gold-bg text-black font-black text-[13px] px-2 py-4 rounded-l-xl shadow-lg border-2 border-white" style="writing-mode: vertical-rl;">📱 ইনস্টল করুন</button>
+
 <div id="topAdBar" class="hidden bg-[#FFD700] text-black text-center text-xs font-bold py-2 px-2 cursor-pointer" onclick="clickTopAd()">📢 <span id="topAdText">Special Offer!</span></div>
 
 <header class="bg-[#0a0a0a] sticky top-0 z-50 border-b-2 border-[#D4AF37]">
@@ -36,38 +38,38 @@
 <div class="bg-[#1a1a1a] mt-2 mx-2 rounded-xl p-3 border border-[#D4AF37]/30">
   <h2 class="text-[#FFD700] font-bold text-sm mb-2" data-i18n="categories">✨ Categories - সব ধরনের প্রোডাক্ট</h2>
   <div class="flex gap-3 overflow-x-auto no-scrollbar text-center text-[11px] pb-1">
-    <div onclick="filterCat('All')" class="min-w-[62px] cursor-pointer"><div class="w-12 h-12 gold-bg rounded-full flex items-center justify-center text-2xl mx-auto">🛍️</div><span data-i18n="all">All</span></div>
-    <div onclick="filterCat('Panjabi')" class="min-w-[62px] cursor-pointer"><div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-2xl mx-auto">👔</div>Panjabi</div>
-    <div onclick="filterCat('Shirt')" class="min-w-[62px] cursor-pointer"><div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-2xl mx-auto">👕</div>Shirt</div>
-    <div onclick="filterCat('T-Shirt')" class="min-w-[62px] cursor-pointer"><div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-2xl mx-auto">👚</div>T-Shirt</div>
-    <div onclick="filterCat('Pant')" class="min-w-[62px] cursor-pointer"><div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-2xl mx-auto">👖</div>Pant</div>
-    <div onclick="filterCat('Jeans')" class="min-w-[62px] cursor-pointer"><div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-2xl mx-auto">👖</div>Jeans</div>
-    <div onclick="filterCat('Saree')" class="min-w-[62px] cursor-pointer"><div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-2xl mx-auto">🥻</div>Saree</div>
-    <div onclick="filterCat('Three Piece')" class="min-w-[62px] cursor-pointer"><div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-2xl mx-auto">👗</div>Three Piece</div>
-    <div onclick="filterCat('Borka')" class="min-w-[62px] cursor-pointer"><div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-2xl mx-auto">🧕</div>Borka</div>
-    <div onclick="filterCat('Fashion')" class="min-w-[62px] cursor-pointer"><div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-2xl mx-auto">👗</div>Fashion</div>
-    <div onclick="filterCat('Shoes')" class="min-w-[62px] cursor-pointer"><div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-2xl mx-auto">👟</div>Shoes</div>
-    <div onclick="filterCat('Sneakers')" class="min-w-[62px] cursor-pointer"><div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-2xl mx-auto">👟</div>Sneakers</div>
-    <div onclick="filterCat('Watch')" class="min-w-[62px] cursor-pointer"><div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-2xl mx-auto">⌚</div>Watch</div>
-    <div onclick="filterCat('Smart Watch')" class="min-w-[62px] cursor-pointer"><div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-2xl mx-auto">⌚</div>Smart Watch</div>
-    <div onclick="filterCat('Sunglasses')" class="min-w-[62px] cursor-pointer"><div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-2xl mx-auto">🕶️</div>Sunglasses</div>
-    <div onclick="filterCat('Bag')" class="min-w-[62px] cursor-pointer"><div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-2xl mx-auto">👜</div>Bag</div>
-    <div onclick="filterCat('Wallet')" class="min-w-[62px] cursor-pointer"><div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-2xl mx-auto">👛</div>Wallet</div>
-    <div onclick="filterCat('Belt')" class="min-w-[62px] cursor-pointer"><div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-2xl mx-auto">➰</div>Belt</div>
-    <div onclick="filterCat('Cap')" class="min-w-[62px] cursor-pointer"><div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-2xl mx-auto">🧢</div>Cap</div>
-    <div onclick="filterCat('Perfume')" class="min-w-[62px] cursor-pointer"><div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-2xl mx-auto">🧴</div>Perfume</div>
-    <div onclick="filterCat('Cosmetics')" class="min-w-[62px] cursor-pointer"><div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-2xl mx-auto">💄</div>Cosmetics</div>
-    <div onclick="filterCat('Jewellery')" class="min-w-[62px] cursor-pointer"><div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-2xl mx-auto">💍</div>Jewellery</div>
-    <div onclick="filterCat('Electronics')" class="min-w-[62px] cursor-pointer"><div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-2xl mx-auto">📱</div>Electronics</div>
-    <div onclick="filterCat('Mobile Accessories')" class="min-w-[62px] cursor-pointer"><div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-2xl mx-auto">📱</div>Mobile</div>
-    <div onclick="filterCat('Headphone')" class="min-w-[62px] cursor-pointer"><div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-2xl mx-auto">🎧</div>Headphone</div>
-    <div onclick="filterCat('Home & Kitchen')" class="min-w-[62px] cursor-pointer"><div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-2xl mx-auto">🏠</div>Home & Kitchen</div>
-    <div onclick="filterCat('Toys')" class="min-w-[62px] cursor-pointer"><div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-2xl mx-auto">🧸</div>Toys</div>
-    <div onclick="filterCat('Sports')" class="min-w-[62px] cursor-pointer"><div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-2xl mx-auto">⚽</div>Sports</div>
-    <div onclick="filterCat('Baby')" class="min-w-[62px] cursor-pointer"><div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-2xl mx-auto">👶</div>Baby</div>
-    <div onclick="filterCat('Grocery')" class="min-w-[62px] cursor-pointer"><div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-2xl mx-auto">🛒</div>Grocery</div>
-    <div onclick="filterCat('Accessories')" class="min-w-[62px] cursor-pointer"><div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-2xl mx-auto">🎒</div>Accessories</div>
-    <div onclick="filterCat('Others')" class="min-w-[62px] cursor-pointer"><div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-2xl mx-auto">📦</div>Others</div>
+    <div onclick="filterCat('All')" class="min-w-[62px] cursor-pointer"><img src="logo-round.png" class="w-12 h-12 rounded-full object-cover mx-auto border-2 border-[#D4AF37]" onerror="this.src='icon-512.png'"><span data-i18n="all">All</span></div>
+    <div onclick="filterCat('Panjabi')" class="min-w-[62px] cursor-pointer"><img src="https://images.unsplash.com/photo-1597983073493-88cd35cf93b0?w=200&q=80" class="w-12 h-12 rounded-full object-cover mx-auto border border-[#D4AF37]"><span>Panjabi</span></div>
+    <div onclick="filterCat('Shirt')" class="min-w-[62px] cursor-pointer"><img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=200&q=80" class="w-12 h-12 rounded-full object-cover mx-auto border border-[#D4AF37]"><span>Shirt</span></div>
+    <div onclick="filterCat('T-Shirt')" class="min-w-[62px] cursor-pointer"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=200&q=80" class="w-12 h-12 rounded-full object-cover mx-auto border border-[#D4AF37]"><span>T-Shirt</span></div>
+    <div onclick="filterCat('Pant')" class="min-w-[62px] cursor-pointer"><img src="https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=200&q=80" class="w-12 h-12 rounded-full object-cover mx-auto border border-[#D4AF37]"><span>Pant</span></div>
+    <div onclick="filterCat('Jeans')" class="min-w-[62px] cursor-pointer"><img src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=200&q=80" class="w-12 h-12 rounded-full object-cover mx-auto border border-[#D4AF37]"><span>Jeans</span></div>
+    <div onclick="filterCat('Saree')" class="min-w-[62px] cursor-pointer"><img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=200&q=80" class="w-12 h-12 rounded-full object-cover mx-auto border border-[#D4AF37]"><span>Saree</span></div>
+    <div onclick="filterCat('Three Piece')" class="min-w-[62px] cursor-pointer"><img src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=200&q=80" class="w-12 h-12 rounded-full object-cover mx-auto border border-[#D4AF37]"><span>Three Piece</span></div>
+    <div onclick="filterCat('Borka')" class="min-w-[62px] cursor-pointer"><img src="https://images.unsplash.com/photo-1584278860047-22db9ff82bed?w=200&q=80" class="w-12 h-12 rounded-full object-cover mx-auto border border-[#D4AF37]"><span>Borka</span></div>
+    <div onclick="filterCat('Fashion')" class="min-w-[62px] cursor-pointer"><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=200&q=80" class="w-12 h-12 rounded-full object-cover mx-auto border border-[#D4AF37]"><span>Fashion</span></div>
+    <div onclick="filterCat('Shoes')" class="min-w-[62px] cursor-pointer"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=200&q=80" class="w-12 h-12 rounded-full object-cover mx-auto border border-[#D4AF37]"><span>Shoes</span></div>
+    <div onclick="filterCat('Sneakers')" class="min-w-[62px] cursor-pointer"><img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=200&q=80" class="w-12 h-12 rounded-full object-cover mx-auto border border-[#D4AF37]"><span>Sneakers</span></div>
+    <div onclick="filterCat('Watch')" class="min-w-[62px] cursor-pointer"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200&q=80" class="w-12 h-12 rounded-full object-cover mx-auto border border-[#D4AF37]"><span>Watch</span></div>
+    <div onclick="filterCat('Smart Watch')" class="min-w-[62px] cursor-pointer"><img src="https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=200&q=80" class="w-12 h-12 rounded-full object-cover mx-auto border border-[#D4AF37]"><span>Smart Watch</span></div>
+    <div onclick="filterCat('Sunglasses')" class="min-w-[62px] cursor-pointer"><img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=200&q=80" class="w-12 h-12 rounded-full object-cover mx-auto border border-[#D4AF37]"><span>Sunglasses</span></div>
+    <div onclick="filterCat('Bag')" class="min-w-[62px] cursor-pointer"><img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=200&q=80" class="w-12 h-12 rounded-full object-cover mx-auto border border-[#D4AF37]"><span>Bag</span></div>
+    <div onclick="filterCat('Wallet')" class="min-w-[62px] cursor-pointer"><img src="https://images.unsplash.com/photo-1627123424574-724758594e93?w=200&q=80" class="w-12 h-12 rounded-full object-cover mx-auto border border-[#D4AF37]"><span>Wallet</span></div>
+    <div onclick="filterCat('Belt')" class="min-w-[62px] cursor-pointer"><img src="https://images.unsplash.com/photo-1624222247344-550fb60583dc?w=200&q=80" class="w-12 h-12 rounded-full object-cover mx-auto border border-[#D4AF37]"><span>Belt</span></div>
+    <div onclick="filterCat('Cap')" class="min-w-[62px] cursor-pointer"><img src="https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=200&q=80" class="w-12 h-12 rounded-full object-cover mx-auto border border-[#D4AF37]"><span>Cap</span></div>
+    <div onclick="filterCat('Perfume')" class="min-w-[62px] cursor-pointer"><img src="https://images.unsplash.com/photo-1541643600914-78b084683601?w=200&q=80" class="w-12 h-12 rounded-full object-cover mx-auto border border-[#D4AF37]"><span>Perfume</span></div>
+    <div onclick="filterCat('Cosmetics')" class="min-w-[62px] cursor-pointer"><img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=200&q=80" class="w-12 h-12 rounded-full object-cover mx-auto border border-[#D4AF37]"><span>Cosmetics</span></div>
+    <div onclick="filterCat('Jewellery')" class="min-w-[62px] cursor-pointer"><img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=200&q=80" class="w-12 h-12 rounded-full object-cover mx-auto border border-[#D4AF37]"><span>Jewellery</span></div>
+    <div onclick="filterCat('Electronics')" class="min-w-[62px] cursor-pointer"><img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?w=200&q=80" class="w-12 h-12 rounded-full object-cover mx-auto border border-[#D4AF37]"><span>Electronics</span></div>
+    <div onclick="filterCat('Mobile Accessories')" class="min-w-[62px] cursor-pointer"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=200&q=80" class="w-12 h-12 rounded-full object-cover mx-auto border border-[#D4AF37]"><span>Mobile</span></div>
+    <div onclick="filterCat('Headphone')" class="min-w-[62px] cursor-pointer"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200&q=80" class="w-12 h-12 rounded-full object-cover mx-auto border border-[#D4AF37]"><span>Headphone</span></div>
+    <div onclick="filterCat('Home & Kitchen')" class="min-w-[62px] cursor-pointer"><img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?w=200&q=80" class="w-12 h-12 rounded-full object-cover mx-auto border border-[#D4AF37]"><span>Home & Kitchen</span></div>
+    <div onclick="filterCat('Toys')" class="min-w-[62px] cursor-pointer"><img src="https://images.unsplash.com/photo-1558060370-d644479cb6f7?w=200&q=80" class="w-12 h-12 rounded-full object-cover mx-auto border border-[#D4AF37]"><span>Toys</span></div>
+    <div onclick="filterCat('Sports')" class="min-w-[62px] cursor-pointer"><img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=200&q=80" class="w-12 h-12 rounded-full object-cover mx-auto border border-[#D4AF37]"><span>Sports</span></div>
+    <div onclick="filterCat('Baby')" class="min-w-[62px] cursor-pointer"><img src="https://images.unsplash.com/photo-1519689680058-324335c77eba?w=200&q=80" class="w-12 h-12 rounded-full object-cover mx-auto border border-[#D4AF37]"><span>Baby</span></div>
+    <div onclick="filterCat('Grocery')" class="min-w-[62px] cursor-pointer"><img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=200&q=80" class="w-12 h-12 rounded-full object-cover mx-auto border border-[#D4AF37]"><span>Grocery</span></div>
+    <div onclick="filterCat('Accessories')" class="min-w-[62px] cursor-pointer"><img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=200&q=80" class="w-12 h-12 rounded-full object-cover mx-auto border border-[#D4AF37]"><span>Accessories</span></div>
+    <div onclick="filterCat('Others')" class="min-w-[62px] cursor-pointer"><img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=200&q=80" class="w-12 h-12 rounded-full object-cover mx-auto border border-[#D4AF37]"><span>Others</span></div>
   </div>
 </div>
 
@@ -203,8 +205,18 @@ async function placeOrder(){
   for(let item of cart){ if(item.sellerId){ let sDoc=await db.collection('sellers').doc(item.sellerId).get(); if(sDoc.exists){ let s=sDoc.data(); let earn=Math.round(item.price*item.qty*(100-comm)/100); await db.collection('sellers').doc(item.sellerId).update({wallet:(s.wallet||0)+earn, totalSale:(s.totalSale||0)+item.price*item.qty}); if(currentSeller && currentSeller.id===item.sellerId){ currentSeller.wallet=(s.wallet||0)+earn; localStorage.setItem('sb_current_seller', JSON.stringify(currentSeller)); } } } }
   cart=[]; saveCart(); closeCheckout(); document.getElementById('orderIdText').innerText=orderId; document.getElementById('orderSuccess').classList.remove('hidden');
 }
-let deferredPrompt=null; window.addEventListener('beforeinstallprompt', (e)=>{ e.preventDefault(); deferredPrompt=e; setTimeout(()=>{ if(!sessionStorage.getItem('appPopupClosed')) document.getElementById('appPopup').classList.remove('hidden'); },2000); });
-async function installApp(){ if(deferredPrompt){ deferredPrompt.prompt(); let c=await deferredPrompt.userChoice; if(c.outcome==='accepted') alert("✅ App Install হয়ে গেছে!"); deferredPrompt=null; closeAppPopup(); } else alert("ফোনের ⋮ মেনু থেকে 'Add to Home Screen' চাপ দাও"); }
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt', (e)=>{ e.preventDefault(); deferredPrompt=e; });
+async function installApp(){
+  if(deferredPrompt){
+    deferredPrompt.prompt();
+    let c=await deferredPrompt.userChoice;
+    if(c.outcome==='accepted') alert("✅ App Install হয়ে গেছে! হোম স্ক্রিনে দেখো");
+    deferredPrompt=null;
+  } else {
+    alert("ফোনের উপরে ⋮ মেনু থেকে 'Add to Home Screen' / 'Install App' চাপ দাও");
+  }
+}
 function closeAppPopup(){ document.getElementById('appPopup').classList.add('hidden'); sessionStorage.setItem('appPopupClosed','1'); }
 if('serviceWorker' in navigator){ navigator.serviceWorker.register('se.js').catch(()=>{}); }
 let sec=6*3600; setInterval(()=>{ sec--; let h=String(Math.floor(sec/3600)).padStart(2,'0'), m=String(Math.floor(sec%3600/60)).padStart(2,'0'), s=String(sec%60).padStart(2,'0'); document.getElementById('timer').innerText=`${h}:${m}:${s}`; if(sec<=0) sec=6*3600; },1000);

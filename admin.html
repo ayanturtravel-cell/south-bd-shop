@@ -268,6 +268,39 @@ let adminDeferred=null;
 window.addEventListener('beforeinstallprompt', (e)=>{ e.preventDefault(); adminDeferred=e; if(!sessionStorage.getItem('adminInstallClosed')) document.getElementById('adminInstallBar').classList.remove('hidden'); });
 async function installAdminApp(){ if(adminDeferred){ adminDeferred.prompt(); let c=await adminDeferred.userChoice; if(c.outcome==='accepted') alert("✅ Admin App Install হয়ে গেছে!"); adminDeferred=null; document.getElementById('adminInstallBar').classList.add('hidden'); } else { alert("ফোনের ⋮ মেনু থেকে 'Add to Home Screen' / 'Install App' চাপ দাও"); } }
 if('serviceWorker' in navigator){ navigator.serviceWorker.register('se.js').catch(()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); }); }
+ </script>
+<script>
+async function findProductRef2(id){
+  let ref=db.collection('products').doc(String(id));
+  let doc=await ref.get();
+  if(doc.exists) return ref;
+  let snap=await db.collection('products').where('id','==',Number(id)).get();
+  if(!snap.empty) return snap.docs[0].ref;
+  return ref;
+}
+async function saveEditProduct(){
+  let id=document.getElementById('editId').value;
+  let data={name:document.getElementById('editName').value.trim(),cat:document.getElementById('editCat').value,price:parseInt(document.getElementById('editPrice').value)||0,old:parseInt(document.getElementById('editOld').value)||0,img:document.getElementById('editImg').value.trim(),desc:document.getElementById('editDesc').value.trim(),status:document.getElementById('editStatus').value};
+  if(!data.name||!data.price||!data.img) return alert("নাম + দাম + ছবি লাগবে!");
+  try{
+    let ref=await findProductRef2(id);
+    let doc=await ref.get();
+    if(doc.exists) await ref.update(data);
+    else await ref.set({id:Number(id),sold:0,sellerName:"South BD Shop",...data});
+    alert("✅ Edit Save! ওয়েবসাইটে বদলে গেছে");
+    closeEdit(); loadAll();
+  }catch(e){ alert("❌ Save হয় নাই: "+e.message); }
+}
+async function deleteProduct(id){
+  if(!confirm("প্রোডাক্ট ডিলিট করবা?")) return;
+  try{
+    let ref=await findProductRef2(id);
+    await ref.delete();
+    alert("🗑️ Delete হয়ে গেছে"); loadAll();
+  }catch(e){ alert("❌ Delete হয় নাই: "+e.message); }
+}
+async function approveProduct(id){ let ref=await findProductRef2(id); await ref.update({status:"approved"}); alert("✅ LIVE!"); loadAll(); }
+async function rejectProduct(id){ let ref=await findProductRef2(id); await ref.update({status:"rejected"}); loadAll(); }
 </script>
 </body>
 </html>

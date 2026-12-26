@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>South BD Admin - Admin Panel</title>
+<title>South BD Admin - Super Admin Panel</title>
 <link rel="manifest" href="admin-manifest.json">
-<meta name="theme-color" content="#FF0000">
+<meta name="theme-color" content="#000000">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -13,54 +13,44 @@
 <style>.gold-bg{background:linear-gradient(135deg,#FFD700,#D4AF37,#B8860B)}.tabBtn.active{background:#FFD700!important;color:#000!important}.no-scrollbar::-webkit-scrollbar{display:none}</style>
 </head>
 <body class="bg-[#0f0f0f] text-white min-h-screen pb-20">
-
-<!-- ===== LOGIN ===== -->
 <div id="loginBox" class="min-h-screen flex items-center justify-center p-4">
-  <div class="bg-[#1a1a1a] w-full max-w-sm rounded-2xl p-6 border-2 border-red-500 text-center">
-    <img src="logo-round.png" class="w-20 h-20 rounded-full mx-auto object-cover border-2 border-red-500" onerror="this.src='icon-512.png'">
-    <h1 class="font-black text-2xl mt-3 text-red-400">South BD Admin</h1>
-    <p class="text-xs text-gray-400">শুধু Admin দের জন্য • কাস্টমাররা ঢুকতে পারবে না</p>
-    <input id="adminPass" type="password" placeholder="পাসওয়ার্ড দাও" class="w-full bg-white text-black p-3 rounded-xl mt-4" onkeypress="if(event.key==='Enter') adminLogin()">
-    <button onclick="adminLogin()" class="bg-red-600 text-white w-full py-3 rounded-xl font-black mt-3">🔓 Login</button>
-    <p class="text-[11px] text-gray-500 mt-3">Admin: admin123<br>Super Admin: super123</p>
-    <button onclick="installAdminApp()" class="w-full bg-[#D4AF37] text-black py-2 rounded-xl font-bold text-sm mt-2">📱 Admin App Install করো</button>
+  <div class="bg-[#1a1a1a] w-full max-w-sm rounded-2xl p-6 border-2 border-[#D4AF37] text-center">
+    <img src="logo-round.png" class="w-20 h-20 rounded-full mx-auto object-cover border-2 border-[#D4AF37]" onerror="this.src='icon-512.png'">
+    <h1 class="font-black text-2xl mt-3 text-[#FFD700]">👑 Super Admin</h1>
+    <p class="text-xs text-gray-400">South BD Shop • শুধু মালিকের জন্য</p>
+    <input id="adminPass" type="password" placeholder="Super Admin পাসওয়ার্ড দাও" class="w-full bg-white text-black p-3 rounded-xl mt-4" onkeypress="if(event.key==='Enter') adminLogin()">
+    <button onclick="adminLogin()" class="gold-bg text-black w-full py-3 rounded-xl font-black mt-3">🔓 Login</button>
+    <button onclick="installAdminApp()" class="w-full bg-white text-black py-2 rounded-xl font-bold text-sm mt-2">📱 Admin App Install করো</button>
     <a href="index.html" class="text-xs text-[#FFD700] underline block mt-3">← হোম পেজে ফিরে যাও</a>
   </div>
 </div>
-
-<!-- ===== DASHBOARD ===== -->
 <div id="dashBox" class="hidden max-w-3xl mx-auto p-3">
-  <div class="flex justify-between items-center bg-[#1a1a1a] p-3 rounded-xl border border-red-500">
-    <div class="flex gap-2 items-center"><img src="logo-round.png" class="w-11 h-11 rounded-full object-cover border-2 border-red-500" onerror="this.src='icon-512.png'"><div><h1 class="font-black text-red-400 leading-none">Admin Dashboard</h1><p class="text-[11px] text-gray-400" id="adminRole">Admin</p></div></div>
+  <div class="flex justify-between items-center bg-[#1a1a1a] p-3 rounded-xl border border-[#D4AF37]">
+    <div class="flex gap-2 items-center"><img src="logo-round.png" class="w-11 h-11 rounded-full object-cover border-2 border-[#D4AF37]" onerror="this.src='icon-512.png'"><div><h1 class="font-black text-[#FFD700] leading-none">👑 Super Admin</h1><p class="text-[11px] text-gray-400">সবকিছু Edit করতে পারবা</p></div></div>
     <div class="flex gap-1"><a href="index.html" class="bg-white text-black px-3 py-2 rounded-full text-xs font-bold">🏠 Shop</a><button onclick="logout()" class="bg-red-600 px-3 py-2 rounded-full text-xs font-bold">Logout</button></div>
   </div>
-
   <div class="grid grid-cols-4 gap-2 mt-3 text-center text-[11px]">
     <div class="bg-[#1a1a1a] border rounded-xl p-2">Total Sale<br><b class="text-[#FFD700] text-sm">৳ <span id="totalSale">0</span></b></div>
     <div class="bg-[#1a1a1a] border rounded-xl p-2">আমার কমিশন<br><b class="text-green-400 text-sm">৳ <span id="myComm">0</span></b><br><span class="text-[10px] text-gray-400">(<span id="commPer">10</span>%)</span></div>
-    <div class="bg-[#1a1a1a] border rounded-xl p-2">Orders<br><b id="orderCountTop">0</b></div>
-    <div class="bg-[#1a1a1a] border rounded-xl p-2">Sellers<br><b id="sellerCount">0</b></div>
+    <div class="bg-[#1a1a1a] border rounded-xl p-2">Orders<br><b id="orderCountTop">0</b><br><span class="text-orange-400">Pending <span id="pendingOrderTop">0</span></span></div>
+    <div class="bg-[#1a1a1a] border rounded-xl p-2">Sellers<br><b id="sellerCount">0</b><br><span class="text-gray-400">Customers <span id="customerCountTop">0</span></span></div>
   </div>
-
   <div class="flex gap-1 mt-3 overflow-x-auto no-scrollbar whitespace-nowrap pb-1">
     <button onclick="showTab('products')" class="tabBtn active bg-[#1a1a1a] px-3 py-2 rounded-full text-xs font-bold" data-tab="products">📦 Products</button>
-    <button onclick="showTab('sellers')" class="tabBtn bg-[#1a1a1a] px-3 py-2 rounded-full text-xs font-bold" data-tab="sellers">🏪 Sellers</button>
     <button onclick="showTab('orders')" class="tabBtn bg-[#1a1a1a] px-3 py-2 rounded-full text-xs font-bold" data-tab="orders">🛒 Orders</button>
+    <button onclick="showTab('sellers')" class="tabBtn bg-[#1a1a1a] px-3 py-2 rounded-full text-xs font-bold" data-tab="sellers">🏪 Sellers</button>
+    <button onclick="showTab('customers')" class="tabBtn bg-[#1a1a1a] px-3 py-2 rounded-full text-xs font-bold" data-tab="customers">👤 Customers</button>
     <button onclick="showTab('payment')" class="tabBtn bg-[#1a1a1a] px-3 py-2 rounded-full text-xs font-bold" data-tab="payment">💳 Payment</button>
     <button onclick="showTab('courier')" class="tabBtn bg-[#1a1a1a] px-3 py-2 rounded-full text-xs font-bold" data-tab="courier">🚚 Courier</button>
     <button onclick="showTab('wallet')" class="tabBtn bg-[#1a1a1a] px-3 py-2 rounded-full text-xs font-bold" data-tab="wallet">💰 Wallet</button>
     <button onclick="showTab('ads')" class="tabBtn bg-purple-600 px-3 py-2 rounded-full text-xs font-bold" data-tab="ads">📢 Ads</button>
-    <button id="superTabBtn" onclick="showTab('super')" class="tabBtn bg-red-600 px-3 py-2 rounded-full text-xs font-bold hidden" data-tab="super">👑 Super Admin</button>
+    <button onclick="showTab('super')" class="tabBtn bg-red-600 px-3 py-2 rounded-full text-xs font-bold" data-tab="super">👑 Settings</button>
   </div>
-
-  <!-- PRODUCTS -->
   <div id="tab-products" class="tabContent">
     <div class="bg-[#1a1a1a] border border-[#D4AF37] rounded-xl p-3 mt-2">
       <h2 class="font-bold text-[#FFD700]">📝 নতুন প্রোডাক্ট - Direct LIVE</h2>
       <input id="newName" placeholder="প্রোডাক্টের নাম *" class="w-full bg-white text-black p-3 rounded-xl mt-2">
-      <select id="newCat" class="w-full bg-white text-black p-3 rounded-xl mt-2">
-        <option>Panjabi</option><option>Shirt</option><option>T-Shirt</option><option>Pant</option><option>Jeans</option><option>Saree</option><option>Three Piece</option><option>Borka</option><option>Fashion</option><option>Shoes</option><option>Sneakers</option><option>Watch</option><option>Smart Watch</option><option>Sunglasses</option><option>Bag</option><option>Wallet</option><option>Belt</option><option>Cap</option><option>Perfume</option><option>Cosmetics</option><option>Jewellery</option><option>Electronics</option><option>Mobile Accessories</option><option>Headphone</option><option>Home & Kitchen</option><option>Toys</option><option>Sports</option><option>Baby</option><option>Grocery</option><option>Accessories</option><option>Others</option>
-      </select>
+      <select id="newCat" class="w-full bg-white text-black p-3 rounded-xl mt-2"><option>Panjabi</option><option>Shirt</option><option>T-Shirt</option><option>Pant</option><option>Jeans</option><option>Saree</option><option>Three Piece</option><option>Borka</option><option>Fashion</option><option>Shoes</option><option>Sneakers</option><option>Watch</option><option>Smart Watch</option><option>Sunglasses</option><option>Bag</option><option>Wallet</option><option>Belt</option><option>Cap</option><option>Perfume</option><option>Cosmetics</option><option>Jewellery</option><option>Electronics</option><option>Mobile Accessories</option><option>Headphone</option><option>Home & Kitchen</option><option>Toys</option><option>Sports</option><option>Baby</option><option>Grocery</option><option>Accessories</option><option>Others</option></select>
       <input id="newPrice" type="number" placeholder="দাম *" class="w-full bg-white text-black p-3 rounded-xl mt-2">
       <input id="newOldPrice" type="number" placeholder="আগের দাম" class="w-full bg-white text-black p-3 rounded-xl mt-2">
       <input id="newImgUrl" placeholder="ছবির লিংক https://... *" class="w-full bg-white text-black p-3 rounded-xl mt-2">
@@ -69,175 +59,215 @@
     </div>
     <h3 class="font-bold mt-4 bg-yellow-500 text-black p-2 rounded-lg">⏳ Pending Product Approval (<span id="pendingProdCount">0</span>)</h3>
     <div id="pendingProdList" class="space-y-2 mt-2"></div>
-    <h3 class="font-bold mt-4">📦 সব প্রোডাক্ট (<span id="prodCount">0</span>)</h3>
+    <h3 class="font-bold mt-4">📦 সব প্রোডাক্ট (<span id="prodCount">0</span>) - Edit করতে পারবা</h3>
+    <input id="prodSearch" oninput="renderProductsAdmin()" placeholder="🔍 প্রোডাক্ট খুঁজো..." class="w-full bg-white text-black p-3 rounded-xl mt-2">
     <div id="allProductList" class="space-y-2 mt-2"></div>
   </div>
-
-  <!-- SELLERS -->
+  <div id="tab-orders" class="tabContent hidden">
+    <h3 class="font-bold mt-2 bg-blue-600 p-2 rounded-lg">🛒 সব অর্ডার (<span id="orderCount">0</span>)</h3>
+    <input id="orderSearch" oninput="renderOrdersAdmin()" placeholder="🔍 নাম / মোবাইল / অর্ডার নং খুঁজো..." class="w-full bg-white text-black p-3 rounded-xl mt-2">
+    <div id="orderList" class="space-y-2 mt-2"></div>
+  </div>
   <div id="tab-sellers" class="tabContent hidden">
     <h3 class="font-bold mt-2 bg-yellow-500 text-black p-2 rounded-lg">⏳ Pending Seller Approval (<span id="pendingSellerCount">0</span>)</h3>
     <div id="pendingSellerList" class="space-y-2 mt-2"></div>
-    <h3 class="font-bold mt-4">🏪 সব Seller</h3>
+    <h3 class="font-bold mt-4">🏪 সব Seller - Wallet Edit করতে পারবা</h3>
     <div id="allSellerList" class="space-y-2 mt-2"></div>
   </div>
-
-  <!-- ORDERS -->
-  <div id="tab-orders" class="tabContent hidden">
-    <h3 class="font-bold mt-2 bg-blue-600 p-2 rounded-lg">🛒 সব অর্ডার (<span id="orderCount">0</span>)</h3>
-    <div id="orderList" class="space-y-2 mt-2"></div>
+  <div id="tab-customers" class="tabContent hidden">
+    <h3 class="font-bold mt-2 bg-green-600 p-2 rounded-lg">👤 সব Customer (<span id="customerCount">0</span>)</h3>
+    <input id="custSearch" oninput="renderCustomersAdmin()" placeholder="🔍 নাম / মোবাইল খুঁজো..." class="w-full bg-white text-black p-3 rounded-xl mt-2">
+    <div id="customerList" class="space-y-2 mt-2"></div>
   </div>
-
-  <!-- PAYMENT -->
   <div id="tab-payment" class="tabContent hidden">
-    <div class="bg-[#1a1a1a] border rounded-xl p-3 mt-2"><h3 class="font-bold text-sm">💳 তোমার Payment নাম্বার (কাস্টমার এইটা দেখবে)</h3><p class="text-sm mt-2">bKash: <b class="text-[#FFD700]" id="showBkash"></b> | Nagad: <b class="text-[#FFD700]" id="showNagad"></b> | Rocket: <b class="text-[#FFD700]" id="showRocket"></b></p></div>
+    <div class="bg-[#1a1a1a] border rounded-xl p-3 mt-2"><h3 class="font-bold text-sm">💳 তোমার Payment নাম্বার</h3><p class="text-sm mt-2">bKash: <b class="text-[#FFD700]" id="showBkash"></b> | Nagad: <b class="text-[#FFD700]" id="showNagad"></b> | Rocket: <b class="text-[#FFD700]" id="showRocket"></b></p></div>
     <h3 class="font-bold mt-4 bg-pink-600 p-2 rounded-lg">💳 bKash / Nagad Payment Check</h3>
     <div id="paymentList" class="space-y-2 mt-2"></div>
   </div>
-
-  <!-- COURIER -->
   <div id="tab-courier" class="tabContent hidden">
     <h3 class="font-bold mt-2 bg-orange-600 p-2 rounded-lg">🚚 Courier Management</h3>
     <div id="courierList" class="space-y-2 mt-2"></div>
   </div>
-
-  <!-- WALLET -->
   <div id="tab-wallet" class="tabContent hidden">
-    <h3 class="font-bold mt-2 bg-green-600 p-2 rounded-lg">💰 Withdraw Requests - Seller দের টাকা দিবা</h3>
+    <h3 class="font-bold mt-2 bg-green-600 p-2 rounded-lg">💰 Withdraw Requests</h3>
     <div id="withdrawList" class="space-y-2 mt-2"></div>
   </div>
-
-  <!-- ADS -->
   <div id="tab-ads" class="tabContent hidden">
     <div class="bg-[#1a1a1a] border border-purple-500 rounded-xl p-3 mt-2">
-      <h2 class="font-bold text-purple-400">📢 নতুন Ad দাও - হোম পেজে দেখাবে</h2>
-      <p class="text-[11px] text-gray-400 mt-1">যেমন: EID SALE, নতুন কালেকশন, কোনো দোকানের বিজ্ঞাপন</p>
-      <input id="adTitle" placeholder="Ad এর লেখা * যেমন: 🔥 EID MEGA SALE - 50% ছাড়!" class="w-full bg-white text-black p-3 rounded-xl mt-2">
+      <h2 class="font-bold text-purple-400">📢 নতুন Ad দাও</h2>
+      <input id="adTitle" placeholder="Ad এর লেখা *" class="w-full bg-white text-black p-3 rounded-xl mt-2">
       <input id="adImg" placeholder="Ad এর ছবির লিংক https://..." class="w-full bg-white text-black p-3 rounded-xl mt-2">
-      <input id="adLink" placeholder="ক্লিক করলে কোথায় যাবে? লিংক https://... / WhatsApp লিংক" class="w-full bg-white text-black p-3 rounded-xl mt-2">
-      <select id="adType" class="w-full bg-white text-black p-3 rounded-xl mt-2">
-        <option value="top">🔝 উপরে হলুদ ব্যানার (Top Bar)</option>
-        <option value="popup">💥 Popup Ad - ঢুকলেই পপআপ আসবে</option>
-        <option value="banner">🖼️ মাঝখানে বড় ব্যানার</option>
-      </select>
+      <input id="adLink" placeholder="ক্লিক করলে কোথায় যাবে? লিংক" class="w-full bg-white text-black p-3 rounded-xl mt-2">
+      <select id="adType" class="w-full bg-white text-black p-3 rounded-xl mt-2"><option value="top">🔝 উপরে হলুদ ব্যানার</option><option value="popup">💥 Popup Ad</option><option value="banner">🖼️ মাঝখানে বড় ব্যানার</option></select>
       <button onclick="addAd()" class="bg-purple-600 text-white w-full py-3 rounded-xl font-black mt-2">📢 AD LIVE করো</button>
     </div>
     <h3 class="font-bold mt-4 bg-purple-600 p-2 rounded-lg">📢 চলমান সব Ads (<span id="adCount">0</span>)</h3>
     <div id="adList" class="space-y-2 mt-2"></div>
   </div>
-
-  <!-- SUPER ADMIN -->
   <div id="tab-super" class="tabContent hidden">
     <div class="bg-red-900/30 border border-red-500 rounded-xl p-3 mt-2">
-      <h3 class="font-bold">👑 Super Admin - Platform Settings</h3>
+      <h3 class="font-bold">👑 Super Admin Settings - সব Edit</h3>
       <label class="text-xs">Commission %</label><input id="superComm" type="number" value="10" class="w-full bg-white text-black p-2 rounded-xl mt-1">
       <label class="text-xs">bKash Number</label><input id="superBkash" class="w-full bg-white text-black p-2 rounded-xl mt-1">
       <label class="text-xs">Nagad Number</label><input id="superNagad" class="w-full bg-white text-black p-2 rounded-xl mt-1">
       <label class="text-xs">Rocket Number</label><input id="superRocket" class="w-full bg-white text-black p-2 rounded-xl mt-1">
+      <label class="text-xs">ডেলিভারি চার্জ ঢাকায় ৳</label><input id="superDelDhaka" type="number" value="60" class="w-full bg-white text-black p-2 rounded-xl mt-1">
+      <label class="text-xs">ডেলিভারি চার্জ ঢাকার বাইরে ৳</label><input id="superDelOutside" type="number" value="130" class="w-full bg-white text-black p-2 rounded-xl mt-1">
       <button onclick="saveSettings()" class="gold-bg text-black w-full py-2 rounded-xl font-black mt-2">💾 Save Settings</button>
+      <p class="text-[11px] text-gray-400 mt-1">ডেলিভারি চার্জ বদলালে ওয়েবসাইটেও বদলাতে index.html এ এক লাইন বদলাতে হবে, পরে দেখিয়ে দিবো।</p>
     </div>
     <div id="superReport" class="bg-[#1a1a1a] border rounded-xl p-3 text-sm mt-3"></div>
     <button onclick="installAdminApp()" class="bg-white text-black w-full py-3 rounded-xl font-bold mt-3">📱 Admin App Install করো</button>
   </div>
 </div>
-
-<div id="adminInstallBar" class="fixed bottom-0 left-0 right-0 bg-red-600 text-white text-center py-3 px-4 z-[999] hidden">
-  <p class="text-sm font-bold">📱 Admin App ইনস্টল করো - এক ক্লিকে Admin খুলবে</p>
-  <button onclick="installAdminApp()" class="bg-white text-black px-6 py-2 rounded-full font-black mt-1 text-sm">INSTALL ADMIN APP</button>
+<div id="editModal" class="fixed inset-0 bg-black bg-opacity-80 hidden z-50 flex items-center justify-center p-4"><div class="bg-[#1a1a1a] w-full max-w-md rounded-2xl p-4 border border-[#D4AF37] max-h-[90vh] overflow-y-auto">
+<h2 class="font-black text-[#FFD700]">✏️ Product Edit</h2>
+<input id="editId" type="hidden">
+<label class="text-xs">নাম</label><input id="editName" class="w-full bg-white text-black p-2 rounded-xl mt-1">
+<label class="text-xs">ক্যাটাগরি</label><select id="editCat" class="w-full bg-white text-black p-2 rounded-xl mt-1"><option>Panjabi</option><option>Shirt</option><option>T-Shirt</option><option>Pant</option><option>Jeans</option><option>Saree</option><option>Three Piece</option><option>Borka</option><option>Fashion</option><option>Shoes</option><option>Sneakers</option><option>Watch</option><option>Smart Watch</option><option>Bag</option><option>Wallet</option><option>Cosmetics</option><option>Electronics</option><option>Others</option></select>
+<label class="text-xs">দাম</label><input id="editPrice" type="number" class="w-full bg-white text-black p-2 rounded-xl mt-1">
+<label class="text-xs">আগের দাম</label><input id="editOld" type="number" class="w-full bg-white text-black p-2 rounded-xl mt-1">
+<label class="text-xs">ছবির লিংক</label><input id="editImg" class="w-full bg-white text-black p-2 rounded-xl mt-1">
+<img id="editImgPreview" class="w-full h-32 object-cover rounded-xl mt-2">
+<label class="text-xs">Description</label><textarea id="editDesc" class="w-full bg-white text-black p-2 rounded-xl mt-1"></textarea>
+<label class="text-xs">Status</label><select id="editStatus" class="w-full bg-white text-black p-2 rounded-xl mt-1"><option value="approved">approved - LIVE</option><option value="pending">pending</option><option value="rejected">rejected - লুকানো</option></select>
+<button onclick="saveEditProduct()" class="gold-bg text-black w-full py-3 rounded-xl font-black mt-3">💾 Save Edit</button>
+<button onclick="closeEdit()" class="w-full py-2 text-gray-400">বাতিল</button>
+</div></div>
+<div id="adminInstallBar" class="fixed bottom-0 left-0 right-0 bg-black border-t-2 border-[#D4AF37] text-white text-center py-3 px-4 z-[999] hidden">
+  <p class="text-sm font-bold">📱 Admin App ইনস্টল করো</p>
+  <button onclick="installAdminApp()" class="gold-bg text-black px-6 py-2 rounded-full font-black mt-1 text-sm">INSTALL ADMIN APP</button>
   <button onclick="document.getElementById('adminInstallBar').classList.add('hidden'); sessionStorage.setItem('adminInstallClosed','1')" class="text-xs underline block mx-auto mt-1">পরে করবো</button>
-</div>
-
-<script>
+</div><script>
 const firebaseConfig = { apiKey: "AIzaSyAma5y5lNIWiIjezlsc8tk2-5yO1W1qhSI", authDomain: "south-bd-shop.firebaseapp.com", projectId: "south-bd-shop", storageBucket: "south-bd-shop.firebasestorage.app", messagingSenderId: "516810012666", appId: "1:516810012666:web:ae865dece6f3d270bb9643" };
 firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
-let products=[], orders=JSON.parse(localStorage.getItem('sb_orders')||'[]'), isSuper=false, allAds=[];
-let siteSettings=JSON.parse(localStorage.getItem('sb_settings')||'{"commission":10,"bkash":"01325-118555","nagad":"01325-118555","rocket":"01325-118555"}');
+let products=[], orders=[], sellers=[], customers=[], allAds=[];
+let siteSettings=JSON.parse(localStorage.getItem('sb_settings')||'{"commission":10,"bkash":"01325-118555","nagad":"01325-118555","rocket":"01325-118555","deliveryDhaka":60,"deliveryOutside":130}');
 function getComm(){ return siteSettings.commission||10; }
-function saveOrders(){ localStorage.setItem('sb_orders', JSON.stringify(orders)); }
 function adminLogin(){
-  let p=document.getElementById('adminPass').value;
-  if(p==="admin123"){ isSuper=false; document.getElementById('adminRole').innerText="Admin"; }
-  else if(p==="super123"){ isSuper=true; document.getElementById('adminRole').innerText="👑 Super Admin"; document.getElementById('superTabBtn').classList.remove('hidden'); }
-  else return alert("ভুল পাসওয়ার্ড!");
-  localStorage.setItem('sb_admin','1'); localStorage.setItem('sb_admin_type', isSuper?'super':'admin');
+  let p=document.getElementById('adminPass').value.trim();
+  if(p!=="ayanahmed") return alert("ভুল পাসওয়ার্ড!");
+  localStorage.setItem('sb_admin','1');
   document.getElementById('loginBox').classList.add('hidden'); document.getElementById('dashBox').classList.remove('hidden'); loadAll();
 }
-function logout(){ localStorage.removeItem('sb_admin'); localStorage.removeItem('sb_admin_type'); location.reload(); }
-if(localStorage.getItem('sb_admin')){
-  if(localStorage.getItem('sb_admin_type')==='super'){ isSuper=true; document.getElementById('superTabBtn').classList.remove('hidden'); document.getElementById('adminRole').innerText="👑 Super Admin"; }
-  document.getElementById('loginBox').classList.add('hidden'); document.getElementById('dashBox').classList.remove('hidden'); loadAll();
-}
-function showTab(t){
-  document.querySelectorAll('.tabContent').forEach(d=>d.classList.add('hidden'));
-  document.getElementById('tab-'+t).classList.remove('hidden');
-  document.querySelectorAll('.tabBtn').forEach(b=>{ b.classList.remove('active'); });
-  let btn=document.querySelector(`[data-tab="${t}"]`); if(btn) btn.classList.add('active');
-}
+function logout(){ localStorage.removeItem('sb_admin'); location.reload(); }
+if(localStorage.getItem('sb_admin')){ document.getElementById('loginBox').classList.add('hidden'); document.getElementById('dashBox').classList.remove('hidden'); loadAll(); }
+function showTab(t){ document.querySelectorAll('.tabContent').forEach(d=>d.classList.add('hidden')); document.getElementById('tab-'+t).classList.remove('hidden'); document.querySelectorAll('.tabBtn').forEach(b=>b.classList.remove('active')); let btn=document.querySelector(`[data-tab="${t}"]`); if(btn) btn.classList.add('active'); }
 async function adminAddProduct(){
-  let name=document.getElementById('newName').value.trim(), cat=document.getElementById('newCat').value, price=parseInt(document.getElementById('newPrice').value), old=parseInt(document.getElementById('newOldPrice').value)||price*1.5, img=document.getElementById('newImgUrl').value.trim(), desc=document.getElementById('newDesc').value.trim();
+  let name=document.getElementById('newName').value.trim(), cat=document.getElementById('newCat').value, price=parseInt(document.getElementById('newPrice').value), old=parseInt(document.getElementById('newOldPrice').value)||Math.round(price*1.5), img=document.getElementById('newImgUrl').value.trim(), desc=document.getElementById('newDesc').value.trim();
   if(!name||!price||!img) return alert("নাম + দাম + ছবির লিংক দাও!");
-  await db.collection('products').doc(String(Date.now())).set({id:Date.now(), name, cat, price, old, sold:0, rating:5, desc:desc||"✅ 100% Original", img, sellerName:"South BD Shop", status:"approved"});
+  let id=Date.now();
+  await db.collection('products').doc(String(id)).set({id, name, cat, price, old, sold:0, rating:5, desc:desc||"✅ 100% Original", img, sellerName:"South BD Shop", status:"approved"});
   alert("✅ LIVE হয়ে গেছে!"); document.getElementById('newName').value=''; document.getElementById('newPrice').value=''; document.getElementById('newOldPrice').value=''; document.getElementById('newImgUrl').value=''; document.getElementById('newDesc').value='';
+}
+function openEdit(id){
+  let p=products.find(x=>String(x.id)===String(id)); if(!p) return;
+  document.getElementById('editId').value=p.id; document.getElementById('editName').value=p.name||''; document.getElementById('editCat').value=p.cat||'Others'; document.getElementById('editPrice').value=p.price||''; document.getElementById('editOld').value=p.old||''; document.getElementById('editImg').value=p.img||''; document.getElementById('editImgPreview').src=p.img||''; document.getElementById('editDesc').value=p.desc||''; document.getElementById('editStatus').value=p.status||'approved';
+  document.getElementById('editModal').classList.remove('hidden');
+}
+function closeEdit(){ document.getElementById('editModal').classList.add('hidden'); }
+async function saveEditProduct(){
+  let id=document.getElementById('editId').value;
+  let data={ name:document.getElementById('editName').value.trim(), cat:document.getElementById('editCat').value, price:parseInt(document.getElementById('editPrice').value)||0, old:parseInt(document.getElementById('editOld').value)||0, img:document.getElementById('editImg').value.trim(), desc:document.getElementById('editDesc').value.trim(), status:document.getElementById('editStatus').value };
+  if(!data.name||!data.price||!data.img) return alert("নাম + দাম + ছবি লাগবে!");
+  await db.collection('products').doc(String(id)).update(data);
+  alert("✅ Edit Save! ওয়েবসাইটে সাথে সাথে বদলে যাবে"); closeEdit(); loadAll();
+}
+document.addEventListener('input', e=>{ if(e.target.id==='editImg') document.getElementById('editImgPreview').src=e.target.value; });
+function renderProductsAdmin(){
+  let q=(document.getElementById('prodSearch')?.value||'').toLowerCase();
+  let list=products.filter(p=>!q||p.name.toLowerCase().includes(q)||(p.cat||'').toLowerCase().includes(q));
+  let pending=products.filter(p=>p.status==='pending');
+  document.getElementById('pendingProdCount').innerText=pending.length;
+  document.getElementById('prodCount').innerText=products.length;
+  document.getElementById('pendingProdList').innerHTML=pending.length===0?'<p class="text-xs text-gray-400 py-2">Pending Product নাই</p>':pending.map(p=>`<div class="flex gap-2 border border-yellow-500/30 rounded-xl p-2 items-center bg-[#1a1a1a]"><img src="${p.img}" class="w-12 h-12 object-cover rounded-lg"><div class="flex-1"><p class="text-sm font-bold">${p.name}</p><p class="text-xs">🏪 ${p.sellerName} • ৳ ${p.price} • ${p.cat}</p></div><button onclick="openEdit('${p.id}')" class="bg-blue-600 px-2 py-1 rounded-full text-xs font-bold">✏️ Edit</button><button onclick="approveProduct('${p.id}')" class="bg-green-600 px-2 py-1 rounded-full text-xs font-bold">✅</button><button onclick="rejectProduct('${p.id}')" class="bg-red-600 px-2 py-1 rounded-full text-xs">❌</button></div>`).join('');
+  document.getElementById('allProductList').innerHTML=list.length===0?'<p class="text-xs text-gray-400">প্রোডাক্ট নাই</p>':list.map(p=>`<div class="flex gap-2 border border-[#D4AF37]/30 rounded-xl p-2 items-center bg-[#1a1a1a]"><img src="${p.img}" class="w-12 h-12 object-cover rounded-lg"><div class="flex-1"><p class="text-sm font-bold">${p.name}</p><p class="text-[#FFD700] text-xs">৳ ${p.price} • ${p.cat} • ${p.sellerName||''} • ${p.status||'approved'}</p></div><button onclick="openEdit('${p.id}')" class="bg-blue-600 px-3 py-1 rounded-full text-xs font-bold">✏️ Edit</button><button onclick="deleteProduct('${p.id}')" class="bg-red-500 px-2 py-1 rounded-full text-xs">Delete</button></div>`).join('');
+}
+function renderOrdersAdmin(){
+  let q=(document.getElementById('orderSearch')?.value||'').toLowerCase();
+  let list=orders.filter(o=>!q||o.name.toLowerCase().includes(q)||o.phone.includes(q)||o.id.toLowerCase().includes(q));
+  document.getElementById('orderCount').innerText=orders.length; document.getElementById('orderCountTop').innerText=orders.length;
+  document.getElementById('pendingOrderTop').innerText=orders.filter(o=>o.status==='Pending').length;
+  document.getElementById('orderList').innerHTML=list.length===0?'<p class="text-xs text-gray-400">অর্ডার নাই</p>':list.map(o=>`<div class="border border-green-500/40 rounded-xl p-3 bg-[#1a1a1a]"><div class="flex justify-between"><b class="text-[#FFD700]">${o.id}</b><select onchange="changeOrderStatus('${o.id}',this.value)" class="bg-white text-black text-xs rounded px-1"><option ${o.status==='Pending'?'selected':''}>Pending</option><option ${o.status==='Confirmed'?'selected':''}>Confirmed</option><option ${o.status==='Shipped'?'selected':''}>Shipped</option><option ${o.status==='Delivered'?'selected':''}>Delivered</option><option ${o.status==='Cancelled'?'selected':''}>Cancelled</option></select></div><p class="text-sm mt-1">👤 ${o.name} • 📞 <a href="tel:${o.phone}" class="text-green-400">${o.phone}</a><br>📍 ${o.address}<br>💳 ${o.payMethod} (${o.payStatus}) ${o.trxId?'• Trx: '+o.trxId:''}<br>🚚 ${o.courier||'Steadfast'} • Tracking: ${o.trackingId||'নাই'} • ${o.date||''}</p><p class="text-xs text-gray-300">${(o.items||[]).map(i=>i.name+(i.size?' (Size: '+i.size+')':'')+" x "+i.qty+" = ৳ "+(i.price*i.qty)).join('<br>')}</p><p class="text-xs">Subtotal ৳ ${o.total-(o.delivery||0)} + Delivery ৳ ${o.delivery||0}</p><p class="font-bold text-[#FFD700]">মোট: ৳ ${o.total}</p><div class="flex gap-1 mt-1"><a href="https://wa.me/88${o.phone}" target="_blank" class="bg-green-600 px-3 py-1 rounded-lg text-xs font-bold">💬 WhatsApp</a><button onclick="deleteOrder('${o.id}')" class="bg-red-600 px-3 py-1 rounded-lg text-xs">Delete</button></div></div>`).join('');
+  let payOrders=orders.filter(o=>o.payMethod!=="COD");
+  document.getElementById('paymentList').innerHTML=payOrders.length===0?'<p class="text-xs text-gray-400">কোনো bKash/Nagad পেমেন্ট নাই</p>':payOrders.map(o=>`<div class="border border-pink-500/30 rounded-xl p-2 bg-[#1a1a1a]"><p class="text-sm font-bold">${o.id} • ${o.payMethod} • Trx: ${o.trxId||'দেয়নি'} • ৳ ${o.total}</p><p class="text-xs">${o.name} • ${o.phone} • ${o.payStatus}</p><div class="flex gap-1 mt-1"><button onclick="markPaid('${o.id}')" class="flex-1 bg-green-600 py-1 rounded-lg text-xs font-bold">✅ Paid</button><button onclick="markUnpaid('${o.id}')" class="flex-1 bg-red-600 py-1 rounded-lg text-xs">❌ Not Paid</button></div></div>`).join('');
+  document.getElementById('courierList').innerHTML=orders.length===0?'<p class="text-xs text-gray-400">অর্ডার নাই</p>':orders.map(o=>`<div class="border border-orange-500/30 rounded-xl p-2 bg-[#1a1a1a]"><p class="text-sm font-bold">${o.id} • ${o.courier||'Steadfast'} • ${o.status}</p><p class="text-xs">Tracking: ${o.trackingId||'নাই'} • ${o.name} • ${o.address}</p><div class="flex gap-1 mt-1"><input id="track_${o.id}" placeholder="Tracking ID" value="${o.trackingId||''}" class="flex-1 bg-white text-black p-1 rounded-lg text-xs"><button onclick="updateTracking('${o.id}')" class="bg-orange-600 px-2 py-1 rounded-lg text-xs font-bold">Save</button></div></div>`).join('');
+}
+function renderSellersAdmin(){
+  let ps=sellers.filter(s=>s.status==='pending');
+  document.getElementById('sellerCount').innerText=sellers.length;
+  document.getElementById('pendingSellerCount').innerText=ps.length;
+  document.getElementById('pendingSellerList').innerHTML=ps.length===0?'<p class="text-xs text-gray-400 py-2">Pending Seller নাই</p>':ps.map(s=>`<div class="border border-yellow-500/30 rounded-xl p-2 bg-[#1a1a1a]"><p class="font-bold">${s.shopName} • ${s.owner}</p><p class="text-xs">📞 ${s.phone} • ${s.address}</p><div class="flex gap-1 mt-1"><button onclick="approveSeller('${s.id}')" class="flex-1 bg-green-600 py-1 rounded-lg text-xs font-bold">✅ Approve</button><button onclick="rejectSeller('${s.id}')" class="flex-1 bg-red-600 py-1 rounded-lg text-xs">❌ Reject</button></div></div>`).join('');
+  document.getElementById('allSellerList').innerHTML=sellers.length===0?'<p class="text-xs text-gray-400">সেলার নাই</p>':sellers.map(s=>`<div class="border border-[#D4AF37]/30 rounded-xl p-2 bg-[#1a1a1a]"><p class="text-sm font-bold">${s.shopName} • ${s.status}</p><p class="text-xs">👤 ${s.owner} • 📞 ${s.phone}<br>Wallet: ৳ ${s.wallet||0} • Sale: ৳ ${s.totalSale||0}</p><div class="flex gap-1 mt-1"><input id="wallet_${s.id}" type="number" placeholder="Wallet ৳" class="flex-1 bg-white text-black p-1 rounded-lg text-xs"><button onclick="editWallet('${s.id}')" class="bg-green-600 px-2 py-1 rounded-lg text-xs font-bold">💰 Set</button><button onclick="toggleSellerBlock('${s.id}','${s.status}')" class="bg-yellow-500 text-black px-2 py-1 rounded-lg text-xs font-bold">${s.status==='blocked'?'Unblock':'Block'}</button><button onclick="deleteSeller('${s.id}')" class="bg-red-600 px-2 py-1 rounded-lg text-xs">Delete</button></div></div>`).join('');
+}
+function renderCustomersAdmin(){
+  let q=(document.getElementById('custSearch')?.value||'').toLowerCase();
+  let list=customers.filter(c=>!q||(c.name||'').toLowerCase().includes(q)||(c.phone||'').includes(q));
+  document.getElementById('customerCount').innerText=customers.length;
+  document.getElementById('customerCountTop').innerText=customers.length;
+  document.getElementById('customerList').innerHTML=list.length===0?'<p class="text-xs text-gray-400">Customer নাই</p>':list.map(c=>{ let my=orders.filter(o=>o.phone===c.phone||o.customerId===c.phone); let spent=my.reduce((s,o)=>s+o.total,0); let addr=c.address?(c.address.village+', '+c.address.thana+', '+c.address.district):'ঠিকানা নাই'; return `<div class="border border-green-500/30 rounded-xl p-2 bg-[#1a1a1a] flex justify-between items-center"><div><p class="text-sm font-bold">👤 ${c.name}</p><p class="text-xs">📞 ${c.phone}<br>📍 ${addr}<br>🛒 অর্ডার ${my.length} • কেনাকাটা ৳ ${spent}</p></div><div class="flex flex-col gap-1"><a href="https://wa.me/88${c.phone}" target="_blank" class="bg-green-600 px-2 py-1 rounded-full text-xs font-bold text-center">💬 WhatsApp</a><button onclick="deleteCustomer('${c.id}')" class="bg-red-600 px-2 py-1 rounded-full text-xs">Delete</button></div></div>`; }).join('');
+}async function loadAll(){
+  let pSnap=await db.collection('products').get(); products=[]; pSnap.forEach(d=>products.push(d.data())); products.sort((a,b)=>b.id-a.id);
+  let oSnap=await db.collection('orders').get(); let fbOrders=[]; oSnap.forEach(d=>fbOrders.push(d.data()));
+  let localOrders=JSON.parse(localStorage.getItem('sb_orders')||'[]');
+  let map={}; localOrders.forEach(o=>map[o.id]=o); fbOrders.forEach(o=>map[o.id]=o);
+  orders=Object.values(map).sort((a,b)=>String(b.id).localeCompare(String(a.id)));
+  let sSnap=await db.collection('sellers').get(); sellers=[]; sSnap.forEach(d=>sellers.push(d.data()));
+  let cSnap=await db.collection('customers').get(); customers=[]; cSnap.forEach(d=>customers.push(d.data()));
+  renderProductsAdmin(); renderOrdersAdmin(); renderSellersAdmin(); renderCustomersAdmin();
+  let totalSale=orders.filter(o=>o.status!=='Cancelled').reduce((s,o)=>s+o.total,0);
+  document.getElementById('totalSale').innerText=totalSale; document.getElementById('myComm').innerText=Math.round(totalSale*getComm()/100); document.getElementById('commPer').innerText=getComm();
+  document.getElementById('showBkash').innerText=siteSettings.bkash; document.getElementById('showNagad').innerText=siteSettings.nagad; document.getElementById('showRocket').innerText=siteSettings.rocket;
+  let wSnap=await db.collection('withdraws').where('status','==','pending').get(); let ws=[]; wSnap.forEach(d=>ws.push({id:d.id,...d.data()}));
+  document.getElementById('withdrawList').innerHTML=ws.length===0?'<p class="text-xs text-gray-400">Withdraw নাই</p>':ws.map(w=>`<div class="border border-green-500/30 rounded-xl p-2 flex justify-between items-center bg-[#1a1a1a]"><div><p class="text-sm font-bold">${w.shopName} • ৳ ${w.amount}</p><p class="text-xs">${w.phone}</p></div><button onclick="approveWithdraw('${w.id}','${w.sellerId}',${w.amount})" class="bg-green-600 px-3 py-1 rounded-full text-xs font-bold">Paid ✅</button></div>`).join('');
+  document.getElementById('superReport').innerHTML=`<p>💰 Total Sale: <b>৳ ${totalSale}</b></p><p>🏦 কমিশন (${getComm()}%): <b class="text-green-400">৳ ${Math.round(totalSale*getComm()/100)}</b></p><p>🏪 Sellers: <b>${sellers.length}</b> • 👤 Customers: <b>${customers.length}</b></p><p>📦 Orders: <b>${orders.length}</b> • Pending: <b>${orders.filter(o=>o.status==='Pending').length}</b> • Delivered: <b>${orders.filter(o=>o.status==='Delivered').length}</b></p><p>🛍️ Products: <b>${products.length}</b></p>`;
+  document.getElementById('superComm').value=getComm(); document.getElementById('superBkash').value=siteSettings.bkash||''; document.getElementById('superNagad').value=siteSettings.nagad||''; document.getElementById('superRocket').value=siteSettings.rocket||'';
+  document.getElementById('superDelDhaka').value=siteSettings.deliveryDhaka||60; document.getElementById('superDelOutside').value=siteSettings.deliveryOutside||130;
+}
+async function approveSeller(id){ await db.collection('sellers').doc(id).update({status:"approved"}); loadAll(); }
+async function rejectSeller(id){ await db.collection('sellers').doc(id).update({status:"rejected"}); loadAll(); }
+async function deleteSeller(id){ if(!confirm("Seller ডিলিট করবা?")) return; await db.collection('sellers').doc(id).delete(); loadAll(); }
+async function toggleSellerBlock(id, status){ await db.collection('sellers').doc(id).update({status: status==='blocked'?'approved':'blocked'}); loadAll(); }
+async function editWallet(id){ let v=parseInt(document.getElementById('wallet_'+id).value); if(isNaN(v)) return alert("টাকার পরিমাণ দাও!"); await db.collection('sellers').doc(id).update({wallet:v}); alert("✅ Wallet Update!"); loadAll(); }
+async function deleteCustomer(id){ if(!confirm("Customer ডিলিট করবা?")) return; await db.collection('customers').doc(id).delete(); loadAll(); }
+async function approveProduct(id){ await db.collection('products').doc(String(id)).update({status:"approved"}); alert("✅ LIVE!"); loadAll(); }
+async function rejectProduct(id){ await db.collection('products').doc(String(id)).update({status:"rejected"}); loadAll(); }
+async function deleteProduct(id){ if(!confirm("প্রোডাক্ট ডিলিট করবা?")) return; await db.collection('products').doc(String(id)).delete(); loadAll(); }
+async function updateOrderField(id, data){ let o=orders.find(x=>x.id===id); if(o) Object.assign(o, data); localStorage.setItem('sb_orders', JSON.stringify(orders)); try{ await db.collection('orders').doc(id).set(o, {merge:true}); }catch(e){} }
+async function markPaid(id){ await updateOrderField(id, {payStatus:"✅ Paid"}); loadAll(); }
+async function markUnpaid(id){ await updateOrderField(id, {payStatus:"❌ Not Paid"}); loadAll(); }
+async function updateTracking(id){ let v=document.getElementById('track_'+id).value.trim(); if(!v) return alert("Tracking ID দাও!"); await updateOrderField(id, {trackingId:v, status:"Shipped"}); alert("✅ Tracking Save! কাস্টমারও দেখবে"); loadAll(); }
+async function changeOrderStatus(id, s){ await updateOrderField(id, {status:s}); alert("✅ Status: "+s+" - কাস্টমারের Account এও বদলে যাবে"); loadAll(); }
+async function deleteOrder(id){ if(!confirm("অর্ডার ডিলিট করবা?")) return; orders=orders.filter(o=>o.id!==id); localStorage.setItem('sb_orders', JSON.stringify(orders)); try{ await db.collection('orders').doc(id).delete(); }catch(e){} loadAll(); }
+async function approveWithdraw(wid, sellerId, amt){ let sDoc=await db.collection('sellers').doc(sellerId).get(); if(sDoc.exists){ let s=sDoc.data(); await db.collection('sellers').doc(sellerId).update({wallet:Math.max(0,(s.wallet||0)-amt)}); } await db.collection('withdraws').doc(wid).update({status:"paid"}); alert("✅ Withdraw Paid!"); loadAll(); }
+async function saveSettings(){
+  siteSettings={ commission:parseInt(document.getElementById('superComm').value)||10, bkash:document.getElementById('superBkash').value.trim(), nagad:document.getElementById('superNagad').value.trim(), rocket:document.getElementById('superRocket').value.trim(), deliveryDhaka:parseInt(document.getElementById('superDelDhaka').value)||60, deliveryOutside:parseInt(document.getElementById('superDelOutside').value)||130 };
+  localStorage.setItem('sb_settings', JSON.stringify(siteSettings));
+  try{ await db.collection('settings').doc('site').set(siteSettings); }catch(e){}
+  alert("✅ Settings Save!"); loadAll();
 }
 async function addAd(){
   let title=document.getElementById('adTitle').value.trim(), img=document.getElementById('adImg').value.trim(), link=document.getElementById('adLink').value.trim(), type=document.getElementById('adType').value;
   if(!title) return alert("Ad এর লেখা দাও!");
   let ad={id:Date.now(), title, img:img||"https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&q=80", link:link||"https://south-bd-shop.vercel.app/", type, active:true, date:new Date().toLocaleString('bn-BD')};
   await db.collection('ads').doc(String(ad.id)).set(ad);
-  alert("✅ Ad LIVE হয়ে গেছে! হোম পেজে দেখো"); document.getElementById('adTitle').value=''; document.getElementById('adImg').value=''; document.getElementById('adLink').value='';
+  alert("✅ Ad LIVE!"); document.getElementById('adTitle').value=''; document.getElementById('adImg').value=''; document.getElementById('adLink').value='';
 }
 async function deleteAd(id){ if(!confirm("Ad ডিলিট করবা?")) return; await db.collection('ads').doc(String(id)).delete(); }
 async function toggleAd(id, active){ await db.collection('ads').doc(String(id)).update({active:!active}); }
 function renderAds(){
   document.getElementById('adCount').innerText=allAds.length;
-  document.getElementById('adList').innerHTML=allAds.length===0?'<p class="text-xs text-gray-400">Ad নাই - উপরে থেকে অ্যাড করো</p>':allAds.map(a=>`<div class="border border-purple-500/40 rounded-xl p-2 bg-[#1a1a1a] flex gap-2 items-center"><img src="${a.img}" class="w-16 h-16 object-cover rounded-lg"><div class="flex-1"><p class="text-sm font-bold">${a.title}</p><p class="text-xs text-gray-400">Type: ${a.type} • ${a.active?'🟢 LIVE':'🔴 OFF'} • ${a.link}</p></div><button onclick="toggleAd('${a.id}',${a.active})" class="bg-yellow-500 text-black px-2 py-1 rounded-full text-xs font-bold">${a.active?'OFF করো':'ON করো'}</button><button onclick="deleteAd('${a.id}')" class="bg-red-600 px-2 py-1 rounded-full text-xs">Delete</button></div>`).join('');
+  document.getElementById('adList').innerHTML=allAds.length===0?'<p class="text-xs text-gray-400">Ad নাই</p>':allAds.map(a=>`<div class="border border-purple-500/40 rounded-xl p-2 bg-[#1a1a1a] flex gap-2 items-center"><img src="${a.img}" class="w-16 h-16 object-cover rounded-lg"><div class="flex-1"><p class="text-sm font-bold">${a.title}</p><p class="text-xs text-gray-400">Type: ${a.type} • ${a.active?'🟢 LIVE':'🔴 OFF'}</p></div><button onclick="toggleAd('${a.id}',${a.active})" class="bg-yellow-500 text-black px-2 py-1 rounded-full text-xs font-bold">${a.active?'OFF':'ON'}</button><button onclick="deleteAd('${a.id}')" class="bg-red-600 px-2 py-1 rounded-full text-xs">Delete</button></div>`).join('');
 }
 db.collection('ads').onSnapshot(snap=>{ allAds=[]; snap.forEach(d=>allAds.push(d.data())); allAds.sort((a,b)=>b.id-a.id); renderAds(); });
-async function loadAll(){
-  let pSnap=await db.collection('products').get(); let all=[]; pSnap.forEach(d=>all.push(d.data())); products=all;
-  let pending=all.filter(p=>p.status==='pending');
-  document.getElementById('pendingProdCount').innerText=pending.length;
-  document.getElementById('prodCount').innerText=all.length;
-  document.getElementById('pendingProdList').innerHTML=pending.length===0?'<p class="text-xs text-gray-400 py-2">Pending Product নাই</p>':pending.map(p=>`<div class="flex gap-2 border border-yellow-500/30 rounded-xl p-2 items-center bg-[#1a1a1a]"><img src="${p.img}" class="w-12 h-12 object-cover rounded-lg"><div class="flex-1"><p class="text-sm font-bold">${p.name}</p><p class="text-xs">🏪 ${p.sellerName} • ৳ ${p.price}</p></div><button onclick="approveProduct('${p.id}')" class="bg-green-600 px-3 py-1 rounded-full text-xs font-bold">✅ Approve</button><button onclick="rejectProduct('${p.id}')" class="bg-red-600 px-3 py-1 rounded-full text-xs">❌</button></div>`).join('');
-  document.getElementById('allProductList').innerHTML=all.length===0?'<p class="text-xs text-gray-400">প্রোডাক্ট নাই</p>':all.map(p=>`<div class="flex gap-2 border border-[#D4AF37]/30 rounded-xl p-2 items-center bg-[#1a1a1a]"><img src="${p.img}" class="w-12 h-12 object-cover rounded-lg"><div class="flex-1"><p class="text-sm font-bold">${p.name}</p><p class="text-[#FFD700] text-sm">৳ ${p.price} • ${p.sellerName||''} • ${p.status}</p></div><button onclick="deleteProduct(${p.id})" class="bg-red-500 px-3 py-1 rounded-full text-xs">Delete</button></div>`).join('');
-  let sSnap=await db.collection('sellers').get(); let sellers=[]; sSnap.forEach(d=>sellers.push(d.data()));
-  let ps=sellers.filter(s=>s.status==='pending');
-  document.getElementById('sellerCount').innerText=sellers.length;
-  document.getElementById('pendingSellerCount').innerText=ps.length;
-  document.getElementById('pendingSellerList').innerHTML=ps.length===0?'<p class="text-xs text-gray-400 py-2">Pending Seller নাই</p>':ps.map(s=>`<div class="border border-yellow-500/30 rounded-xl p-2 bg-[#1a1a1a]"><p class="font-bold">${s.shopName} • ${s.owner}</p><p class="text-xs">📞 ${s.phone} • ${s.address}</p><div class="flex gap-1 mt-1"><button onclick="approveSeller('${s.id}')" class="flex-1 bg-green-600 py-1 rounded-lg text-xs font-bold">✅ Approve</button><button onclick="rejectSeller('${s.id}')" class="flex-1 bg-red-600 py-1 rounded-lg text-xs">❌ Reject</button></div></div>`).join('');
-  document.getElementById('allSellerList').innerHTML=sellers.length===0?'<p class="text-xs text-gray-400">সেলার নাই</p>':sellers.map(s=>`<div class="border border-[#D4AF37]/30 rounded-xl p-2 flex justify-between items-center bg-[#1a1a1a]"><div><p class="text-sm font-bold">${s.shopName} • ${s.status}</p><p class="text-xs">Wallet: ৳ ${s.wallet||0} • Sale: ৳ ${s.totalSale||0} • ${s.phone}</p></div><button onclick="deleteSeller('${s.id}')" class="bg-red-600 px-2 py-1 rounded-full text-xs">Delete</button></div>`).join('');
-  let totalSale=orders.reduce((s,o)=>s+o.total,0);
-  document.getElementById('totalSale').innerText=totalSale; document.getElementById('myComm').innerText=Math.round(totalSale*getComm()/100); document.getElementById('commPer').innerText=getComm();
-  document.getElementById('orderCount').innerText=orders.length; document.getElementById('orderCountTop').innerText=orders.length;
-  document.getElementById('showBkash').innerText=siteSettings.bkash; document.getElementById('showNagad').innerText=siteSettings.nagad; document.getElementById('showRocket').innerText=siteSettings.rocket;
-  document.getElementById('orderList').innerHTML=orders.length===0?'<p class="text-xs text-gray-400">অর্ডার নাই</p>':orders.slice().reverse().map(o=>`<div class="border border-green-500/40 rounded-xl p-3 bg-[#1a1a1a]"><div class="flex justify-between"><b class="text-[#FFD700]">${o.id}</b><select onchange="changeOrderStatus('${o.id}',this.value)" class="bg-white text-black text-xs rounded px-1"><option ${o.status==='Pending'?'selected':''}>Pending</option><option ${o.status==='Confirmed'?'selected':''}>Confirmed</option><option ${o.status==='Shipped'?'selected':''}>Shipped</option><option ${o.status==='Delivered'?'selected':''}>Delivered</option><option ${o.status==='Cancelled'?'selected':''}>Cancelled</option></select></div><p class="text-sm mt-1">👤 ${o.name} • 📞 ${o.phone}<br>📍 ${o.address} • 💳 ${o.payMethod} (${o.payStatus})<br>🚚 ${o.courier} • Tracking: ${o.trackingId||'নাই'}</p><p class="text-xs text-gray-400">${o.items.map(i=>i.name+" x "+i.qty).join('<br>')}</p><p class="font-bold text-[#FFD700]">মোট: ৳ ${o.total}</p><button onclick="deleteOrder('${o.id}')" class="bg-red-600 px-3 py-1 rounded-lg text-xs mt-1">Delete</button></div>`).join('');
-  let payOrders=orders.filter(o=>o.payMethod!=="COD");
-  document.getElementById('paymentList').innerHTML=payOrders.length===0?'<p class="text-xs text-gray-400">কোনো bKash/Nagad পেমেন্ট নাই</p>':payOrders.slice().reverse().map(o=>`<div class="border border-pink-500/30 rounded-xl p-2 bg-[#1a1a1a]"><p class="text-sm font-bold">${o.id} • ${o.payMethod} • Trx: ${o.trxId||'দেয়নি'} • ৳ ${o.total}</p><p class="text-xs">${o.name} • ${o.phone} • ${o.payStatus}</p><div class="flex gap-1 mt-1"><button onclick="markPaid('${o.id}')" class="flex-1 bg-green-600 py-1 rounded-lg text-xs font-bold">✅ Paid</button><button onclick="markUnpaid('${o.id}')" class="flex-1 bg-red-600 py-1 rounded-lg text-xs">❌ Not Paid</button></div></div>`).join('');
-  document.getElementById('courierList').innerHTML=orders.length===0?'<p class="text-xs text-gray-400">অর্ডার নাই</p>':orders.slice().reverse().map(o=>`<div class="border border-orange-500/30 rounded-xl p-2 bg-[#1a1a1a]"><p class="text-sm font-bold">${o.id} • ${o.courier} • ${o.status}</p><p class="text-xs">Tracking: ${o.trackingId||'নাই'} • ${o.name}</p><div class="flex gap-1 mt-1"><input id="track_${o.id}" placeholder="Tracking ID" class="flex-1 bg-white text-black p-1 rounded-lg text-xs"><button onclick="updateTracking('${o.id}')" class="bg-orange-600 px-2 py-1 rounded-lg text-xs font-bold">Save</button></div></div>`).join('');
-  let wSnap=await db.collection('withdraws').where('status','==','pending').get(); let ws=[]; wSnap.forEach(d=>ws.push({id:d.id,...d.data()}));
-  document.getElementById('withdrawList').innerHTML=ws.length===0?'<p class="text-xs text-gray-400">Withdraw নাই</p>':ws.map(w=>`<div class="border border-green-500/30 rounded-xl p-2 flex justify-between items-center bg-[#1a1a1a]"><div><p class="text-sm font-bold">${w.shopName} • ৳ ${w.amount}</p><p class="text-xs">${w.phone}</p></div><button onclick="approveWithdraw('${w.id}','${w.sellerId}',${w.amount})" class="bg-green-600 px-3 py-1 rounded-full text-xs font-bold">Paid ✅</button></div>`).join('');
-  document.getElementById('superReport').innerHTML=`<p>💰 Total Sale: <b>৳ ${totalSale}</b></p><p>🏦 কমিশন (${getComm()}%): <b class="text-green-400">৳ ${Math.round(totalSale*getComm()/100)}</b></p><p>🏪 Sellers: <b>${sellers.length}</b> • 📦 Orders: <b>${orders.length}</b> • 🛍️ Products: <b>${all.length}</b></p>`;
-  document.getElementById('superComm').value=getComm(); document.getElementById('superBkash').value=siteSettings.bkash; document.getElementById('superNagad').value=siteSettings.nagad; document.getElementById('superRocket').value=siteSettings.rocket;
-}
-async function approveSeller(id){ await db.collection('sellers').doc(id).update({status:"approved"}); loadAll(); }
-async function rejectSeller(id){ await db.collection('sellers').doc(id).update({status:"rejected"}); loadAll(); }
-async function deleteSeller(id){ if(!confirm("ডিলিট করবা?")) return; await db.collection('sellers').doc(id).delete(); loadAll(); }
-async function approveProduct(id){ await db.collection('products').doc(String(id)).update({status:"approved"}); alert("✅ LIVE!"); loadAll(); }
-async function rejectProduct(id){ await db.collection('products').doc(String(id)).update({status:"rejected"}); loadAll(); }
-async function deleteProduct(id){ if(!confirm("ডিলিট করবা?")) return; await db.collection('products').doc(String(id)).delete(); loadAll(); }
-function markPaid(id){ let o=orders.find(x=>x.id===id); if(o){ o.payStatus="✅ Paid"; saveOrders(); loadAll(); } }
-function markUnpaid(id){ let o=orders.find(x=>x.id===id); if(o){ o.payStatus="❌ Not Paid"; saveOrders(); loadAll(); } }
-function updateTracking(id){ let v=document.getElementById('track_'+id).value.trim(); if(!v) return alert("Tracking ID দাও!"); let o=orders.find(x=>x.id===id); if(o){ o.trackingId=v; o.status="Shipped"; saveOrders(); loadAll(); alert("✅ Tracking Save!"); } }
-function changeOrderStatus(id, s){ let o=orders.find(x=>x.id===id); if(o){ o.status=s; saveOrders(); loadAll(); } }
-function deleteOrder(id){ if(!confirm("ডিলিট করবা?")) return; orders=orders.filter(o=>o.id!==id); saveOrders(); loadAll(); }
-async function approveWithdraw(wid, sellerId, amt){ let sDoc=await db.collection('sellers').doc(sellerId).get(); if(sDoc.exists){ let s=sDoc.data(); await db.collection('sellers').doc(sellerId).update({wallet:Math.max(0,(s.wallet||0)-amt)}); } await db.collection('withdraws').doc(wid).update({status:"paid"}); alert("✅ Withdraw Paid!"); loadAll(); }
-async function saveSettings(){ let comm=parseInt(document.getElementById('superComm').value)||10; siteSettings={commission:comm, bkash:document.getElementById('superBkash').value.trim(), nagad:document.getElementById('superNagad').value.trim(), rocket:document.getElementById('superRocket').value.trim()}; localStorage.setItem('sb_settings', JSON.stringify(siteSettings)); try{ await db.collection('settings').doc('site').set(siteSettings); }catch(e){} alert("✅ Settings Save!"); loadAll(); }
-let adminDeferred = null;
-window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); adminDeferred = e; if(!sessionStorage.getItem('adminInstallClosed')) document.getElementById('adminInstallBar').classList.remove('hidden'); });
-async function installAdminApp(){ if(adminDeferred){ adminDeferred.prompt(); let c = await adminDeferred.userChoice; if(c.outcome === 'accepted') alert("✅ Admin App Install হয়ে গেছে! হোম স্ক্রিনে 'BD Admin' নামে আসবে"); adminDeferred = null; document.getElementById('adminInstallBar').classList.add('hidden'); } else { alert("ফোনের ⋮ মেনু থেকে 'Add to Home Screen' / 'Install App' চাপ দাও"); } }
-if('serviceWorker' in navigator){ navigator.serviceWorker.register('se.js').catch(()=>{}); }
 db.collection('products').onSnapshot(()=>{ if(!document.getElementById('dashBox').classList.contains('hidden')) loadAll(); });
+db.collection('orders').onSnapshot(()=>{ if(!document.getElementById('dashBox').classList.contains('hidden')) loadAll(); });
 db.collection('settings').doc('site').onSnapshot(doc=>{ if(doc.exists){ siteSettings=doc.data(); localStorage.setItem('sb_settings', JSON.stringify(siteSettings)); } });
+let adminDeferred=null;
+window.addEventListener('beforeinstallprompt', (e)=>{ e.preventDefault(); adminDeferred=e; if(!sessionStorage.getItem('adminInstallClosed')) document.getElementById('adminInstallBar').classList.remove('hidden'); });
+async function installAdminApp(){ if(adminDeferred){ adminDeferred.prompt(); let c=await adminDeferred.userChoice; if(c.outcome==='accepted') alert("✅ Admin App Install হয়ে গেছে!"); adminDeferred=null; document.getElementById('adminInstallBar').classList.add('hidden'); } else { alert("ফোনের ⋮ মেনু থেকে 'Add to Home Screen' / 'Install App' চাপ দাও"); } }
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('se.js').catch(()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); }); }
 </script>
 </body>
 </html>

@@ -604,6 +604,28 @@ document.addEventListener('click', function(e){
     if(re.test(t)){ e.preventDefault(); e.stopPropagation(); fn(); return; }
   }
 }, true);
+</script><script>
+// ===== Fix Pack v2 - বাটন চেনা ঠিক করা =====
+document.addEventListener('click', function(e){
+  let el=e.target;
+  for(let i=0;i<6 && el;i++){
+    let t=(el.innerText||'').trim().replace(/\s+/g,' ');
+    if(t && t.length<80){
+      let fn=null;
+      if(/^Coins\b/.test(t) || t==='🪙 Coins') fn=sbShowCoins;
+      else if(/Vouchers$/.test(t)) fn=sbShowVouchers;
+      else if(/^To Pay\b/.test(t)) fn=function(){sbShowOrdersTab('To Pay')};
+      else if(/^To Ship\b/.test(t)) fn=function(){sbShowOrdersTab('To Ship')};
+      else if(/^To Receive\b/.test(t)) fn=function(){sbShowOrdersTab('To Receive')};
+      else if(/^To Review\b/.test(t)) fn=function(){sbShowOrdersTab('To Review')};
+      else if(/^Returns\b/.test(t)) fn=function(){sbShowOrdersTab('Returns')};
+      else if(/Followed Stores$/.test(t)) fn=sbShowFollowed;
+      else if(/South Land|South Run|South Jump|South Candy/.test(t)) fn=sbSpin;
+      if(fn){ e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); fn(); return; }
+    }
+    el=el.parentElement;
+  }
+}, true);
 </script>
 </body>
 </html>

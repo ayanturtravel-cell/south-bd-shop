@@ -502,6 +502,108 @@ db.collection('settings').doc('site').onSnapshot(doc=>{if(doc.exists){siteSettin
 db.collection('orders').onSnapshot(snap=>{let fb=[];snap.forEach(d=>fb.push(d.data()));let map={};orders.forEach(o=>map[o.id]=o);fb.forEach(o=>map[o.id]=o);orders=Object.values(map);localStorage.setItem('sb_orders',JSON.stringify(orders));renderCustomerOrders();if(currentSeller)renderMyOrders();});
 db.collection('ads').onSnapshot(snap=>{let a=[];snap.forEach(d=>a.push(d.data()));a.sort((x,y)=>(y.id||0)-(x.id||0));renderAds(a);});
 initAddress();updateHeaderProfile();renderProducts();renderCustomerOrders();renderSeller();
+</script><script>
+// ===== South BD All Fix Pack =====
+function sbModal(title, html){
+  let old=document.getElementById('sbFixModal'); if(old) old.remove();
+  let d=document.createElement('div');
+  d.id='sbFixModal';
+  d.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px';
+  d.innerHTML='<div style="background:#1a1a1a;color:#fff;width:100%;max-width:420px;border:2px solid #D4AF37;border-radius:18px;padding:18px;max-height:90vh;overflow:auto"><div style="display:flex;justify-content:space-between;align-items:center"><b style="color:#FFD700;font-size:18px">'+title+'</b><button onclick="document.getElementById(\'sbFixModal\').remove()" style="background:red;color:#fff;border:0;border-radius:50%;width:32px;height:32px;font-weight:bold">✕</button></div><div style="margin-top:12px;font-size:14px;line-height:1.6">'+html+'</div></div>';
+  d.onclick=function(e){ if(e.target===d) d.remove(); };
+  document.body.appendChild(d);
+}
+function sbOrders(){ try{return JSON.parse(localStorage.getItem('sb_orders')||'[]')}catch(e){return[]} }
+function sbCoins(){
+  let earned=sbOrders().filter(o=>o.status==='Delivered').reduce((s,o)=>s+Math.floor((o.total||0)/100),0);
+  let bonus=parseInt(localStorage.getItem('sb_coin_bonus')||'0');
+  let used=parseInt(localStorage.getItem('sb_coin_used')||'0');
+  return Math.max(0, earned+bonus-used);
+}
+function sbShowCoins(){
+  let c=sbCoins();
+  sbModal('🪙 My Coins','<p style="font-size:28px;text-align:center"><b style="color:#FFD700">'+c+' Coins</b></p><p>✅ প্রতি ৳100 কেনাকাটায় 1 Coin<br>✅ 100 Coins = ৳50 ছাড়<br>✅ অর্ডার Delivered হইলেই Coins যোগ হবে</p>'+(c>=100?'<button onclick="sbRedeemCoins()" style="width:100%;background:#FFD700;color:#000;padding:12px;border:0;border-radius:12px;font-weight:bold;margin-top:10px">100 Coins দিয়ে Voucher নাও</button>':'<p style="color:#aaa">Voucher নিতে আরো '+(100-c)+' Coins লাগবে। Lucky Spin খেলে Coins জিতো!</p>'));
+}
+function sbRedeemCoins(){
+  if(sbCoins()<100) return alert('Coins কম আছে');
+  localStorage.setItem('sb_coin_used', String(parseInt(localStorage.getItem('sb_coin_used')||'0')+100));
+  let v=JSON.parse(localStorage.getItem('sb_my_vouchers')||'[]'); v.push('COIN50'); localStorage.setItem('sb_my_vouchers',JSON.stringify(v));
+  alert('✅ Voucher পাইছো: COIN50'); sbShowVouchers();
+}
+function sbShowVouchers(){
+  let mine=JSON.parse(localStorage.getItem('sb_my_vouchers')||'[]');
+  let all=[{code:'SOUTH50',off:'৳50 ছাড়, ৳500+ অর্ডারে'},{code:'NEW100',off:'৳100 ছাড়, ৳1000+ অর্ডারে'},{code:'FREESHIP',off:'ডেলিভারি চার্জ ফ্রি, ৳1500+ অর্ডারে'}];
+  mine.forEach(c=>all.push({code:c,off:'Coins দিয়ে নেওয়া ৳50 ছাড়'}));
+  sbModal('🎟️ My Vouchers', all.map(v=>'<div style="border:1px dashed #FFD700;border-radius:12px;padding:10px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center"><div><b style="color:#FFD700">'+v.code+'</b><br><small>'+v.off+'</small></div><button onclick="navigator.clipboard&&navigator.clipboard.writeText(\''+v.code+'\');alert(\'✅ Copy হইছে: '+v.code+'\')" style="background:#FFD700;color:#000;border:0;padding:8px 14px;border-radius:20px;font-weight:bold">Copy</button></div>').join('')+'<p style="color:#aaa">Checkout এ Voucher কোড বসাইলেই ছাড় পাবা।</p>');
+}
+function sbShowOrdersTab(tab){
+  let map={'To Pay':['Pending'],'To Ship':['Confirmed'],'To Receive':['Shipped'],'To Review':['Delivered'],'Returns':['Delivered']};
+  let list=sbOrders().filter(o=>(map[tab]||[]).includes(o.status));
+  if(tab==='Returns') return sbShowReturns(list);
+  sbModal('📦 '+tab, list.length===0?'<p style="text-align:center;color:#aaa;padding:20px">এইখানে কোনো অর্ডার নাই</p>':list.map(o=>'<div style="border:1px solid #444;border-radius:12px;padding:10px;margin-bottom:8px"><b style="color:#FFD700">'+o.id+'</b> • '+o.status+'<br>'+(o.items||[]).map(i=>i.name+' x '+i.qty).join('<br>')+'<br><b>মোট: ৳ '+o.total+'</b>'+(tab==='To Review'?'<br><button onclick="sbReview(\''+o.id+'\')" style="background:#FFD700;color:#000;border:0;padding:8px 16px;border-radius:20px;font-weight:bold;margin-top:6px">⭐ Review দাও</button>':'')+'</div>').join(''));
+}
+function sbReview(id){
+  let r=prompt('⭐ কত স্টার দিবা? 1 থেকে 5 লিখো');
+  if(!r) return;
+  localStorage.setItem('sb_review_'+id, r);
+  let bonus=parseInt(localStorage.getItem('sb_coin_bonus')||'0')+10;
+  localStorage.setItem('sb_coin_bonus',String(bonus));
+  alert('✅ ধন্যবাদ! Review এর জন্য 10 Coins পাইছো 🪙');
+  document.getElementById('sbFixModal').remove();
+}
+function sbShowReturns(list){
+  list=list||sbOrders().filter(o=>o.status==='Delivered');
+  sbModal('↩️ Returns', (list.length===0?'<p style="color:#aaa">Delivered অর্ডার নাই, তাই Return করা যাবে না। অর্ডার হাতে পাওয়ার পর এইখান থেকে Return করতে পারবা।</p>':'<label>কোন অর্ডার Return করবা?</label><select id="sbRetOrder" style="width:100%;padding:10px;border-radius:10px;margin:6px 0;color:#000">'+list.map(o=>'<option value="'+o.id+'">'+o.id+' - ৳ '+o.total+'</option>').join('')+'</select><label>কারণ লিখো</label><textarea id="sbRetReason" placeholder="যেমন: সাইজ মিলে নাই / ছেঁড়া আসছে" style="width:100%;padding:10px;border-radius:10px;margin:6px 0;color:#000"></textarea><button onclick="sbSubmitReturn()" style="width:100%;background:#FFD700;color:#000;padding:12px;border:0;border-radius:12px;font-weight:bold">Return আবেদন পাঠাও</button>'));
+}
+async function sbSubmitReturn(){
+  let id=document.getElementById('sbRetOrder').value, reason=document.getElementById('sbRetReason').value.trim();
+  if(!reason) return alert('কারণ লিখো');
+  let data={orderId:id,reason:reason,status:'pending',date:new Date().toLocaleString('bn-BD')};
+  try{ if(typeof db!=='undefined') await db.collection('returns').add(data); }catch(e){}
+  let arr=JSON.parse(localStorage.getItem('sb_returns')||'[]'); arr.push(data); localStorage.setItem('sb_returns',JSON.stringify(arr));
+  alert('✅ Return আবেদন গেছে! দোকান থেকে কল করে জানাবে।');
+  document.getElementById('sbFixModal').remove();
+}
+function sbShowFollowed(){
+  let list=JSON.parse(localStorage.getItem('sb_followed')||'["South BD Shop"]');
+  sbModal('🏪 Followed Stores', list.map(s=>'<div style="border:1px solid #444;border-radius:12px;padding:10px;margin-bottom:8px;display:flex;justify-content:space-between"><b>'+s+'</b><button onclick="sbUnfollow(\''+s+'\')" style="background:#333;color:#fff;border:0;padding:6px 12px;border-radius:20px">Unfollow</button></div>').join('')+'<p style="color:#aaa">Follow করা দোকানের নতুন প্রোডাক্ট সবার আগে দেখতে পাবা।</p>');
+}
+function sbUnfollow(s){
+  let list=JSON.parse(localStorage.getItem('sb_followed')||'[]').filter(x=>x!==s);
+  localStorage.setItem('sb_followed',JSON.stringify(list)); sbShowFollowed();
+}
+function sbSpin(){
+  let today=new Date().toDateString();
+  if(localStorage.getItem('sb_spin_date')===today) return sbModal('🎡 Lucky Spin','<p style="text-align:center;padding:16px">আজকের Spin শেষ 😊<br>কালকে আবার আসো, প্রতিদিন ১ বার ফ্রি Spin!</p><p style="text-align:center">তোমার Coins: <b style="color:#FFD700">'+sbCoins()+'</b></p>');
+  sbModal('🎡 Lucky Spin','<p style="text-align:center;font-size:60px;margin:10px">🎡</p><p style="text-align:center">Spin করলেই 5 থেকে 50 Coins জিততে পারো!</p><button onclick="sbDoSpin()" style="width:100%;background:#FFD700;color:#000;padding:14px;border:0;border-radius:12px;font-weight:bold;font-size:16px">🎡 SPIN করো</button>');
+}
+function sbDoSpin(){
+  let prizes=[5,10,10,20,20,30,50];
+  let win=prizes[Math.floor(Math.random()*prizes.length)];
+  localStorage.setItem('sb_spin_date', new Date().toDateString());
+  localStorage.setItem('sb_coin_bonus', String(parseInt(localStorage.getItem('sb_coin_bonus')||'0')+win));
+  sbModal('🎉 অভিনন্দন!','<p style="text-align:center;font-size:50px;margin:8px">🪙</p><p style="text-align:center;font-size:20px">তুমি <b style="color:#FFD700">'+win+' Coins</b> জিতছো!</p><p style="text-align:center">মোট Coins: <b>'+sbCoins()+'</b></p><button onclick="sbShowCoins()" style="width:100%;background:#FFD700;color:#000;padding:12px;border:0;border-radius:12px;font-weight:bold">আমার Coins দেখো</button>');
+}
+document.addEventListener('click', function(e){
+  let el=e.target.closest('button,a,div,span,p');
+  if(!el) return;
+  let t=(el.innerText||'').trim();
+  if(t.length>60) return;
+  let actions=[
+    [/^🪙?\s*Coins$|^Coins$/, sbShowCoins],
+    [/^Vouchers/, sbShowVouchers],
+    [/^To Pay$/, ()=>sbShowOrdersTab('To Pay')],
+    [/^To Ship$/, ()=>sbShowOrdersTab('To Ship')],
+    [/^To Receive$/, ()=>sbShowOrdersTab('To Receive')],
+    [/^To Review$/, ()=>sbShowOrdersTab('To Review')],
+    [/^Returns$/, ()=>sbShowOrdersTab('Returns')],
+    [/^Followed Stores$/, sbShowFollowed],
+    [/South Land|South Run|South Jump|South Candy/, sbSpin]
+  ];
+  for(let [re,fn] of actions){
+    if(re.test(t)){ e.preventDefault(); e.stopPropagation(); fn(); return; }
+  }
+}, true);
 </script>
 </body>
 </html>

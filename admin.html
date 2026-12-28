@@ -97,8 +97,20 @@
       <h2 class="font-bold text-purple-400">📢 নতুন Ad দাও</h2>
       <input id="adTitle" placeholder="Ad এর লেখা *" class="w-full bg-white text-black p-3 rounded-xl mt-2">
       <input id="adImg" placeholder="Ad এর ছবির লিংক https://..." class="w-full bg-white text-black p-3 rounded-xl mt-2">
+      <img id="adImgPreview" class="hidden w-full h-28 object-cover rounded-xl mt-2">
       <input id="adLink" placeholder="ক্লিক করলে কোথায় যাবে? লিংক" class="w-full bg-white text-black p-3 rounded-xl mt-2">
-      <select id="adType" class="w-full bg-white text-black p-3 rounded-xl mt-2"><option value="top">🔝 উপরে হলুদ ব্যানার</option><option value="popup">💥 Popup Ad</option><option value="banner">🖼️ মাঝখানে বড় ব্যানার</option></select>
+      <select id="adType" class="w-full bg-white text-black p-3 rounded-xl mt-2">
+      <option value="top">🔝 উপরে হলুদ বার (শুধু লেখা)</option>
+      <option value="banner">🖼️ হোমের বড় ব্যানার স্লাইডার</option>
+      <option value="mid">🎟️ Voucher এর নিচে ব্যানার</option>
+      <option value="hot">🔥 Hot Deals কার্ড (সবশেষ ৩টা দেখাবে)</option>
+      <option value="feed">🛍️ প্রোডাক্টের নিচে ব্যানার</option>
+      <option value="product">📦 প্রোডাক্টের ভিতরে ব্যানার</option>
+      <option value="account">👤 Account পেজের ব্যানার</option>
+      <option value="float">📌 নিচে ভাসমান ছোট Ad</option>
+      <option value="popup">💥 Popup Ad</option>
+      </select>
+      <p class="text-[11px] text-gray-400 mt-1">ব্যানারের ছবি চওড়া হইলে ভালো, যেমন 1200x400। Hot Deals আর ভাসমান Ad এর ছবি চারকোনা হইলে ভালো। Popup লম্বা হইলেও চলবে।</p>
       <button onclick="addAd()" class="bg-purple-600 text-white w-full py-3 rounded-xl font-black mt-2">📢 AD LIVE করো</button>
     </div>
     <h3 class="font-bold mt-4 bg-purple-600 p-2 rounded-lg">📢 চলমান সব Ads (<span id="adCount">0</span>)</h3>
@@ -114,7 +126,6 @@
       <label class="text-xs">ডেলিভারি চার্জ ঢাকায় ৳</label><input id="superDelDhaka" type="number" value="60" class="w-full bg-white text-black p-2 rounded-xl mt-1">
       <label class="text-xs">ডেলিভারি চার্জ ঢাকার বাইরে ৳</label><input id="superDelOutside" type="number" value="130" class="w-full bg-white text-black p-2 rounded-xl mt-1">
       <button onclick="saveSettings()" class="gold-bg text-black w-full py-2 rounded-xl font-black mt-2">💾 Save Settings</button>
-      <p class="text-[11px] text-gray-400 mt-1">ডেলিভারি চার্জ বদলালে ওয়েবসাইটেও বদলাতে index.html এ এক লাইন বদলাতে হবে, পরে দেখিয়ে দিবো।</p>
     </div>
     <div id="superReport" class="bg-[#1a1a1a] border rounded-xl p-3 text-sm mt-3"></div>
     <button onclick="installAdminApp()" class="bg-white text-black w-full py-3 rounded-xl font-bold mt-3">📱 Admin App Install করো</button>
@@ -167,14 +178,10 @@ function openEdit(id){
   document.getElementById('editModal').classList.remove('hidden');
 }
 function closeEdit(){ document.getElementById('editModal').classList.add('hidden'); }
-async function saveEditProduct(){
-  let id=document.getElementById('editId').value;
-  let data={ name:document.getElementById('editName').value.trim(), cat:document.getElementById('editCat').value, price:parseInt(document.getElementById('editPrice').value)||0, old:parseInt(document.getElementById('editOld').value)||0, img:document.getElementById('editImg').value.trim(), desc:document.getElementById('editDesc').value.trim(), status:document.getElementById('editStatus').value };
-  if(!data.name||!data.price||!data.img) return alert("নাম + দাম + ছবি লাগবে!");
-  await db.collection('products').doc(String(id)).update(data);
-  alert("✅ Edit Save! ওয়েবসাইটে সাথে সাথে বদলে যাবে"); closeEdit(); loadAll();
-}
-document.addEventListener('input', e=>{ if(e.target.id==='editImg') document.getElementById('editImgPreview').src=e.target.value; });
+document.addEventListener('input', e=>{
+  if(e.target.id==='editImg') document.getElementById('editImgPreview').src=e.target.value;
+  if(e.target.id==='adImg'){ let p=document.getElementById('adImgPreview'); if(e.target.value.trim()){ p.src=e.target.value.trim(); p.classList.remove('hidden'); } else p.classList.add('hidden'); }
+});
 function renderProductsAdmin(){
   let q=(document.getElementById('prodSearch')?.value||'').toLowerCase();
   let list=products.filter(p=>!q||p.name.toLowerCase().includes(q)||(p.cat||'').toLowerCase().includes(q));
@@ -206,7 +213,7 @@ function renderCustomersAdmin(){
   let list=customers.filter(c=>!q||(c.name||'').toLowerCase().includes(q)||(c.phone||'').includes(q));
   document.getElementById('customerCount').innerText=customers.length;
   document.getElementById('customerCountTop').innerText=customers.length;
-  document.getElementById('customerList').innerHTML=list.length===0?'<p class="text-xs text-gray-400">Customer নাই</p>':list.map(c=>{ let my=orders.filter(o=>o.phone===c.phone||o.customerId===c.phone); let spent=my.reduce((s,o)=>s+o.total,0); let addr=c.address?(c.address.village+', '+c.address.thana+', '+c.address.district):'ঠিকানা নাই'; return `<div class="border border-green-500/30 rounded-xl p-2 bg-[#1a1a1a] flex justify-between items-center"><div><p class="text-sm font-bold">👤 ${c.name}</p><p class="text-xs">📞 ${c.phone}<br>📍 ${addr}<br>🛒 অর্ডার ${my.length} • কেনাকাটা ৳ ${spent}</p></div><div class="flex flex-col gap-1"><a href="https://wa.me/88${c.phone}" target="_blank" class="bg-green-600 px-2 py-1 rounded-full text-xs font-bold text-center">💬 WhatsApp</a><button onclick="deleteCustomer('${c.id}')" class="bg-red-600 px-2 py-1 rounded-full text-xs">Delete</button></div></div>`; }).join('');
+  document.getElementById('customerList').innerHTML=list.length===0?'<p class="text-xs text-gray-400">Customer নাই</p>':list.map(c=>{ let my=orders.filter(o=>o.phone===c.phone||o.customerId===c.phone); let spent=my.reduce((s,o)=>s+o.total,0); let addr=c.address?(c.address.village+', '+c.address.thana+', '+c.address.district):'ঠিকানা নাই'; return `<div class="border border-green-500/30 rounded-xl p-2 bg-[#1a1a1a] flex justify-between items-center"><div><p class="text-sm font-bold">👤 ${c.name}</p><p class="text-xs">📞 ${c.phone}<br>📍 ${addr}<br>🛒 অর্ডার ${my.length} • কেনাকাটা ৳ ${spent} • 🪙 ${c.coins||0} Coins</p></div><div class="flex flex-col gap-1"><a href="https://wa.me/88${c.phone}" target="_blank" class="bg-green-600 px-2 py-1 rounded-full text-xs font-bold text-center">💬 WhatsApp</a><button onclick="deleteCustomer('${c.id}')" class="bg-red-600 px-2 py-1 rounded-full text-xs">Delete</button></div></div>`; }).join('');
 }async function loadAll(){
   let pSnap=await db.collection('products').get(); products=[]; pSnap.forEach(d=>products.push(d.data())); products.sort((a,b)=>b.id-a.id);
   let oSnap=await db.collection('orders').get(); let fbOrders=[]; oSnap.forEach(d=>fbOrders.push(d.data()));
@@ -231,9 +238,6 @@ async function deleteSeller(id){ if(!confirm("Seller ডিলিট করব�
 async function toggleSellerBlock(id, status){ await db.collection('sellers').doc(id).update({status: status==='blocked'?'approved':'blocked'}); loadAll(); }
 async function editWallet(id){ let v=parseInt(document.getElementById('wallet_'+id).value); if(isNaN(v)) return alert("টাকার পরিমাণ দাও!"); await db.collection('sellers').doc(id).update({wallet:v}); alert("✅ Wallet Update!"); loadAll(); }
 async function deleteCustomer(id){ if(!confirm("Customer ডিলিট করবা?")) return; await db.collection('customers').doc(id).delete(); loadAll(); }
-async function approveProduct(id){ await db.collection('products').doc(String(id)).update({status:"approved"}); alert("✅ LIVE!"); loadAll(); }
-async function rejectProduct(id){ await db.collection('products').doc(String(id)).update({status:"rejected"}); loadAll(); }
-async function deleteProduct(id){ if(!confirm("প্রোডাক্ট ডিলিট করবা?")) return; await db.collection('products').doc(String(id)).delete(); loadAll(); }
 async function updateOrderField(id, data){ let o=orders.find(x=>x.id===id); if(o) Object.assign(o, data); localStorage.setItem('sb_orders', JSON.stringify(orders)); try{ await db.collection('orders').doc(id).set(o, {merge:true}); }catch(e){} }
 async function markPaid(id){ await updateOrderField(id, {payStatus:"✅ Paid"}); loadAll(); }
 async function markUnpaid(id){ await updateOrderField(id, {payStatus:"❌ Not Paid"}); loadAll(); }
@@ -245,22 +249,23 @@ async function saveSettings(){
   siteSettings={ commission:parseInt(document.getElementById('superComm').value)||10, bkash:document.getElementById('superBkash').value.trim(), nagad:document.getElementById('superNagad').value.trim(), rocket:document.getElementById('superRocket').value.trim(), deliveryDhaka:parseInt(document.getElementById('superDelDhaka').value)||60, deliveryOutside:parseInt(document.getElementById('superDelOutside').value)||130 };
   localStorage.setItem('sb_settings', JSON.stringify(siteSettings));
   try{ await db.collection('settings').doc('site').set(siteSettings); }catch(e){}
-  alert("✅ Settings Save!"); loadAll();
+  alert("✅ Settings Save! ওয়েবসাইটেও বদলে যাবে"); loadAll();
 }
+const AD_NAMES={top:'🔝 উপরের বার',banner:'🖼️ বড় ব্যানার',mid:'🎟️ Voucher এর নিচে',hot:'🔥 Hot Deals কার্ড',feed:'🛍️ প্রোডাক্টের নিচে',product:'📦 প্রোডাক্টের ভিতরে',account:'👤 Account পেজ',float:'📌 ভাসমান Ad',popup:'💥 Popup'};
 async function addAd(){
   let title=document.getElementById('adTitle').value.trim(), img=document.getElementById('adImg').value.trim(), link=document.getElementById('adLink').value.trim(), type=document.getElementById('adType').value;
   if(!title) return alert("Ad এর লেখা দাও!");
-  let ad={id:Date.now(), title, img:img||"https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&q=80", link:link||"https://south-bd-shop.vercel.app/", type, active:true, date:new Date().toLocaleString('bn-BD')};
+  if(type!=='top' && !img) return alert("এই Ad এর জন্য ছবির লিংক লাগবে!\nশুধু উপরের বারে ছবি ছাড়া চলে।");
+  let ad={id:Date.now(), title, img:img||"", link:link||"https://south-bd-shop.vercel.app/", type, active:true, date:new Date().toLocaleString('bn-BD')};
   await db.collection('ads').doc(String(ad.id)).set(ad);
-  alert("✅ Ad LIVE!"); document.getElementById('adTitle').value=''; document.getElementById('adImg').value=''; document.getElementById('adLink').value='';
+  alert("✅ Ad LIVE!\n"+(AD_NAMES[type]||type)); document.getElementById('adTitle').value=''; document.getElementById('adImg').value=''; document.getElementById('adLink').value=''; document.getElementById('adImgPreview').classList.add('hidden');
 }
 async function deleteAd(id){ if(!confirm("Ad ডিলিট করবা?")) return; await db.collection('ads').doc(String(id)).delete(); }
 async function toggleAd(id, active){ await db.collection('ads').doc(String(id)).update({active:!active}); }
 function renderAds(){
   document.getElementById('adCount').innerText=allAds.length;
-  document.getElementById('adList').innerHTML=allAds.length===0?'<p class="text-xs text-gray-400">Ad নাই</p>':allAds.map(a=>`<div class="border border-purple-500/40 rounded-xl p-2 bg-[#1a1a1a] flex gap-2 items-center"><img src="${a.img}" class="w-16 h-16 object-cover rounded-lg"><div class="flex-1"><p class="text-sm font-bold">${a.title}</p><p class="text-xs text-gray-400">Type: ${a.type} • ${a.active?'🟢 LIVE':'🔴 OFF'}</p></div><button onclick="toggleAd('${a.id}',${a.active})" class="bg-yellow-500 text-black px-2 py-1 rounded-full text-xs font-bold">${a.active?'OFF':'ON'}</button><button onclick="deleteAd('${a.id}')" class="bg-red-600 px-2 py-1 rounded-full text-xs">Delete</button></div>`).join('');
-}
-db.collection('ads').onSnapshot(snap=>{ allAds=[]; snap.forEach(d=>allAds.push(d.data())); allAds.sort((a,b)=>b.id-a.id); renderAds(); });
+  document.getElementById('adList').innerHTML=allAds.length===0?'<p class="text-xs text-gray-400">Ad নাই</p>':allAds.map(a=>`<div class="border border-purple-500/40 rounded-xl p-2 bg-[#1a1a1a] flex gap-2 items-center">${a.img?`<img src="${a.img}" class="w-16 h-16 object-cover rounded-lg">`:'<div class="w-16 h-16 bg-yellow-400 text-black rounded-lg flex items-center justify-center text-2xl">🔝</div>'}<div class="flex-1"><p class="text-sm font-bold">${a.title}</p><p class="text-xs text-purple-300">${AD_NAMES[a.type]||a.type}</p><p class="text-xs text-gray-400">${a.active?'🟢 LIVE':'🔴 OFF'} • ${a.date||''}</p></div><button onclick="toggleAd('${a.id}',${a.active})" class="bg-yellow-500 text-black px-2 py-1 rounded-full text-xs font-bold">${a.active?'OFF':'ON'}</button><button onclick="deleteAd('${a.id}')" class="bg-red-600 px-2 py-1 rounded-full text-xs">Delete</button></div>`).join('');
+}db.collection('ads').onSnapshot(snap=>{ allAds=[]; snap.forEach(d=>allAds.push(d.data())); allAds.sort((a,b)=>b.id-a.id); renderAds(); });
 db.collection('products').onSnapshot(()=>{ if(!document.getElementById('dashBox').classList.contains('hidden')) loadAll(); });
 db.collection('orders').onSnapshot(()=>{ if(!document.getElementById('dashBox').classList.contains('hidden')) loadAll(); });
 db.collection('settings').doc('site').onSnapshot(doc=>{ if(doc.exists){ siteSettings=doc.data(); localStorage.setItem('sb_settings', JSON.stringify(siteSettings)); } });
@@ -268,7 +273,7 @@ let adminDeferred=null;
 window.addEventListener('beforeinstallprompt', (e)=>{ e.preventDefault(); adminDeferred=e; if(!sessionStorage.getItem('adminInstallClosed')) document.getElementById('adminInstallBar').classList.remove('hidden'); });
 async function installAdminApp(){ if(adminDeferred){ adminDeferred.prompt(); let c=await adminDeferred.userChoice; if(c.outcome==='accepted') alert("✅ Admin App Install হয়ে গেছে!"); adminDeferred=null; document.getElementById('adminInstallBar').classList.add('hidden'); } else { alert("ফোনের ⋮ মেনু থেকে 'Add to Home Screen' / 'Install App' চাপ দাও"); } }
 if('serviceWorker' in navigator){ navigator.serviceWorker.register('se.js').catch(()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); }); }
- </script>
+</script>
 <script>
 async function findProductRef2(id){
   let ref=db.collection('products').doc(String(id));

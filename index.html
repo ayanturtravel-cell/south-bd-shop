@@ -28,6 +28,8 @@
 .svc{min-width:62px;flex-shrink:0}
 .row-scroll{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x mandatory}
 .row-card{width:118px;min-width:118px;flex-shrink:0;scroll-snap-align:start}
+@keyframes sbFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.sb-float{animation:sbFloat 1.6s ease-in-out infinite}
 </style>
 </head>
 <body class="bg-gray-100 pb-20">
@@ -217,7 +219,7 @@
 </div></div>
 </div>
 
-<div id="floatAdBox" class="hidden fixed bottom-32 right-2 z-40 w-24"></div>
+<div id="floatAdBox" class="hidden fixed bottom-32 right-2 z-40 w-20"></div>
 <div class="fixed bottom-0 left-0 right-0 bg-white border-t z-40">
 <div class="max-w-6xl mx-auto grid grid-cols-5 text-center text-[11px] font-bold py-2">
 <button onclick="showPage('home')">🏠<br>Home</button>
@@ -484,6 +486,25 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPro
 async function installApp(){if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null}else document.getElementById('installHelpModal').classList.remove('hidden')}
 function closeAdPopup(){document.getElementById('adPopup').classList.add('hidden')}
 function closeFloatAd(){document.getElementById('floatAdBox').classList.add('hidden');sessionStorage.setItem('sb_float_closed','1')}
+function makeDraggable(el){
+let sx,sy,ox,oy,moved=false;
+el.style.touchAction='none';
+el.onpointerdown=e=>{
+if(e.target.tagName==='BUTTON')return;
+sx=e.clientX;sy=e.clientY;moved=false;
+let r=el.getBoundingClientRect();ox=r.left;oy=r.top;
+el.style.left=ox+'px';el.style.top=oy+'px';el.style.right='auto';el.style.bottom='auto';
+el.setPointerCapture(e.pointerId);
+};
+el.onpointermove=e=>{
+if(sx===undefined)return;
+let dx=e.clientX-sx,dy=e.clientY-sy;
+if(Math.abs(dx)+Math.abs(dy)>6)moved=true;
+if(moved){el.style.left=Math.max(0,Math.min(innerWidth-el.offsetWidth,ox+dx))+'px';el.style.top=Math.max(0,Math.min(innerHeight-el.offsetHeight,oy+dy))+'px'}
+};
+el.onpointerup=()=>{sx=undefined};
+el.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
+}
 function startTimer(){let end=Date.now()+6*60*60*1000;setInterval(()=>{let d=Math.max(0,end-Date.now()),h=Math.floor(d/3600000),m=Math.floor(d%3600000/60000),s=Math.floor(d%60000/1000);let el=document.getElementById('timer');if(el)el.innerText=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')},1000)}
 
 db.collection('products').onSnapshot(snap=>{products=snap.docs.map(d=>d.data());renderProducts();renderSeller();let pid=new URLSearchParams(location.search).get('p');if(pid)openProduct(pid)},e=>{renderProducts()});
@@ -503,7 +524,10 @@ document.getElementById('feedAdBox').innerHTML=adHTML(feed,'h-28');
 document.getElementById('productAdBox').innerHTML=adHTML(prod,'h-24');
 if(acc&&acc.img)document.getElementById('accountAdBox').innerHTML=adHTML(acc,'h-24');
 let fb=document.getElementById('floatAdBox');
-if(floatAd&&floatAd.img&&!sessionStorage.getItem('sb_float_closed')){fb.innerHTML='<button onclick="closeFloatAd()" class="absolute -top-2 -right-2 bg-black text-white w-6 h-6 rounded-full text-xs z-10">✕</button><a href="'+(floatAd.link||'#')+'" target="_blank"><img src="'+floatAd.img+'" class="w-24 h-24 object-cover rounded-xl border-2 border-[#D4AF37] shadow-xl"></a>'+(floatAd.title?'<p class="bg-black text-[#FFD700] text-[10px] font-bold text-center rounded-b-xl py-1">'+floatAd.title+'</p>':'');fb.classList.remove('hidden')}else fb.classList.add('hidden');
+if(floatAd&&floatAd.img&&!sessionStorage.getItem('sb_float_closed')){
+fb.innerHTML='<button onclick="closeFloatAd()" class="absolute -top-1 -right-1 bg-black text-white w-6 h-6 rounded-full text-xs z-10 border border-[#D4AF37]">✕</button><a href="'+(floatAd.link||'#')+'" target="_blank" class="block sb-float"><img src="'+floatAd.img+'" class="w-20 h-20 object-cover rounded-full border-4 border-[#D4AF37] shadow-xl"></a>'+(floatAd.title?'<p class="gold-bg text-black text-[10px] font-black text-center rounded-full py-0.5 px-1 mt-1 shadow">'+floatAd.title+'</p>':'');
+fb.classList.remove('hidden');makeDraggable(fb);
+}else fb.classList.add('hidden');
 if(pop&&pop.img&&!sessionStorage.getItem('sb_ad_seen')){document.getElementById('popupAdImg').src=pop.img;document.getElementById('popupAdTitle').innerText=pop.title||'';document.getElementById('popupAdLink').href=pop.link||'#';document.getElementById('adPopup').classList.remove('hidden');sessionStorage.setItem('sb_ad_seen','1')}
 },e=>{renderBanners([])});
 
